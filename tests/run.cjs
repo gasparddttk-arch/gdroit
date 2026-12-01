@@ -1488,19 +1488,20 @@ async function execGroupe1(b, PORT, erreurs) {
     assert.match(await p.locator('.boite-hebdo').innerText(), /Droit au but[\s\S]*@media_droit_au_but[\s\S]*Lis l’article avant/);
     await debordement(p, 'fenêtre hebdo');
     await p.tap('[data-hebdo-fenetre]');
-    for (let k = 0; k < 10; k++) {
+    const nbHebdo = await p.evaluate(async () => (await import('./js/hebdo.js')).articleCourant().questions.length);
+    for (let k = 0; k < 20; k++) {
       await p.waitForSelector('.hebdo-qcm .options:not(.repondu) .option, .resultats');
       if (await p.locator('.resultats').count()) break;
       await p.tap('.options:not(.repondu) .option[data-ok="true"]'); await p.tap('.pied .cta');
     }
     await p.waitForSelector('.resultats');
     const sv = await p.evaluate(() => Object.values(window.__app.etat().hebdo)[0]);
-    assert(sv.fait && sv.meilleur === 8, 'exercice fait, 8 sur 8');
+    assert(sv.fait && sv.meilleur === nbHebdo, `exercice fait, ${nbHebdo} sur ${nbHebdo}`);
     // Fait : la carte est repliée, avec le score ; on peut la déplier et la replier.
     await p.evaluate(() => window.__app.aller('palais')); await p.waitForSelector('.hebdo.repliee [data-hebdo-plier][aria-expanded="false"]');
-    assert.match(await p.locator('.hebdo-fait').innerText(), /8 sur 8/);
+    assert.match(await p.locator('.hebdo-fait').innerText(), new RegExp(`${nbHebdo} sur ${nbHebdo}`));
     await p.tap('[data-hebdo-plier]'); await p.waitForSelector('.hebdo:not(.repliee)');
-    assert.match(await p.locator('[data-hebdo-jouer]').innerText(), /meilleur score : 8 sur 8/);
+    assert.match(await p.locator('[data-hebdo-jouer]').innerText(), new RegExp(`meilleur score : ${nbHebdo} sur ${nbHebdo}`));
     await p.tap('[data-hebdo-plier]'); await p.waitForSelector('.hebdo.repliee');
     assert.equal(await p.evaluate(() => Object.values(window.__app.etat().hebdo)[0].repliee), true, 'le choix est gardé');
     assert.equal(await p.locator('.boite-hebdo').count(), 0, 'la fenêtre ne revient pas');
