@@ -627,6 +627,30 @@ function fenetreHebdo() {
       h('button', { class: 'bouton-lien', onClick: () => voile.remove() }, 'Plus tard : il reste sur l’accueil')));
   document.body.append(voile);
 }
+// La chambre à finir : la première ouverte dont l'audience n'est pas encore gagnée. Éclairer les chambres
+// est le vrai objectif du jeu ; l'accueil le rappelle sous le Défi du jour.
+function chambreEnCours() {
+  const gagnees = M().zones.gagnees;
+  const ouvertes = zonesOuvertes(ix);
+  return ix.zones.find((z) => !z.travaux && !z.bonus && ouvertes.includes(z.id) && !gagnees.includes(z.id)
+    && ix.cartes.some((a) => a.zones.includes(z.id))) || null;
+}
+function carteChambre() {
+  const z = chambreEnCours();
+  if (!z) return null;
+  const p = progressionZone(z.id);
+  const pct = Math.round(p.part * 100);
+  const sous = p.acquis >= p.total ? 'Tout est acquis : l’audience t’attend' : pct ? `${p.acquis} ${motFiche()}${p.acquis > 1 ? 's' : ''} ${motFiche() === 'arrêt' ? 'acquis' : p.acquis > 1 ? 'acquises' : 'acquise'} sur ${p.total}` : 'Pas encore commencée';
+  const action = p.acquis >= p.total ? () => lancerBoss(z.id) : () => reviserZone(z.id);
+  return h('button', { class: 'carte-chambre', 'data-continuer-chambre': String(z.id), style: `--part:${p.part}`, onClick: action },
+    h('span', { class: 'carte-chambre-txt' },
+      h('small', {}, p.acquis >= p.total ? `Chambre ${z.id} · audience` : `Continuer la chambre ${z.id}`),
+      h('b', {}, z.titre),
+      h('span', { class: 'carte-chambre-barre', 'aria-hidden': 'true' }, h('i')),
+      h('small', { class: 'carte-chambre-sous' }, sous)),
+    h('span', { class: 'carte-chambre-pct', 'aria-hidden': 'true' }, `${pct} %`));
+}
+
 function accueil() {
   const s = etat.serie; const j = jour();
   const fait = s.dernier === j;
@@ -678,6 +702,7 @@ function accueil() {
         h('span', { class: 'cta-txt' }, h('b', {}, 'Défi du jour'), h('small', { class: 'cta-sous' }, dus ? `5 épreuves, ${pluriel(dus, motFiche())} à revoir` : '5 épreuves, environ 5 minutes')),
         h('span', { class: 'cta-jouer', 'aria-hidden': 'true' }, svg('<svg viewBox="0 0 24 24" width="24" height="24"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>'))),
       ),
+    carteChambre(),
     carteHebdo(),
     h('section', { class: 'role role-duo' },
       ligneEntree('vers-examen', 'balance', 'Vers l’examen', 'Trois degrés et un partiel blanc', () => aller('examen'), 0),
@@ -980,6 +1005,7 @@ function lancer({ rounds, titre, type, zone, reprise, mode, genre = null, long =
     ? { ...reprise, rounds: JSON.parse(JSON.stringify(reprise.rounds)), touches: new Map(reprise.touches), nettoyer: [], visiteur: reprise.visiteur ?? vis }
     : { rounds, titre, type, zone, mode, genre, long, defiAmi, i: 0, xp: 0, jetons: 0, combo: 0, comboMax: 0, vies: type === 'boss' ? 3 : null, scores: [], touches: new Map(), nettoyer: [], parfaites: 0, visiteur: vis };
   ({ type, titre, zone } = S);
+  if (!reprise) S.partsAvant = partsZones();
   if (!reprise) { S.debut = Date.now(); suivre('seance_debut', { seance: type, mode: mode || null, n: S.rounds.length, matiere: etat.matiere, premiere: !etat.stats.seances, ...(vis ? { visiteur: true } : {}) }); }
   // Copie intacte des épreuves : c'est elle qui sert à reprendre après une coupure.
   const copie = JSON.stringify(S.rounds);
@@ -1250,6 +1276,25 @@ function resultats(S, reussi) {
   const nouveaux = evaluerTrophees(ix);
   sauver();
 
+  // Les chambres qui ont avancé pendant la séance, avec une prime à mi-chemin et une autre quand tout est acquis.
+  const partsApres = partsZones();
+  const paliers = (M().paliersChambres ||= {});
+  let primeChambres = 0;
+  const avancees = Object.entries(partsApres)
+    .map(([id, apres]) => ({ z: ix.zones.find((x) => x.id === Number(id)), avant: S.partsAvant?.[id] ?? apres, apres }))
+    .filter((c) => c.z && c.apres > c.avant + 0.004)
+    .sort((x, y) => (y.apres - y.avant) - (x.apres - x.avant)).slice(0, 2);
+  for (const c of avancees) {
+    const deja = paliers[c.z.id] || 0;
+    if (c.apres >= 0.5 && deja < 1) { primeChambres += PRIME_MI_CHAMBRE; paliers[c.z.id] = 1; }
+    if (c.apres >= 0.999 && deja < 2) { primeChambres += PRIME_CHAMBRE_ACQUISE; paliers[c.z.id] = 2; }
+  }
+  if (primeChambres) { etat.jetons += primeChambres; sauver(); }
+  const ligneChambres = avancees.length ? h('div', { class: 'res-chambres' },
+    avancees.map((c) => h('div', { class: 'res-chambre' },
+      h('p', {}, h('b', {}, c.z.bonus ? 'Chambre bonus' : `Chambre ${c.z.id}`), ` · ${c.z.titre}`, h('span', { class: 'res-chambre-pct' }, `${Math.round(c.avant * 100)} % → ${Math.round(c.apres * 100)} %`)),
+      h('span', { class: 'res-chambre-barre', style: `--avant:${c.avant};--apres:${c.apres}` }, h('i')))),
+    primeChambres ? h('p', { class: 'res-chambre-prime' }, `Palier franchi : ${monnaie(primeChambres)}.`) : null) : null;
   const aRevoirListe = [...S.touches.entries()].filter(([, t]) => t.ko > 0).map(([id]) => ix.parId.get(id));
   const fichesRevues = S.type === 'revision' ? [...S.touches.entries()].map(([id, t]) => {
     const a = ix.parId.get(id);
@@ -1298,6 +1343,7 @@ function resultats(S, reussi) {
       etat.decor === 'buren' ? h('span', { class: 'colonnes-buren', 'aria-hidden': 'true' }, [70, 40, 100, 55, 85].map((v, i) => h('i', { style: `height:${v}%;--i:${i}` }))) : null),
     titreEl,
     textBoss ? h('p', { class: 'res-texte' }, textBoss) : null,
+    ligneChambres,
     ligneAmi,
     h('dl', { class: 'res-chiffres' }, caseReussite, caseXp, caseJetons),
     S.primes?.length ? h('p', { class: 'res-coffre' }, `Dossier clos : ${S.primes.map((id) => { const a = ix.parId.get(id); return a.article ? a.nom : a.court; }).join(', ')}. Prime de maîtrise : ${monnaie(S.primes.length * PRIME_MAITRISE)}.`) : null,
@@ -1390,11 +1436,15 @@ function resultats(S, reussi) {
 }
 
 // CHAMBRES ------------------------------------------------------------------------
+// Une fiche est acquise au niveau 3 sur 5. La barre de la chambre compte chaque niveau gagné jusque-là,
+// pour avancer dès la première bonne réponse plutôt qu'au bout de quatre jours.
 function progressionZone(z) {
   const liste = ix.cartes.filter((a) => a.zones.includes(z));
   const acquis = liste.filter((a) => niveau(a.id) >= 3).length;
-  return { total: liste.length, acquis, part: acquis / liste.length };
+  const points = liste.reduce((t, a) => t + Math.min(3, niveau(a.id)), 0);
+  return { total: liste.length, acquis, part: liste.length ? points / (3 * liste.length) : 0 };
 }
+const partsZones = () => Object.fromEntries((ix?.zones || []).filter((z) => !z.travaux).map((z) => [z.id, progressionZone(z.id).part]));
 
 // Le chemin du cours : les chambres alternent de part et d'autre d'un fil de lumière.
 // Les chambres : un chemin épuré. Les sceaux sur le chemin, les noms alignés à droite, la chambre en cours mise en avant.
@@ -1419,7 +1469,7 @@ function carteListe() {
     const ouvert = ouvertes.includes(z.id); const gagne = gagnees.includes(z.id); const courante = z.id === enCours;
     const etatTxt = z.travaux ? 'En travaux' : !ouvert ? 'Fermée' : gagne ? 'Audience gagnée' : `${p.acquis} ${motFiche()}s sur ${p.total}`;
     const marque = courante
-      ? h('span', { class: 'salle-marque', style: `--part:${p.total ? p.acquis / p.total : 0}` }, h('span', {}, String(z.id)))
+      ? h('span', { class: 'salle-marque', style: `--part:${p.part}` }, h('span', {}, String(z.id)))
       : h('span', { class: 'salle-marque' }, !ouvert ? icone('cadenas', 22) : z.travaux ? icone('travaux', 22) : h('span', {}, z.bonus ? '+' : String(z.id)));
     return h('li', { class: `salle ${ouvert ? 'ouverte' : 'fermee'} ${gagne ? 'gagnee' : ''} ${courante ? 'courante' : ''}`, style: `top:${pt.top}px;height:${pt.hh}px;--x:${pt.x}px;--d:${i * 0.06}s` },
       h('button', { onClick: () => { son('tap'); if (ouvert) chambre(z.id); else chambreFermee(z); }, 'aria-label': `${z.titre}, ${etatTxt}` },
@@ -1479,7 +1529,7 @@ function tourPalais() {
     const piece = z.td ? 'delibere' : pieceDe(i - (td ? 1 : 0), n);
     const p = z.td ? progressionTD() : progressionZone(z.id);
     const e = z.td ? etatTD() : etatEtage(z, ouvertes, gagnees, parfaites);
-    const part = p.total ? p.acquis / p.total : 0;
+    const part = p.part ?? (p.total ? p.acquis / p.total : 0);
     const lampes = (LAMPES[piece] || []).map(([x, y], k) => h('span', { class: 'tour-lampe', style: `left:${x * 100}%;top:${y * 100}%;--d:${(0.15 + k * 0.35).toFixed(2)}s` }, h('i')));
     const effets = (EFFETS[piece] || []).map(([type, x, y]) => h('span', { class: `tour-${type}`, style: `left:${x}%;top:${y}%` }, type === 'vapeur' ? [h('i'), h('i'), h('i')] : null));
     const poussieres = e === 'parfaite' ? h('span', { class: 'tour-poussieres' }, Array.from({ length: 8 }, (_, k) => h('i', { style: `left:${10 + k * 11}%;top:${30 + (k * 37) % 45}%;animation-delay:${(k * 0.7).toFixed(1)}s` }))) : null;
@@ -1517,10 +1567,10 @@ function tourPalais() {
     const e = etatEtage(z, ouvertes, gagnees, parfaites); const p = progressionZone(z.id);
     etiquette.textContent = z.bonus ? 'Chambre bonus' : `Chambre ${z.id}`;
     titre.textContent = z.titre;
-    barre.style.width = `${e === 'gagnee' || e === 'parfaite' ? 100 : p.total ? (p.acquis / p.total) * 100 : 0}%`;
+    barre.style.width = `${e === 'gagnee' || e === 'parfaite' ? 100 : p.part * 100}%`;
     const finie = e === 'gagnee' || e === 'parfaite';
     compte.textContent = finie ? (e === 'parfaite' ? 'Audience gagnée sans faute' : 'Audience gagnée') : p.total ? `${p.acquis} acquis sur ${p.total}` : '';
-    pct.textContent = !finie && p.total ? `${Math.round((p.acquis / p.total) * 100)} %` : '';
+    pct.textContent = !finie && p.total ? `${Math.round(p.part * 100)} %` : '';
     const ouvert = e !== 'fermee' && e !== 'travaux';
     const fiches = ix.cartes.filter((a) => a.zones.includes(z.id)).sort(ordreFiches);
     const deux = ouvert && fiches.length && arretsRevisables(z.id);
@@ -1961,6 +2011,8 @@ function montrerTrophee(t, gagne) {
 }
 
 const BONUS_AUDIENCE = 15;
+const PRIME_MI_CHAMBRE = 5; // la moitié d'une chambre acquise
+const PRIME_CHAMBRE_ACQUISE = 10; // toute la chambre acquise, avant l'audience
 const interrupteur = (label, cle, apres) => h('label', { class: 'reglage' }, h('span', {}, label),
   h('input', { type: 'checkbox', role: 'switch', checked: etat.reglages[cle], onChange: (e) => { etat.reglages[cle] = e.target.checked; sauver(); son('tap'); apres?.(); } }));
 
