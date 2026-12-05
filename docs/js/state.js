@@ -456,6 +456,8 @@ export const zonesOuvertes = (ix) => {
   const libres = ix.zones.filter((z) => z.travaux).map((z) => z.id);
   const bonus = ix.zones.find((z) => z.bonus);
   if (bonus && o.length >= 3) libres.push(bonus.id);
+  // Chambre ajoutée après coup (nouveau chapitre du cours) : ouverte si la précédente est déjà gagnée.
+  for (const z of M().zones.gagnees) { const n = suivanteDe(ix, z); if (n && !o.includes(n)) o.push(n); }
   return [...new Set([...o, ...libres])];
 };
 export const zonesDuJour = (ix) => {
@@ -465,12 +467,15 @@ export const zonesDuJour = (ix) => {
 
 // Dernière chambre du parcours, sans les chapitres en travaux ni le bonus.
 const derniereChambre = (ix) => Math.max(...ix.zones.filter((z) => !z.travaux && !z.bonus).map((z) => z.id));
+// Les chambres se suivent par numéro, en sautant le bonus (la 10 en administratif, équipe 1).
+const parcoursIds = (ix) => ix.zones.filter((z) => !z.travaux && !z.bonus).map((z) => z.id).sort((a, b) => a - b);
+const suivanteDe = (ix, z) => parcoursIds(ix).find((id) => id > z);
 export function ouvrirSuivante(ix) {
-  const o = M().zones.ouvertes; const m = Math.max(...o);
-  if (m < derniereChambre(ix)) o.push(m + 1);
-  sauver(); return m + 1;
+  const o = M().zones.ouvertes; const n = suivanteDe(ix, Math.max(...o));
+  if (n) o.push(n);
+  sauver(); return n;
 }
-export const ouvrirApres = (ix, z) => { const o = M().zones.ouvertes; if (!o.includes(z + 1) && z < derniereChambre(ix)) o.push(z + 1); };
+export const ouvrirApres = (ix, z) => { const o = M().zones.ouvertes; const n = suivanteDe(ix, z); if (n && !o.includes(n)) o.push(n); };
 
 export function evaluerTrophees(ix) {
   const t = etat.trophees; const nouveaux = [];
