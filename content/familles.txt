@@ -222,3 +222,88 @@ m: gisti-2020 = 2020 : le recours contre les documents généraux
 p: Même requérant, mais aucun rapport entre les deux arrêts.
 m: meyet-1992 = 1992 : la signature du Président, référendum de Maastricht
 m: meyet-1999 = 1999 : l'interdiction des sondages, incompatibilité survenue admise en principe
+
+%rep-contrats | Le recours pour excès de pouvoir et les contrats
+p: Tous ouvrent une porte vers le contrat, mais pas la même.
+m: cayzeele = REP contre les clauses réglementaires
+m: lisieux = REP d'un tiers contre le recrutement d'un agent contractuel
+m: tarn-garonne = Recours de plein contentieux des tiers contre le contrat
+
+%droit-souple | Attaquer ce qui n'est pas une décision
+p: Tous élargissent le recours au-delà de la décision impérative, chacun d'un cran.
+m: fairvesta = Droit souple aux effets notables, actes individuels
+m: gisti-2020 = Droit souple de portée générale : circulaires et lignes directrices
+m: hardouin-marie = Mesures d'ordre intérieur attaquables selon leurs effets
+m: mme-b-2015 = Mesure d'ordre intérieur discriminatoire visant un agent
+
+%recevabilite | Qui peut agir, et contre quoi
+p: Tous parlent de recevabilité, mais pas sous le même angle.
+m: coiffeurs = Intérêt collectif d'un syndicat
+m: prefet-eure = L'administration ne demande pas au juge ce qu'elle peut décider
+m: bedarieux = Le déféré préfectoral vise même les actes préparatoires
+m: aciblee = Une fois l'acte annulé : effets modulés dans le temps
+
+%delais | Le temps du recours
+p: Tous limitent ou prolongent le temps pour agir, chacun d'une autre façon.
+m: beaulieu = Recours administratif sans texte, qui proroge le délai
+m: czabaj = Sans mention des délais : un délai raisonnable d'un an
+m: intercopie = Passé le délai, pas de cause juridique nouvelle
+m: cfdt-2018 = Passé le délai, plus de vice de forme par voie d'exception
+
+%jugement | Le juge face à l'administration et au temps
+p: Tous touchent l'exécution ou la durée de la justice administrative.
+m: huglo = La décision s'exécute malgré le recours
+m: magiera = La lenteur de la justice engage l'État
+m: amis-terre = Astreinte contre l'État qui n'exécute pas
+m: couiteas = Le refus de la force publique ouvre droit à réparation
+
+%justice-judiciaire | L'exécutif et la justice judiciaire
+p: Tous touchent la justice judiciaire, mais le juge change selon qu'on organise ou qu'on juge.
+m: prefet-guyane-1 = Organisation au juge administratif, fonctionnement au juge judiciaire
+m: falco = Désignation des membres du CSM : juge administratif
+m: baud = Police judiciaire : juge judiciaire
+m: couiteas = Refus du concours de la force publique : détachable, juge administratif
+
+%actes-gouvernement | Actes de gouvernement et actes détachables
+p: Tous touchent aux rapports avec d'autres pouvoirs, mais certains restent injusticiables.
+m: prince-napoleon-1 = Abandon du mobile politique
+m: mme-ba = Nomination au Conseil constitutionnel : acte de gouvernement
+m: megret = Mission confiée à un parlementaire : détachable
+m: greenpeace = Essais nucléaires : acte de gouvernement
+m: hong-kong = Refus d'extrader : détachable
+m: gisti-1992 = Circulaire sur les étudiants irakiens : non détachable
+
+%parlement-suffrage | Le juge administratif aux abords du Parlement et du suffrage
+p: Tous touchent au pouvoir législatif ou au vote, chacun par une porte différente.
+m: president-an = Marchés des assemblées : juge administratif
+m: cnafc = Conventionnalité de la loi comme quasi-contrôle de constitutionnalité
+m: delmas = Actes préparatoires des législatives : Conseil constitutionnel
+m: hauchemaille = Actes préparatoires du référendum : Conseil constitutionnel, à titre exceptionnel
+m: saleh = Convention internationale : responsabilité sans faute
+
+%prejudicielles | Questions préjudicielles entre les deux ordres
+p: Tous règlent ce qu'un juge peut dire d'un acte relevant de l'autre ordre.
+m: septfonds = Le juge civil renvoie l'appréciation de légalité
+m: cheneau = Le juge civil écarte lui-même : droit de l'Union, illégalité manifeste
+m: sud-sante = Le juge administratif constate l'illégalité manifeste d'un acte privé
+m: monpeurt = Décisions d'une personne privée chargée d'un service public : actes administratifs
+m: conseil-concurrence = Noyau constitutionnel de la compétence administrative
+
+%spic-usagers | SPIC : usagers, tiers, agents
+p: Tous jugent un SPIC, mais le juge dépend de la qualité de la personne en litige.
+m: canasse = Usagers : bloc de compétence judiciaire
+m: sfei = Usager contre un acte administratif d'organisation : juge administratif
+m: campanon-rey = Contrat avec l'usager : de droit privé, même exorbitant
+m: galland = Dommage de travaux publics à l'usager : juge judiciaire
+m: labat = Pas venu utiliser le service : tiers, juge administratif
+m: barbaza = Préposé de l'abonné : tiers
+
+%spic-tiers-agents | SPIC : tiers et agents, et domaine privé
+p: Tous posent un principe judiciaire et ses exceptions administratives.
+m: melinette = Tiers : juge judiciaire en principe
+m: matisse = Tiers contre un acte administratif : juge administratif
+m: jalenques = Agents : directeur et comptable public de droit public
+m: barbier = Acte réglementaire d'organisation : juge administratif
+m: courriere = Domaine privé support d'un SPA : juge administratif
+m: brasserie-theatre = Gestion au juge judiciaire, disposition au juge administratif
+m: bac-eloka = SPA et SPIC : la distinction de départ

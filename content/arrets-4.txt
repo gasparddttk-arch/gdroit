@@ -1,0 +1,421 @@
+# Zones 11 à 14 : les recours, délais et jugement, séparation des pouvoirs, séparation des autorités
+# (cours du Pr Seiller, partie 2 chapitre 2, et partie 3). Même format que les autres fichiers.
+
+@aciblee | Association AC ! | CE, Ass., 11 mai 2004 | CE | 2004 | 3 | 11
+ap: Le juge peut moduler dans le temps les effets d'une annulation contentieuse
+h: L'annulation pour excès de pouvoir est rétroactive : l'acte est censé n'avoir jamais existé. Mais quand l'acte a servi de base à des milliers de situations, effacer le passé peut créer plus de désordre que l'illégalité elle-même.
+f: Des arrêtés ministériels agréent les conventions qui organisent l'assurance chômage. Ils sont illégaux, mais des milliers de cotisations ont été perçues et d'allocations versées sur leur fondement.
+pr: Des associations de chômeurs et des syndicats demandent leur annulation au Conseil d'État, compétent en premier et dernier ressort.
+q: Le juge de l'excès de pouvoir peut-il déroger à l'effet rétroactif de l'annulation d'un acte illégal ?
+s: Oui, à titre exceptionnel : lorsque la rétroactivité aurait des conséquences manifestement excessives, eu égard aux intérêts publics et privés en présence, le juge peut décider que l'annulation ne vaudra que pour l'avenir, ou à une date qu'il fixe. Ici, il diffère en partie les effets de l'annulation.
+po: Fin du tout ou rien rétroactif. Le juge pèse les conséquences de sa propre décision au nom de la sécurité juridique, sans renoncer à constater l'illégalité.
+x: Le juge peut-il refuser d'annuler un acte illégal parce que l'annulation gênerait l'administration ? || Non : il annule toujours l'acte illégal ; il ne fait qu'en aménager les effets dans le temps.
+x: L'annulation pour excès de pouvoir ne vaut-elle qu'entre les parties au procès ? || Non : elle vaut erga omnes, avec l'autorité absolue de la chose jugée.
+
+@cayzeele | Cayzeele | CE, Ass., 10 juill. 1996 | CE | 1996 | 2 | 11
+ap: Le REP est ouvert contre les clauses réglementaires d'un contrat administratif
+h: En principe, le recours pour excès de pouvoir vise des actes unilatéraux, pas des contrats. Mais certaines clauses d'un contrat ne règlent pas les rapports entre les parties : elles fixent des règles qui s'imposent aux usagers.
+f: Un contrat de concession pour la collecte des ordures ménagères comporte des clauses sur les conditions dans lesquelles les usagers présentent leurs déchets. Un usager les conteste.
+pr: Le requérant forme un recours pour excès de pouvoir contre ces clauses ; l'affaire vient devant le Conseil d'État.
+q: Un tiers peut-il attaquer par la voie de l'excès de pouvoir les clauses d'un contrat administratif ?
+s: Oui pour les clauses réglementaires, celles qui ont trait à l'organisation et au fonctionnement du service public et s'imposent aux usagers : elles peuvent être contestées par la voie du recours pour excès de pouvoir.
+po: Brèche dans l'irrecevabilité du REP contre les contrats. Le juge regarde le contenu de la clause, pas son contenant.
+
+@lisieux | Ville de Lisieux | CE, Sect., 30 oct. 1998 | CE | 1998 | 2 | 11
+ap: Le contrat de recrutement d'un agent public peut être attaqué par un tiers en excès de pouvoir
+h: Le contrat de recrutement d'un agent contractuel ressemble à une nomination : il désigne la personne qui occupera un emploi public. D'où l'idée de le traiter, pour les tiers, comme un acte unilatéral.
+f: Une commune recrute un agent par contrat. Des tiers, des élus municipaux, contestent ce recrutement.
+pr: Le recours pour excès de pouvoir des tiers vient devant le Conseil d'État.
+q: Un tiers peut-il contester par le recours pour excès de pouvoir le contrat de recrutement d'un agent public ?
+s: Oui : eu égard à sa nature, le contrat de recrutement d'un agent public contractuel est un acte susceptible d'être déféré au juge de l'excès de pouvoir.
+po: Exception durable à l'irrecevabilité du REP contre les contrats, maintenue après Tarn-et-Garonne. Elle compte de plus en plus, avec la multiplication des contractuels.
+
+@cheneau | SCEA du Chéneau | TC, 17 oct. 2011 | TC | 2011 | 3 | 11,14
+ap11: Le juge judiciaire civil peut écarter lui-même un acte contraire au droit de l'Union ou manifestement illégal
+ap14: Deux atténuations à Septfonds : droit de l'Union et illégalité manifeste au vu d'une jurisprudence établie
+h: Depuis Septfonds, le juge civil qui doute de la légalité d'un acte administratif doit renvoyer la question au juge administratif. La procédure fait perdre des mois, parfois pour une illégalité évidente.
+f: Des exploitants agricoles contestent devant le juge judiciaire des cotisations interprofessionnelles rendues obligatoires par des arrêtés ministériels, dont ils discutent la légalité.
+pr: Le Tribunal des conflits est saisi de la question de savoir quel juge peut apprécier la légalité de ces arrêtés.
+q: Le juge judiciaire non répressif peut-il apprécier lui-même la légalité d'un acte administratif dont dépend l'issue du litige ?
+s: En principe non, il doit poser une question préjudicielle au juge administratif. Mais il peut lui-même écarter un acte contraire au droit de l'Union, et il peut constater l'illégalité d'un acte quand elle est manifeste au vu d'une jurisprudence établie.
+po: La question préjudicielle n'est plus automatique. Le Conseil d'État fera la même chose en sens inverse pour les actes de droit privé (Fédération Sud Santé Sociaux, 2012).
+x: Le juge pénal doit-il renvoyer au juge administratif la question de la légalité d'un acte réglementaire ? || Non : le juge répressif a la plénitude de juridiction (art. 111-5 C. pén.).
+x: Le juge civil peut-il désormais annuler un acte administratif illégal ? || Non : il l'écarte pour son litige, il ne l'annule pas.
+
+@tarn-garonne | Département de Tarn-et-Garonne | CE, Ass., 4 avr. 2014 | CE | 2014 | 2 | 11
+ap: Le recours des tiers contre un contrat administratif relève du plein contentieux
+h: Les tiers à un contrat ne pouvaient attaquer que ses actes détachables, comme la délibération autorisant la signature. Un recours unique, devant le juge du contrat, remplace ce détour.
+f: Un département conclut un marché de location de véhicules. Un conseiller général en conteste la validité.
+pr: Après le tribunal administratif et la cour administrative d'appel, le Conseil d'État statue en Assemblée.
+q: Un tiers peut-il contester directement la validité d'un contrat administratif, et par quel recours ?
+s: Tout tiers susceptible d'être lésé dans ses intérêts de façon suffisamment directe et certaine peut contester la validité du contrat devant le juge du contrat, par un recours de plein contentieux, dans les deux mois de sa publicité.
+po: Le contentieux des contrats est un plein contentieux subjectif, même pour les tiers. Le REP subsiste seulement pour les clauses réglementaires (Cayzeele) et le recrutement des agents (Ville de Lisieux).
+
+@coiffeurs | Syndicat des patrons coiffeurs de Limoges | CE, 28 déc. 1906 | CE | 1906 | 2 | 11
+ap: Un syndicat peut agir pour défendre l'intérêt collectif de la profession
+h: Pour saisir le juge, il faut un intérêt à agir. Un groupement peut-il défendre l'intérêt de toute une profession, et pas seulement le sien ?
+f: Un syndicat de patrons coiffeurs conteste un arrêté préfectoral relatif à la fermeture des salons de coiffure.
+pr: Le syndicat forme un recours pour excès de pouvoir devant le Conseil d'État.
+q: Un syndicat a-t-il intérêt à agir contre une mesure qui touche l'ensemble de la profession qu'il représente ?
+s: Oui : le syndicat est recevable à défendre l'intérêt collectif de la profession, distinct des intérêts individuels de ses membres.
+po: Naissance de l'intérêt collectif. Il permet d'attaquer une mesure individuelle favorable à un tiers, pas une mesure défavorable qui ne nuit qu'à son destinataire.
+
+@prefet-eure | Préfet de l'Eure | CE, 30 mai 1913 | CE | 1913 | 2 | 11
+ap: Une personne publique ne peut demander au juge ce qu'elle peut décider elle-même
+nf: 1
+h: L'administration dispose du privilège du préalable : elle décide seule et ses décisions s'imposent. Que se passe-t-il si elle préfère saisir le juge plutôt que décider ?
+q: L'administration peut-elle demander au juge une mesure qu'elle a le pouvoir de prendre elle-même ?
+s: Non : disposant du pouvoir de décider, l'administration doit l'exercer ; son recours, qui tend à décharger sur le juge ce qu'elle peut faire seule, est irrecevable.
+po: Contrepartie du privilège du préalable. La règle cède quand l'administration renonce à la voie d'autorité : contrats et gestion des SPIC.
+
+@fairvesta | Fairvesta et Numericable | CE, Ass., 21 mars 2016 | CE | 2016 | 3 | 11
+ap: Le REP est ouvert contre les actes de droit souple aux effets notables
+h: Les autorités de régulation recommandent, avertissent, prennent position. Rien d'impératif, donc pas de décision, donc pas de recours. Mais les entreprises visées ne peuvent pas ignorer ces prises de position.
+f: L'AMF publie des communiqués mettant en garde les investisseurs contre des produits commercialisés par la société Fairvesta. L'Autorité de la concurrence prend position sur une opération de concentration intéressant Numericable.
+pr: Les sociétés demandent l'annulation de ces actes au Conseil d'État, qui statue en Assemblée par deux arrêts du même jour.
+q: Un acte de droit souple, qui n'impose rien, peut-il faire l'objet d'un recours pour excès de pouvoir ?
+s: Oui, lorsque cet acte est de nature à produire des effets notables, notamment de nature économique, ou a pour objet d'influer de manière significative sur le comportement de ses destinataires.
+po: Brèche dans la règle de la décision. Étendue aux actes de portée générale, circulaires et lignes directrices, par GISTI (2020).
+x: Les communiqués de l'AMF sont-ils des décisions impératives ? || Non : ils n'imposent rien. C'est justement pourquoi l'arrêt innove.
+x: Tout acte de droit souple est-il désormais attaquable ? || Non : seulement s'il a des effets notables ou une influence significative sur les comportements.
+
+@bedarieux | Syndicat CGT des hospitaliers de Bédarieux | CE, Ass., 15 avr. 1996 | CE | 1996 | 1 | 11
+ap: Le déféré préfectoral est ouvert contre toute délibération, même préparatoire
+nf: 1
+h: Les actes préparatoires ne font pas grief : on attaque la décision finale. Le préfet, chargé du contrôle de légalité, est-il tenu par la même limite ?
+q: Le préfet peut-il déférer au juge une délibération d'une collectivité qui n'est qu'un acte préparatoire ?
+s: Oui : le déféré préfectoral est ouvert contre toutes les délibérations des collectivités territoriales, même celles qui ne font pas grief.
+po: Le contrôle de légalité du préfet est plus large que le recours des particuliers.
+
+@hardouin-marie | Hardouin et Marie | CE, Ass., 17 févr. 1995 | CE | 1995 | 3 | 11
+ap: Le juge regarde les effets concrets d'une mesure d'ordre intérieur pour admettre le recours
+h: À l'armée, à l'école, en prison, les mesures internes étaient insusceptibles de recours : de minimis non curat praetor. Le droit au recours en sortait amoindri.
+f: Un marin reçoit dix jours d'arrêts pour être rentré ivre à bord. Un détenu est placé en cellule de punition.
+pr: Les deux recours pour excès de pouvoir sont jugés par l'Assemblée du contentieux le même jour.
+q: Une punition infligée à un militaire ou à un détenu, qualifiée de mesure d'ordre intérieur, peut-elle être déférée au juge de l'excès de pouvoir ?
+s: Oui, eu égard à sa nature et à sa gravité : les arrêts pèsent sur la carrière du militaire, la cellule de punition prive le détenu de droits et peut peser sur ses réductions de peine. Ces mesures sont attaquables.
+po: Recul des mesures d'ordre intérieur. Le contentieux pénitentiaire se développe, devant le juge administratif.
+x: La mise en cellule de punition relève-t-elle du juge judiciaire, puisqu'elle concerne un détenu ? || Non : elle ne touche pas la nature ou les limites de la peine, c'est le fonctionnement du service pénitentiaire.
+x: Toute mesure prise en prison est-elle désormais attaquable ? || Non : le juge regarde la nature et les effets de chaque mesure.
+
+@mme-b-2015 | Mme B. | CE, Sect., 25 sept. 2015 | CE | 2015 | 1 | 11
+ap: Une mesure d'ordre intérieur visant un agent est attaquable si elle traduit une discrimination
+nf: 1
+h: Les mesures d'organisation du service qui touchent un agent sans affecter ses droits restaient hors du prétoire. Mais une discrimination ne peut échapper au juge.
+q: Un agent public peut-il attaquer une mesure d'ordre intérieur qui le concerne ?
+s: En principe non, sauf si elle porte atteinte à ses droits et prérogatives, ou si elle traduit une discrimination : elle peut alors être déférée au juge.
+po: Solution jugée maladroite par le cours : une mesure attaquable n'est plus, par définition, une mesure d'ordre intérieur.
+
+@beaulieu | Centre médico-pédagogique de Beaulieu | CE, Sect., 10 juill. 1964 | CE | 1964 | 2 | 12
+ap: Le recours gracieux ou hiérarchique est ouvert sans texte contre toute décision
+nf: 1
+h: Avant d'aller devant le juge, on peut demander à l'administration de revenir sur sa décision. Faut-il un texte pour l'y autoriser ?
+q: Un recours administratif est-il ouvert contre une décision en l'absence de texte ?
+s: Oui : le recours gracieux et le recours hiérarchique sont ouverts même sans texte contre toute décision administrative.
+po: Principe général du droit. Exercé dans le délai, ce recours proroge le délai du recours contentieux.
+
+@czabaj | Czabaj | CE, Ass., 13 juill. 2016 | CE | 2016 | 3 | 12
+ap: Sans mention des voies et délais, le recours doit être exercé dans un délai raisonnable, en principe un an
+h: Une décision individuelle qui ne mentionne pas les voies et délais de recours ne fait pas courir le délai de deux mois. Elle reste donc contestable indéfiniment, ce qui menace la stabilité des situations.
+f: Un ancien brigadier de police se voit concéder une pension de retraite en 1991. La notification ne mentionne pas correctement les délais de recours. Il la conteste en 2014, plus de vingt ans après.
+pr: Le tribunal administratif rejette sa demande ; l'affaire vient en cassation devant le Conseil d'État.
+q: L'absence de mention des voies et délais de recours permet-elle de contester une décision individuelle sans aucune limite de temps ?
+s: Non : le principe de sécurité juridique fait obstacle à la contestation indéfinie d'une décision connue de son destinataire. Le recours doit être exercé dans un délai raisonnable, qui ne peut en principe excéder un an à compter de la notification ou de la connaissance de la décision.
+po: Le juge crée un délai que le texte ne prévoit pas. Critiqué comme une atteinte au droit au recours, il a été étendu à d'autres contentieux.
+x: Le délai de recours de droit commun est-il désormais d'un an ? || Non : il reste de deux mois. Le délai raisonnable ne joue que lorsque ce délai n'a pas couru.
+x: La décision devient-elle illégale faute de mention des voies et délais ? || Non : la publicité n'affecte pas la légalité, seulement le déclenchement du délai.
+
+@intercopie | Société Intercopie | CE, Sect., 20 févr. 1953 | CE | 1953 | 3 | 12
+ap: Après le délai, on ne peut plus invoquer une cause juridique nouvelle
+nf: 1
+h: En excès de pouvoir, les moyens se rangent en deux causes juridiques : la légalité externe et la légalité interne. Peut-on en ajouter une en cours d'instance ?
+q: Un requérant peut-il, après l'expiration du délai de recours, soulever un moyen relevant d'une cause juridique qu'il n'a pas invoquée dans le délai ?
+s: Non : passé le délai, seuls sont recevables les moyens qui se rattachent à une cause juridique déjà invoquée. Un moyen de légalité externe ne peut plus être ajouté à une requête fondée sur la seule légalité interne, et inversement.
+po: Il faut « ouvrir les deux portes » dès la requête. Les moyens d'ordre public y échappent. Solution critiquée : elle pousse à choisir ses moyens dans la précipitation.
+x: Le requérant peut-il ajouter un nouveau moyen de légalité interne après le délai, s'il avait déjà invoqué la légalité interne ? || Oui : la cause juridique était ouverte, le moyen nouveau s'y rattache.
+x: L'incompétence de l'auteur de l'acte peut-elle être relevée après le délai ? || Oui : c'est un moyen d'ordre public, qui échappe à la règle.
+
+@cfdt-2018 | Fédération des finances et affaires économiques de la CFDT | CE, Ass., 18 mai 2018 | CE | 2018 | 2 | 12
+ap: Après le délai, les vices de forme et de procédure d'un règlement ne peuvent plus être invoqués par voie d'exception
+h: L'exception d'illégalité d'un acte réglementaire est perpétuelle : on peut l'invoquer à l'appui d'un recours contre une mesure d'application, sans condition de délai. Faut-il que tout vice, même de pure forme, reste invocable indéfiniment ?
+f: Un syndicat conteste le refus d'abroger un décret, en invoquant notamment des irrégularités de la procédure suivie lors de son adoption.
+pr: Le Conseil d'État statue en Assemblée.
+q: Les vices de forme et de procédure d'un acte réglementaire peuvent-ils être invoqués par voie d'exception après l'expiration du délai de recours ?
+s: Non : passé le délai de recours contentieux, la légalité externe d'un acte réglementaire ne peut plus être contestée par voie d'exception ni à l'appui d'un recours contre le refus de l'abroger. Seules la légalité interne et l'incompétence restent invocables.
+po: Nouvelle limite à l'exception d'illégalité perpétuelle, au nom de la sécurité juridique.
+
+@magiera | Magiera | CE, Ass., 28 juin 2002 | CE | 2002 | 2 | 12
+ap: La durée excessive d'une procédure engage la responsabilité de l'État
+h: La lenteur des juridictions administratives a valu à la France des condamnations par la Cour EDH sur le fondement du délai raisonnable.
+f: Un requérant a attendu plus de sept ans le jugement de son affaire par un tribunal administratif.
+pr: Il demande à l'État réparation du préjudice causé par cette durée ; l'affaire vient devant le Conseil d'État.
+q: Le justiciable peut-il obtenir réparation du préjudice causé par la durée excessive d'une procédure devant le juge administratif ?
+s: Oui : le droit à un jugement dans un délai raisonnable est un principe général du fonctionnement des juridictions administratives ; sa méconnaissance engage la responsabilité de l'État pour faute.
+po: Le juge répond lui-même aux exigences de l'article 6 § 1 CESDH, à côté des réformes de la procédure (CAA, juge unique, référés).
+
+@huglo | Huglo | CE, Ass., 2 juill. 1982 | CE | 1982 | 2 | 12
+ap: Le caractère exécutoire des décisions administratives est la règle fondamentale du droit public
+nf: 1
+h: Le recours devant le juge administratif n'a pas d'effet suspensif. Ce principe a-t-il une valeur particulière ?
+q: Une décision administrative attaquée devant le juge doit-elle continuer à être exécutée ?
+s: Oui : le caractère exécutoire des décisions administratives est « la règle fondamentale du droit public ». Le recours n'est pas suspensif, sauf sursis ou suspension prononcé par le juge.
+po: Fondement du privilège du préalable. Sa contrepartie est aujourd'hui le référé-suspension (art. L. 521-1 CJA).
+
+@amis-terre | Les Amis de la Terre | CE, Ass., 10 juill. 2020 | CE | 2020 | 2 | 12
+ap: Astreinte record contre l'État pour inexécuter une décision de justice
+h: Le juge administratif peut, depuis la loi du 8 février 1995, adresser des injonctions à l'administration, sous astreinte. Restait à savoir s'il oserait frapper fort contre l'État.
+f: En 2017, le Conseil d'État a enjoint au Gouvernement de ramener sous les valeurs limites la pollution de l'air dans plusieurs zones. Trois ans après, les seuils sont toujours dépassés dans certaines.
+pr: Les associations demandent au Conseil d'État d'assurer l'exécution de sa décision.
+q: Le juge peut-il contraindre l'État à exécuter une décision de justice par une astreinte d'un montant dissuasif ?
+s: Oui : constatant l'inexécution, le Conseil d'État prononce contre l'État une astreinte de 10 millions d'euros par semestre de retard.
+po: Le pouvoir d'injonction et d'astreinte devient effectif, même contre l'État.
+
+@prefet-guyane-1 | Préfet de la Guyane | TC, 27 nov. 1952 | TC | 1952 | 3 | 13
+ap: Organisation de la justice : juge administratif ; fonctionnement : juge judiciaire
+h: L'exécutif organise la justice judiciaire : décrets, carte judiciaire, nominations. Quel juge connaît des litiges nés de cette organisation, et de son mauvais fonctionnement ?
+f: Faute de magistrats nommés en nombre suffisant, les juridictions de Guyane cessent de fonctionner. Un officier ministériel demande réparation du préjudice qu'il en subit.
+pr: Le préfet élève le conflit ; le Tribunal des conflits est saisi.
+q: Quel juge connaît d'une action en responsabilité dirigée contre l'État en raison de la paralysie de juridictions judiciaires faute de magistrats ?
+s: Le juge administratif : le litige porte sur l'organisation même du service public de la justice, et non sur l'exercice de la fonction juridictionnelle, qui relèverait du juge judiciaire.
+po: Distinction clé entre organisation et fonctionnement de la justice judiciaire.
+x: Une décision rendue par un tribunal judiciaire peut-elle être contestée devant le juge administratif ? || Non : c'est le fonctionnement de la justice, qui relève du seul juge judiciaire.
+x: Le juge administratif est-il ici compétent parce que l'État est en cause ? || Non : c'est la nature de l'activité, l'organisation du service, qui le désigne.
+
+@falco | Falco et Vidaillac | CE, Ass., 17 avr. 1953 | CE | 1953 | 1 | 13
+ap: L'élection des membres du CSM relève du juge administratif
+nf: 1
+h: Le Conseil supérieur de la magistrature participe à la carrière des magistrats. Sa composition relève-t-elle de l'organisation de la justice ?
+q: Le juge administratif est-il compétent pour connaître de la désignation des membres du Conseil supérieur de la magistrature ?
+s: Oui : la désignation des membres du CSM touche à l'organisation du service public de la justice ; le Conseil d'État s'en reconnaît juge.
+po: Application de Préfet de la Guyane. La carrière des magistrats, agents publics, relève aussi du juge administratif.
+
+@baud | Consorts Baud | CE, Sect., 11 mai 1951 | CE | 1951 | 2 | 13
+ap: Les opérations de police judiciaire relèvent du juge judiciaire
+h: La police administrative prévient, la police judiciaire recherche les auteurs d'infractions. Un dommage causé par la police relève-t-il du même juge dans les deux cas ?
+f: Un individu est tué par des policiers lors d'une opération destinée à arrêter des malfaiteurs recherchés.
+pr: Ses proches demandent réparation à l'État devant la juridiction administrative ; le Conseil d'État statue en Section.
+q: Le juge administratif est-il compétent pour réparer un dommage causé au cours d'une opération de police judiciaire ?
+s: Non : l'opération se rattache à la police judiciaire, qui relève du fonctionnement de la justice ; seul le juge judiciaire est compétent.
+po: Le critère est la finalité de l'opération : prévenir (administrative) ou réprimer une infraction déterminée (judiciaire).
+
+@couiteas | Couitéas | CE, 30 nov. 1923 | CE | 1923 | 3 | 13
+ap: Le refus du concours de la force publique pour exécuter un jugement engage la responsabilité de l'État
+h: Le justiciable qui a gagné son procès a droit à l'exécution du jugement. Mais l'État peut refuser d'envoyer la force publique, pour éviter des troubles.
+f: M. Couitéas obtient en justice l'expulsion de tribus installées sur des terres qu'il revendique en Tunisie. L'administration refuse d'y prêter la force publique, par crainte de troubles graves.
+pr: Il demande réparation au Conseil d'État.
+q: L'État qui refuse, pour un motif d'ordre public, de prêter la force publique à l'exécution d'un jugement engage-t-il sa responsabilité ?
+s: Le refus est légal, l'État pouvant estimer que l'ordre public l'exige. Mais le justiciable ne saurait supporter seul cette charge : il a droit à réparation, en dehors de toute faute, sur le fondement de l'égalité devant les charges publiques.
+po: Le refus du concours se détache du fonctionnement de la justice : compétence administrative. Grand arrêt de la responsabilité sans faute pour rupture d'égalité.
+x: Le refus du concours de la force publique est-il illégal ? || Non : il est légal ; c'est la charge excessive qui est réparée.
+x: Le juge judiciaire est-il compétent puisqu'il s'agit d'exécuter un jugement judiciaire ? || Non : le refus est une décision administrative, détachable du fonctionnement de la justice.
+
+@president-an | Président de l'Assemblée nationale | CE, Ass., 5 mars 1999 | CE | 1999 | 2 | 13
+ap: Les marchés publics des assemblées relèvent du juge administratif
+nf: 1
+h: Les actes des services des assemblées échappent en principe à tout juge, au nom de leur indépendance. L'ordonnance de 1958 ne prévoit que deux exceptions : les dommages et les litiges des agents.
+q: Le juge administratif peut-il connaître d'un marché passé par une assemblée parlementaire ?
+s: Oui : les marchés conclus par les assemblées en vue de la réalisation de travaux publics ou de la fourniture de biens et services ont un caractère administratif ; le juge administratif en connaît.
+po: Troisième exception, jurisprudentielle, à l'immunité des actes des services parlementaires.
+
+@prince-napoleon-1 | Prince Napoléon | CE, 19 févr. 1875 | CE | 1875 | 3 | 13
+ap: Le mobile politique ne suffit plus à faire un acte de gouvernement
+h: Sous le Second Empire, le Conseil d'État refusait de juger tout acte inspiré par un motif politique. La République naissante peut-elle garder cette immunité si large ?
+f: Le prince Napoléon-Jérôme Bonaparte, général de division sous l'Empire, n'est plus inscrit sur l'annuaire militaire de 1873. Il conteste le refus du ministre de la Guerre de l'y réinscrire.
+pr: Il saisit le Conseil d'État.
+q: Un acte inspiré par un mobile politique échappe-t-il par là même à tout contrôle du juge ?
+s: Non : le Conseil d'État examine le recours au fond, sans s'arrêter au mobile politique, et le rejette, le grade de général de division du prince tenant à sa qualité de membre de la famille impériale.
+po: Abandon du mobile politique. Les actes de gouvernement deviennent une liste dressée au cas par cas.
+x: L'arrêt reconnaît-il au prince le droit d'être réinscrit sur l'annuaire ? || Non : la requête est rejetée au fond. L'apport tient à ce que le juge accepte de l'examiner.
+x: Les actes de gouvernement disparaissent-ils avec Prince Napoléon ? || Non : ils subsistent, mais par liste, et non plus par le mobile.
+
+@mme-ba | Mme Ba | CE, Ass., 9 avr. 1999 | CE | 1999 | 1 | 13
+ap: La nomination d'un membre du Conseil constitutionnel est un acte de gouvernement
+nf: 1
+h: Le Président de la République nomme des membres du Conseil constitutionnel. Un tel acte est-il administratif ?
+q: Le juge administratif peut-il contrôler la nomination d'un membre du Conseil constitutionnel ?
+s: Non : cette nomination touche aux rapports entre pouvoirs publics constitutionnels ; c'est un acte de gouvernement, que le juge administratif n'a pas compétence pour connaître.
+po: Exemple d'acte de gouvernement dans les rapports de l'exécutif et du Conseil constitutionnel.
+
+@megret | Mégret | CE, Ass., 25 sept. 1998 | CE | 1998 | 2 | 13
+ap: Le décret confiant une mission à un parlementaire est détachable : il peut être contrôlé
+h: Les actes de l'exécutif dans ses rapports avec le Parlement sont des actes de gouvernement. Mais tout acte qui vise un parlementaire relève-t-il de ces rapports ?
+f: Un décret charge un député d'une mission temporaire auprès d'un ministre. Un homme politique le conteste.
+pr: Le Conseil d'État statue en Assemblée.
+q: Le décret qui confie une mission temporaire à un parlementaire est-il un acte de gouvernement ?
+s: Non : il est détachable des rapports entre pouvoirs publics constitutionnels ; le juge administratif en contrôle la légalité.
+po: La théorie de l'acte détachable resserre les actes de gouvernement, dans l'ordre interne aussi.
+
+@saleh | Mme Saleh | CE, Sect., 11 févr. 2011 | CE | 2011 | 1 | 13
+ap: Responsabilité sans faute de l'État du fait d'une convention internationale
+nf: 1
+h: Une convention internationale peut imposer à certains une charge particulière. L'État doit-il la réparer ?
+q: La responsabilité de l'État peut-elle être engagée du fait de l'application d'une convention internationale ?
+s: Oui, sans faute, sur le fondement de l'égalité devant les charges publiques, lorsque le préjudice est grave et spécial, que la convention ne l'exclut pas et qu'il n'est pas la contrepartie d'un avantage.
+po: Le pouvoir fédératif n'est pas une zone de non-responsabilité.
+
+@greenpeace | Greenpeace France | CE, Ass., 29 sept. 1995 | CE | 1995 | 2 | 13
+ap: La reprise des essais nucléaires est un acte de gouvernement
+h: Les actes qui touchent aux relations internationales échappent au juge. La reprise d'essais nucléaires en est-elle un ?
+f: En 1995, le Président de la République décide de reprendre une dernière série d'essais nucléaires dans le Pacifique. Une association en demande l'annulation.
+pr: Le Conseil d'État statue en Assemblée.
+q: Le juge administratif peut-il contrôler la décision de reprendre les essais nucléaires ?
+s: Non : cette décision n'est pas détachable de la conduite des relations internationales de la France ; c'est un acte de gouvernement.
+po: Illustration des actes de gouvernement internationaux, à côté de la négociation des traités et des relations diplomatiques.
+
+@hong-kong | Royaume-Uni et Gouverneur de Hong Kong | CE, Ass., 15 oct. 1993 | CE | 1993 | 2 | 13
+ap: Le refus d'extrader est un acte détachable des relations internationales
+h: L'extradition met en jeu deux États. Le refus de la France d'extrader relève-t-il du domaine réservé des relations internationales ?
+f: Le Royaume-Uni demande l'extradition d'un ressortissant vers Hong Kong. Le Gouvernement français la refuse.
+pr: L'État requérant attaque le refus devant le Conseil d'État.
+q: Le refus d'extrader opposé à un État étranger est-il un acte de gouvernement ?
+s: Non : il est détachable de la conduite des relations internationales ; le juge administratif en contrôle la légalité, à la demande de l'État requérant.
+po: Un État étranger peut agir devant le juge administratif. L'acte détachable réduit les actes de gouvernement internationaux.
+
+@gisti-1992 | GISTI (1992) | CE, 23 sept. 1992 | CE | 1992 | 1 | 13
+ap: Une circulaire liée à la conduite des relations internationales n'est pas détachable
+nf: 1
+h: La théorie de l'acte détachable dépend de chaque espèce. Une mesure interne peut-elle être indétachable des relations internationales ?
+q: La circulaire suspendant l'inscription des étudiants irakiens dans les universités françaises est-elle détachable des relations internationales ?
+s: Non : prise dans le contexte du conflit avec l'Irak, elle n'est pas détachable de la conduite des relations internationales ; le juge refuse d'en connaître.
+po: Jurisprudence casuistique : le détachable se décide au cas par cas.
+
+@delmas | Delmas | CC, 11 juin 1981 | CC | 1981 | 1 | 13
+ap: Le Conseil constitutionnel accepte de juger certains actes préparatoires des législatives
+nf: 1
+h: Le Conseil constitutionnel juge les élections nationales, mais il se limitait aux opérations de vote. Les actes qui les préparent échappaient-ils à tout juge ?
+q: Le Conseil constitutionnel peut-il statuer, avant le scrutin, sur un acte préparatoire aux élections législatives ?
+s: Oui : il accepte de connaître du décret de convocation des électeurs pour les élections législatives.
+po: Première ouverture, pour les législatives. Le Conseil d'État reste juge des autres actes préparatoires.
+
+@hauchemaille | Hauchemaille | CC, 25 juill. 2000 | CC | 2000 | 2 | 13
+ap: Le Conseil constitutionnel accepte de juger les actes préparatoires du référendum
+h: Pour éviter un déni de justice, le Conseil d'État s'était reconnu compétent pour les actes préparatoires des élections nationales. Le Conseil constitutionnel va-t-il reprendre la main ?
+f: Un électeur conteste le décret convoquant les électeurs pour le référendum sur le quinquennat.
+pr: Le Conseil constitutionnel est saisi directement de la requête.
+q: Le Conseil constitutionnel peut-il statuer sur les actes préparatoires d'un référendum ?
+s: Oui, à titre exceptionnel : lorsque l'irrecevabilité risquerait de compromettre gravement l'efficacité de son contrôle, vicierait le déroulement des opérations ou porterait atteinte au fonctionnement normal des pouvoirs publics, il statue. Au fond, la requête est rejetée.
+po: Le Conseil d'État reste la roue de secours quand le Conseil constitutionnel décline sa compétence.
+
+@monpeurt | Monpeurt | CE, Ass., 31 juill. 1942 | CE | 1942 | 2 | 14
+ap: Les décisions d'un organisme privé chargé d'un service public sont des actes administratifs
+h: Sous Vichy, des comités d'organisation, organismes privés, dirigent les branches de l'économie et prennent des décisions obligatoires. Sont-elles des actes administratifs ?
+f: Le comité d'organisation des industries du verre ordonne la fermeture d'une usine de tubes de verre. Son exploitant, M. Monpeurt, la conteste.
+pr: Il forme un recours pour excès de pouvoir devant le Conseil d'État.
+q: Une décision prise par une personne privée chargée d'un service public peut-elle être déférée au juge administratif ?
+s: Oui : le comité, organisme privé, est chargé d'un service public et dispose de prérogatives de puissance publique ; ses décisions sont des actes administratifs, que le Conseil d'État contrôle.
+po: La compétence administrative pour les décisions des personnes privées est jurisprudentielle : elle n'entre pas dans le PFRLR de 1987.
+
+@septfonds | Septfonds | TC, 16 juin 1923 | TC | 1923 | 3 | 14
+ap: Le juge civil interprète les règlements, mais renvoie leur appréciation de légalité au juge administratif
+h: Devant le juge civil, une partie invoque l'illégalité d'un acte administratif. Le juge civil peut-il trancher, ou doit-il renvoyer ?
+f: Un commerçant réclame à une compagnie de chemin de fer réparation de marchandises perdues. Le litige met en cause un arrêté ministériel réglementant les transports militaires.
+pr: Le Tribunal des conflits est saisi.
+q: Le juge judiciaire civil peut-il interpréter et apprécier la légalité d'un acte administratif ?
+s: Il peut interpréter un acte réglementaire, mais il ne peut pas en apprécier la légalité, ni interpréter un acte individuel : il doit poser une question préjudicielle au juge administratif.
+po: Base du régime des questions préjudicielles, atténué par SCEA du Chéneau (2011). Le juge pénal, lui, a la plénitude de juridiction.
+x: Le juge civil doit-il renvoyer au juge administratif l'interprétation d'un décret ? || Non : il interprète lui-même un acte réglementaire ; il renvoie l'appréciation de légalité.
+x: Le juge répressif est-il tenu par la même règle ? || Non : il a la plénitude de juridiction (art. 111-5 C. pén., 1992).
+
+@sud-sante | Fédération Sud Santé Sociaux | CE, Sect., 23 mars 2012 | CE | 2012 | 2 | 14
+ap: Le juge administratif peut constater l'illégalité manifeste d'un acte de droit privé
+h: Le juge administratif doit poser une question préjudicielle au juge judiciaire sur la validité d'un acte de droit privé. Après SCEA du Chéneau, la règle miroir s'impose-t-elle ?
+f: Un arrêté ministériel étend un accord collectif de droit privé. Un syndicat conteste l'arrêté en invoquant l'illégalité de l'accord.
+pr: Le Conseil d'État statue en Section.
+q: Le juge administratif peut-il apprécier lui-même la validité d'une convention collective dont dépend la légalité de l'arrêté d'extension ?
+s: Oui, lorsque l'illégalité est manifeste au vu d'une jurisprudence établie du juge judiciaire ; à défaut, il doit poser une question préjudicielle.
+po: Symétrie avec SCEA du Chéneau : la question préjudicielle cède devant l'évidence.
+
+@canasse | Dame veuve Canasse | TC, 17 oct. 1966 | TC | 1966 | 3 | 14
+ap: Les litiges entre un SPIC et ses usagers relèvent du juge judiciaire
+h: Le SPIC est géré comme une entreprise. Mais quand c'est une personne publique qui le gère, l'élément organique tire vers le juge administratif.
+f: Le litige oppose un usager à un service public industriel et commercial géré par une personne publique.
+pr: Le Tribunal des conflits tranche la question de compétence.
+q: Quel juge connaît des litiges entre un SPIC et ses usagers ?
+s: Le juge judiciaire : les liens entre un service public industriel et commercial et ses usagers sont des rapports de droit privé.
+po: Bloc de compétence judiciaire, qui neutralise même le contrat à clause exorbitante (Campanon-Rey) et les dommages de travaux publics (Dame Galland).
+x: L'usager peut-il saisir le juge administratif parce que le SPIC est géré par une personne publique ? || Non : le critère matériel l'emporte, compétence judiciaire.
+x: Un acte réglementaire d'organisation du SPIC relève-t-il aussi du juge judiciaire ? || Non : l'acte administratif pris avec des prérogatives de puissance publique reste au juge administratif.
+
+@sfei | Syndicat français de l'Express international | TC, 19 janv. 1998 | TC | 1998 | 1 | 14
+ap: L'usager d'un SPIC qui attaque un acte administratif d'organisation saisit le juge administratif
+nf: 1
+h: Le bloc de compétence judiciaire des usagers de SPIC connaît une exception.
+q: Le juge administratif est-il compétent quand l'usager d'un SPIC conteste un acte pris dans l'exercice de prérogatives de puissance publique ?
+s: Oui : l'acte administratif relatif à l'organisation du service, pris avec des prérogatives de puissance publique, relève du juge administratif.
+po: Exception au bloc Canasse.
+
+@campanon-rey | Établissements Campanon-Rey | CE, Sect., 13 oct. 1961 | CE | 1961 | 2 | 14
+ap: Le contrat entre un SPIC et son usager est de droit privé, même avec une clause exorbitante
+nf: 1
+h: Normalement, une clause exorbitante du droit commun fait d'un contrat d'une personne publique un contrat administratif.
+q: Le contrat liant un SPIC à son usager devient-il administratif parce qu'il contient une clause exorbitante ?
+s: Non : le contrat conclu entre un SPIC et son usager est toujours de droit privé, même s'il contient une clause exorbitante du droit commun.
+po: Force du bloc de compétence judiciaire.
+
+@galland | Dame Galland | TC, 24 juin 1954 | TC | 1954 | 2 | 14
+ap: Le dommage de travaux publics subi par l'usager d'un SPIC relève du juge judiciaire
+nf: 1
+h: La loi du 28 pluviôse an VIII donne au juge administratif les dommages de travaux publics. L'usager d'un SPIC en profite-t-il ?
+q: Quel juge connaît du dommage causé par un ouvrage public à l'usager d'un SPIC ?
+s: Le juge judiciaire : le lien d'usager prime ; le dommage subi dans la fourniture du service relève du droit privé.
+po: Le bloc usager neutralise la loi de pluviôse. Pour un tiers, au contraire, le juge administratif est compétent.
+
+@labat | Demoiselle Labat | CE, Sect., 24 nov. 1967 | CE | 1967 | 2 | 14
+ap: Celui qui ne vient pas utiliser le service n'est pas usager, mais tiers
+h: Le bloc judiciaire ne joue que pour l'usager du SPIC. Encore faut-il savoir qui est usager.
+f: Des personnes venues assister à la cérémonie du centenaire d'une gare montent sur une marquise, qui s'effondre. Elles ne venaient pas prendre le train.
+pr: Les victimes demandent réparation ; le Conseil d'État statue en Section.
+q: Les victimes d'un ouvrage d'un SPIC qui n'utilisaient pas le service sont-elles des usagers ?
+s: Non : elles ne sont pas usagers du service ferroviaire, mais tiers victimes d'un ouvrage public ; le juge administratif est compétent.
+po: La qualité d'usager s'apprécie au regard du service, pas de l'ouvrage. Elle est entendue largement : candidat usager, voyageur sans billet.
+
+@barbaza | Dame veuve Barbaza | CE, Sect., 1958 | CE | 1958 | 1 | 14
+ap: L'usager est le titulaire du contrat, pas son préposé
+nf: 1
+h: Le salarié d'une entreprise abonnée à un SPIC est-il usager du service ?
+q: Le préposé d'un abonné, blessé par une installation du SPIC, est-il usager ?
+s: Non : l'usager est le titulaire du contrat ou de l'abonnement ; son salarié est un tiers.
+po: Limite de la notion d'usager, entendue largement par ailleurs.
+
+@melinette | Dame Mélinette | TC, 11 juill. 1933 | TC | 1933 | 2 | 14
+ap: Les litiges entre un SPIC et les tiers relèvent en principe du juge judiciaire
+nf: 1
+h: Pas de bloc de compétence pour les tiers, mais un principe.
+q: Quel juge connaît du dommage causé à un tiers par le fonctionnement d'un SPIC ?
+s: En principe le juge judiciaire, sauf acte administratif pris avec des prérogatives de puissance publique (Matisse) ou dommage de travaux publics (loi de pluviôse).
+po: Principe judiciaire, deux exceptions administratives.
+
+@matisse | Matisse | TC, 22 nov. 1993 | TC | 1993 | 1 | 14
+ap: Le tiers qui conteste un acte administratif d'un SPIC saisit le juge administratif
+nf: 1
+h: Le principe Mélinette connaît une exception.
+q: Le juge administratif est-il compétent quand un tiers conteste un acte du gestionnaire public d'un SPIC pris avec des prérogatives de puissance publique ?
+s: Oui : l'acte administratif reste au juge administratif, même dans un SPIC.
+po: Exception au principe judiciaire pour les tiers.
+
+@jalenques | Jalenques de Labeau | CE, Sect., 8 mars 1957 | CE | 1957 | 2 | 14
+ap: Dans un SPIC, seuls le directeur et le comptable public sont agents de droit public
+nf: 1
+h: Les agents contractuels d'un SPIC relèvent du droit privé. Y a-t-il des exceptions ?
+q: Le directeur d'un SPIC géré par une personne publique est-il un agent de droit privé ?
+s: Non : le directeur du service et le chef de la comptabilité, s'il a la qualité de comptable public, sont des agents de droit public ; les autres sont de droit privé.
+po: Deux exceptions au droit privé des agents de SPIC. Quel que soit son statut, l'agent qui conteste un acte réglementaire d'organisation saisit le juge administratif (Barbier, 1968).
+
+@courriere | Courrière | CE, mars 1975 | CE | 1975 | 1 | 14
+ap: Le domaine privé qui sert d'assise à un SPA relève du juge administratif
+nf: 1
+h: La gestion du domaine privé relève du juge judiciaire. Mais une forêt communale peut servir de support à un service public.
+q: Quel juge connaît d'un dommage lié à une parcelle du domaine privé affectée à un service public administratif ?
+s: Le juge administratif : le domaine privé sert ici d'assise à un SPA.
+po: Première des trois exceptions administratives à la compétence judiciaire sur le domaine privé.
+
+@brasserie-theatre | SARL Brasserie du Théâtre | TC, 22 nov. 2010 | TC | 2010 | 3 | 14
+ap: Domaine privé : gestion au juge judiciaire, disposition au juge administratif
+h: Pendant vingt ans, la jurisprudence a utilisé la notion floue d'acte « détachable » de la gestion du domaine privé, qui relevait du juge administratif.
+f: Une commune met fin à la relation contractuelle par laquelle elle louait à une brasserie un local de son domaine privé. La brasserie conteste.
+pr: Le Tribunal des conflits est saisi de la question de compétence.
+q: Quel juge connaît des litiges nés de la gestion du domaine privé d'une personne publique ?
+s: Le juge judiciaire, pour les actes de gestion, qui ne mettent en cause que des rapports de droit privé ; le juge administratif pour les actes de disposition, qui affectent le périmètre ou la consistance du domaine.
+po: Retour à la distinction civiliste gestion / disposition. Un principe judiciaire, trois exceptions : service public, ouvrage public, acte de disposition.
+x: Le bail d'un local du domaine privé est-il un contrat administratif ? || Non : c'est un acte de gestion, de droit privé ; juge judiciaire.
+x: La vente d'une parcelle du domaine privé relève-t-elle du juge judiciaire ? || Non : c'est un acte de disposition, qui relève du juge administratif.

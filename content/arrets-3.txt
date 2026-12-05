@@ -56,7 +56,8 @@ q: Quels sont les ministres responsables tenus de contresigner les actes du Pré
 s: Ce sont les ministres auxquels incombent à titre principal la préparation et l'application de l'acte.
 po: À ne pas confondre avec les ministres chargés de l'exécution des actes du Premier ministre (art. 22, Sicard).
 
-@barbier | Époux Barbier | TC, 15 janv. 1968 | TC | 1968 | 2 | 7
+@barbier | Époux Barbier | TC, 15 janv. 1968 | TC | 1968 | 2 | 7,14
+ap14: L'agent d'un SPIC qui conteste un acte réglementaire d'organisation saisit le juge administratif
 ap: Règlement d'organisation d'un SPIC, même par une personne privée : acte administratif
 h: Dans les années 1960, le règlement d'Air France interdit aux hôtesses de se marier. Mme Barbier se marie et perd son emploi. Air France est une société, son personnel relève du droit privé. Mais ce règlement, qui organise un service public, est-il vraiment privé ?
 f: Le règlement du personnel d'Air France prévoit le licenciement des hôtesses de l'air qui se marient. Une hôtesse mariée perd son emploi.
@@ -173,7 +174,8 @@ q: Comment qualifier une instruction qui guide les décisions sans poser de norm
 s: Elle ne pose pas de règle réglementaire, mais des lignes directrices dont on peut s'écarter en motivant. Rejet.
 po: Le mot remplace « directives », pour éviter la confusion avec le droit de l'Union.
 
-@gisti-2020 | GISTI (2020) | CE, Sect., 12 juin 2020 | CE | 2020 | 2 | 7
+@gisti-2020 | GISTI (2020) | CE, Sect., 12 juin 2020 | CE | 2020 | 2 | 7,11
+ap11: Les actes de droit souple de portée générale aux effets notables sont attaquables
 ap: Recours contre les documents de portée générale
 h: La police aux frontières diffuse une note : méfiez-vous des actes d'état civil guinéens. Ni circulaire ni règlement. Le GISTI l'attaque. Le Conseil d'État ouvre grand le recours : tout document de portée générale peut être contesté s'il a des effets notables.
 f: Une note de la police aux frontières recommande de se méfier des actes d'état civil guinéens présentés par les demandeurs.
@@ -341,7 +343,8 @@ po: La juridiction administrative a une existence constitutionnelle : une simple
 x: Le juge administratif dispose-t-il d'un noyau de compétence protégé pour annuler les actes de puissance publique ? || C'est Conseil de la concurrence (1987).
 x: Le Conseil d'État doit-il figurer au sommet de l'ordre administratif en vertu de l'article 61-1 ? || C'est la décision de 2009, sur la QPC.
 
-@conseil-concurrence | Conseil de la concurrence | CC, 86-224 DC, 23 janv. 1987 | CC | 1987 | 3 | 9
+@conseil-concurrence | Conseil de la concurrence | CC, 86-224 DC, 23 janv. 1987 | CC | 1987 | 3 | 9,14
+ap14: PFRLR : l'annulation des décisions de puissance publique de l'exécutif relève du juge administratif
 ap: Noyau de compétence constitutionnellement garanti du juge administratif
 h: 1986, le Conseil de la concurrence naît. Une loi transfère le contentieux de ses décisions du Conseil d'État à la cour d'appel de Paris. Le Conseil constitutionnel dessine alors un noyau réservé au juge administratif, et censure quand même la loi pour une autre raison.
 f: Une loi de 1986 transfère à la cour d'appel de Paris le contentieux des décisions du Conseil de la concurrence, organisme administratif.

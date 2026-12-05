@@ -2113,7 +2113,7 @@ async function execGroupe2(b, PORT, erreurs) {
     await d2.waitForFunction(() => window.__app.etat().equipe === 1);
     ad2 = await etat(d2);
     assert.deepEqual(ad2.zones.gagnees, [1, 2], 'les chambres de l’équipe 1 reviennent');
-    assert.equal(await d2.evaluate(() => window.__app.ix.zones.length), 10);
+    assert.equal(await d2.evaluate(() => window.__app.ix.zones.length), 14);
     await d2.locator('.bascule button', { hasText: 'Équipe 2' }).click();
     await d2.waitForFunction(() => window.__app.etat().equipe === 2);
     assert.deepEqual((await etat(d2)).zones.gagnees, [1], 'les chambres de l’équipe 2 reviennent');

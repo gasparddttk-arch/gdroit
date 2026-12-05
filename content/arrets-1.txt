@@ -28,7 +28,8 @@ po: Fin de la théorie du ministre-juge. Le Conseil d'État devient juge de droi
 x: Le Conseil d'État statue-t-il encore au nom du chef de l'État, ou rend-il désormais la justice au nom du peuple français ? || C'est la justice déléguée, posée par la loi du 24 mai 1872, pas par Cadot.
 x: Une ville peut-elle supprimer l'emploi d'un de ses agents sans lui verser la moindre indemnité de licenciement ? || C'est le fond du dossier. L'arrêt est célèbre pour la compétence du juge.
 
-@bac-eloka | Bac d'Eloka | TC, 22 janv. 1921 | TC | 1921 | 2 | 1
+@bac-eloka | Bac d'Eloka | TC, 22 janv. 1921 | TC | 1921 | 2 | 1,14
+ap14: Distinction SPA / SPIC : base de la répartition des compétences pour les services publics
 ap: Des services publics gérés comme une entreprise privée : le critère du service public s'effondre
 h: Côte d'Ivoire, 1920. La colonie exploite un bac payant sur la lagune d'Ébrié, comme le ferait une entreprise de transport. Le bac coule. La Société commerciale de l'Ouest africain, victime du naufrage, assigne la colonie devant le juge civil.
 f: La colonie de Côte d'Ivoire exploite un bac payant. Après un naufrage, la Société commerciale de l'Ouest africain l'assigne devant le juge judiciaire.

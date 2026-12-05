@@ -23,7 +23,7 @@ if (ids.size !== c.arrets.length) err('identifiants en double');
 
 const carte = c.arrets.filter((a) => !a.zones.includes(10));
 notes.push(`${carte.length} arrêts de la carte, ${c.arrets.length} au total, ${c.familles.length} familles, ${c.juges.length} cas du juge, ${c.sujets.length} sujets`);
-if (equipe === 1 && carte.length !== 100) err(`attendu 100 arrêts sur la carte, trouvé ${carte.length}`);
+if (equipe === 1 && carte.length !== 146) err(`attendu 146 arrêts sur la carte, trouvé ${carte.length}`);
 
 for (const a of c.arrets) {
   for (const k of ['h', 'q', 's', 'po']) if (!a[k]) err(`${a.id} : champ ${k} manquant`);

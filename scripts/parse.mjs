@@ -23,7 +23,11 @@ export const ZONES = [
   { id: 6, titre: 'Loi et règlement', lieu: 'Articles 34 et 37, ordonnances, article 16' },
   { id: 7, titre: 'Pouvoir réglementaire', lieu: 'Titulaires, lignes directrices, hiérarchie' },
   { id: 8, titre: 'Normes jurisprudentielles', lieu: 'Auteurs, méthode, contenu, autorité des PGD' },
-  { id: 9, titre: "L'administration et ses juges", lieu: 'Juge naturel, liens fonctionnels, juridiction' },
+  { id: 9, titre: "L'administration et ses juges", lieu: 'Juge naturel, juridiction, CE, TA et CAA, cassation' },
+  { id: 11, titre: 'Les recours', lieu: 'Annulation, déclaration, réformation, recevabilité' },
+  { id: 12, titre: 'Délais et jugement', lieu: 'Délai, cristallisation, référés, injonction' },
+  { id: 13, titre: 'Séparation des pouvoirs', lieu: 'Justice, Parlement, actes de gouvernement, suffrage' },
+  { id: 14, titre: 'Séparation des autorités', lieu: 'Questions préjudicielles, SPIC, domaine privé' },
   { id: 10, titre: 'Bonus TD', lieu: 'Arrêts des fiches 2 et 3 absents de la carte', bonus: true },
 ].map((z) => ({ ...z, titre: typo(z.titre) }));
 
@@ -41,7 +45,7 @@ export const DEFAUTS = {
   PRETEXTE: ['Arrêt prétexte', 'Le texte disparaît derrière le cours récité.'],
 };
 
-function parseArrets(fichiers = ['arrets-1.txt', 'arrets-2.txt', 'arrets-3.txt'], heritage = null) {
+function parseArrets(fichiers = ['arrets-1.txt', 'arrets-2.txt', 'arrets-3.txt', 'arrets-4.txt'], heritage = null) {
   const out = [];
   for (const file of fichiers) {
     let cur = null;

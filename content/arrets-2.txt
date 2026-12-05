@@ -147,7 +147,8 @@ q: Le Conseil constitutionnel, juge électoral, peut-il examiner la compatibilit
 s: Oui. Il vérifie la compatibilité et juge que la loi de 1986 n'est pas incompatible avec le protocole. Rejet des requêtes.
 po: Le Conseil de la décision IVG se comporte en juge ordinaire : la solution d'IVG ne vaut que pour le contrôle a priori. Nicolo arrive un an plus tard.
 
-@gisti-1990 | GISTI | CE, Ass., 29 juin 1990 | CE | 1990 | 3 | 5
+@gisti-1990 | GISTI | CE, Ass., 29 juin 1990 | CE | 1990 | 3 | 5,13
+ap13: Pouvoir fédératif : le juge administratif interprète lui-même les traités
 ap: Le juge interprète lui-même les traités
 h: Une circulaire de 1986 applique l'accord franco-algérien aux travailleurs et étudiants algériens. Le GISTI l'attaque. Jusqu'ici, le juge aurait demandé au ministre ce que veut dire le traité. Cette fois, il lit le traité lui-même et annule la circulaire sur un point.
 f: Une circulaire du 14 mars 1986 précise l'application de l'accord franco-algérien de 1968, notamment pour les étudiants algériens.
@@ -167,7 +168,8 @@ q: Une loi postérieure peut-elle servir de base légale à un acte alors qu'ell
 s: Non. La loi de 1980, incompatible avec le règlement de 1972, ne peut servir de base légale. L'arrêté est illégal.
 po: Un an après Nicolo, la solution s'étend au droit dérivé : le règlement l'emporte sur la loi, même postérieure.
 
-@cnafc | Conf. nat. des associations familiales catholiques | CE, Ass., 21 déc. 1990 | CE | 1990 | 2 | 5
+@cnafc | Conf. nat. des associations familiales catholiques | CE, Ass., 21 déc. 1990 | CE | 1990 | 2 | 5,13
+ap13: Entre 1989 et 2010, le contrôle de conventionnalité sert de quasi-contrôle de constitutionnalité de la loi
 ap: Nicolo étendu à la Conv. EDH
 h: Le ministre de la Santé réglemente la distribution de la pilule abortive RU 486. Des associations catholiques attaquent : la loi sur l'avortement elle-même violerait le droit à la vie de la Convention européenne. Ce que le Conseil constitutionnel avait refusé d'examiner en 1975, le Conseil d'État l'examine.
 f: Un arrêté du ministre de la Santé réglemente la distribution du RU 486, utilisé pour les interruptions volontaires de grossesse.
