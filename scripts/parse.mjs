@@ -449,6 +449,8 @@ export const ZONES_ADMIN2 = [
   { id: 4, titre: 'Les sources supranationales', lieu: 'Traités, Convention européenne, droit de l’Union' },
   { id: 5, titre: 'Les conflits de normes', lieu: 'Loi, traité, Constitution : qui l’emporte ?' },
   { id: 6, titre: 'L’administration au sens fonctionnel', lieu: 'Actes de gouvernement, justice, assemblées' },
+  { id: 7, titre: 'L’administration au sens organique', lieu: 'Personnes publiques, personnes privées, faisceau d’indices' },
+  { id: 8, titre: 'Le juge administratif', lieu: 'Justice retenue et déléguée, indépendance, impartialité' },
 ].map((z) => ({ ...z, titre: typo(z.titre) }));
 
 // Les fiches de l'équipe 1 reprises gardent leur identifiant : la progression suit l'étudiant qui change d'équipe.

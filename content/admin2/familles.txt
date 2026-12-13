@@ -118,3 +118,28 @@ p: Tous sont proches d'un autre pouvoir, et pourtant restent des actes administr
 m: chemins-de-fer-est = Le règlement pris sur invitation de la loi
 m: commission-nanterre = L'enquête administrative sur un tribunal
 m: csm-2023 = La nomination d'un membre du CSM par le président du Sénat
+
+%prive-sp | Des personnes privées au service public
+p: Tous associent une personne privée à l'action administrative, mais pas de la même façon.
+m: aide-protection = Un organisme privé gère le service public de la sécurité sociale
+m: monpeurt = Un comité privé prend des actes administratifs pour organiser l'économie
+m: bouguen = Un ordre professionnel, sans être établissement public, concourt à un service public
+
+%public-prive | Public ou privé, et jusqu'où ?
+p: Tous touchent la frontière entre personnes publiques et privées, mais l'un qualifie, l'autre limite.
+m: gignac = Une personne innomée devient publique au vu d'un faisceau d'indices
+m: air-france = La police administrative générale ne se délègue pas à une personne privée
+
+%juge-naissance | La naissance du juge
+p: Tous marquent l'affirmation du juge administratif, à des époques différentes.
+m: rey = Le roi statue lui-même, sur avis du Conseil d'État
+m: cadot = Le ministre n'est plus juge : le Conseil d'État est saisi directement
+m: daillieres = Le Conseil d'État est juge de cassation même sans texte
+m: cc-80-119 = L'indépendance de la juridiction administrative devient constitutionnelle
+
+%impartialite | Le juge sous le regard de Strasbourg
+p: Tous jugent l'indépendance ou l'impartialité du juge administratif, avec des issues opposées.
+m: procola = Les mêmes membres donnent l'avis puis jugent : partialité
+m: ufc-cote-or = Des formations distinctes : le cumul des fonctions est admis
+m: sacilor = Un juge négocie son départ vers le ministère partie : doute sur l'indépendance
+m: bouches-du-rhone = Le Conseil d'État pose lui-même l'exigence d'un juge indépendant et impartial

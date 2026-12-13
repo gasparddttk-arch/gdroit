@@ -7,8 +7,9 @@
 # 1. Un droit à part : caractères et domaine du droit administratif
 =blanco | 1 | 3
 ap: Un droit spécial pour l'administration, loin du Code civil, et un juge pour l'appliquer
-=cadot | 1 | 2
+=cadot | 1,8 | 2
 ap: Le Conseil d'État devient juge de droit commun : le droit administratif a son juge
+ap8: Fin du ministre-juge : le Conseil d'État devient le juge de droit commun en premier ressort
 =bac-eloka | 1 | 2
 ap: Le service public ne suffit plus à fixer le domaine du droit administratif
 
@@ -451,3 +452,100 @@ pr: Le tribunal de commerce rejette le déclinatoire et ordonne la suspension de
 q: Le juge judiciaire peut-il connaître d'une mesure qu'une société privée prend pour exécuter une décision gouvernementale liée au conflit au Proche-Orient ?
 s: Non. La décision n'est pas détachable de la conduite des relations internationales : les deux ordres de juridiction sont incompétents, le conflit est confirmé.
 po: L'acte de gouvernement « contamine » la mesure privée qui se borne à l'exécuter.
+
+# 7. L'administration au sens organique
+@aide-protection | Caisse primaire « Aide et protection » | CE, Ass., 13 mai 1938 | CE | 1938 | 3 | 7
+h: Années 1930. Les assurances sociales sont gérées par des caisses, organismes privés créés sous le régime des mutuelles. Une loi interdit le cumul de certaines fonctions avec la direction de ces caisses. La caisse « Aide et protection » conteste le décret pris pour appliquer cette interdiction.
+ap: Une personne privée peut être chargée de gérer un service public
+f: Un décret interdit le cumul d'emplois publics et de fonctions dans les organismes privés de sécurité sociale. La caisse primaire « Aide et protection », organisme privé, soutient que la règle ne la vise pas.
+pr: La caisse saisit le Conseil d'État.
+q: Un organisme de droit privé peut-il être chargé de l'exécution d'un service public ?
+s: Oui. Le service des assurances sociales est un service public, et la loi en a confié l'exécution à des organismes privés. La règle sur le cumul s'applique à leurs agents.
+po: Pour la première fois, le juge admet qu'une personne privée accomplisse la fonction administrative : la gestion privée du service public est consacrée.
+x: Un organisme privé peut-il être soumis à la tutelle de l'État ? || La question est plus fondamentale : peut-il gérer un service public ?
+x: Les caisses de sécurité sociale sont-elles des établissements publics ? || Elles restent des personnes privées : c'est tout l'apport de l'arrêt.
+=monpeurt | 7 | 2
+ap: Les comités d'organisation, personnes privées, prennent des actes administratifs pour gérer un service public
+@bouguen | Bouguen | CE, Ass., 2 avr. 1943 | CE | 1943 | 2 | 7
+h: 1943. Le régime de Vichy organise les professions libérales en ordres. Un médecin, le docteur Bouguen, conteste une décision du conseil supérieur de l'ordre des médecins qui lui interdit d'exercer dans deux cabinets.
+ap: Les ordres professionnels, personnes privées, participent à un service public
+f: Le conseil supérieur de l'ordre des médecins interdit à un médecin d'ouvrir un cabinet secondaire. Le médecin conteste cette décision.
+pr: Il saisit le Conseil d'État.
+q: Les décisions de l'ordre des médecins relèvent-elles du juge administratif ?
+s: Oui. Le législateur a entendu faire de l'organisation et du contrôle de l'exercice de la profession un service public ; l'ordre, sans être un établissement public, concourt à ce service : ses décisions sont des actes administratifs.
+po: Les ordres professionnels sont des personnes privées associées à la gestion du service public. Le Conseil d'État juge en cassation leurs juridictions disciplinaires.
+x: L'ordre des médecins est-il un établissement public ? || Le Conseil d'État dit précisément qu'il n'en est pas un.
+x: Un médecin peut-il exercer dans deux cabinets ? || C'est le fond ; la question est celle du juge et de la nature des actes de l'ordre.
+@gignac | Association syndicale du canal de Gignac | TC, 9 déc. 1899 | TC | 1899 | 3 | 7
+h: Hérault, fin du XIXe siècle. Des propriétaires se regroupent en association syndicale pour entretenir un canal d'irrigation. Un créancier de l'association veut saisir ses biens pour se faire payer.
+ap: Une personne morale innomée se qualifie par un faisceau d'indices
+f: Un créancier de l'association syndicale du canal de Gignac fait pratiquer une saisie sur ses biens devant le juge judiciaire.
+pr: Le conflit est élevé ; le Tribunal des conflits est saisi.
+q: L'association syndicale de propriétaires, que la loi n'a pas qualifiée, est-elle une personne publique ?
+s: Oui. Créée avec l'intervention de l'administration, contrôlée par elle et dotée de prérogatives de puissance publique, elle est un établissement public : ses biens ne peuvent être saisis selon les voies du droit privé.
+po: Méthode du faisceau d'indices : origine, implication de l'administration, prérogatives de puissance publique, intensité du contrôle. Une personne publique innomée ne peut être qu'un établissement public.
+x: Une association de propriétaires peut-elle exécuter des travaux publics ? || La question est la nature de la personne, et donc le juge compétent.
+x: Toute association est-elle une personne privée ? || C'est ce que l'arrêt écarte, au vu des indices.
+=air-france | 3,7 | 2
+ap7: Les compétences de police administrative générale inhérentes à la force publique ne se délèguent pas à des personnes privées
+
+# 8. Le juge administratif : statut et organisation
+@rey | Rey, curé de Goncelin | CE, 25 avr. 1841 | CE | 1841 | 1 | 8
+h: Monarchie de Juillet. Un curé est poursuivi pour avoir offensé le roi Louis-Philippe. L'affaire est réglée par le Conseil d'État, mais la décision est signée du roi lui-même.
+ap: La justice retenue : le chef de l'État décide, le Conseil d'État ne fait que proposer
+f: Le curé de Goncelin est accusé d'offenses envers le roi et d'excitation à la haine du gouvernement.
+pr: L'affaire est portée devant le Conseil d'État, qui rend un avis ; le roi statue.
+q: Qui rend la justice administrative sous la monarchie de Juillet ?
+s: Le roi : il statue lui-même, sur avis du Conseil d'État, sur une offense dirigée contre sa propre personne.
+po: Illustration de la justice retenue, qui durera jusqu'à la loi du 24 mai 1872 et la justice déléguée.
+nf: 1
+x: Le Conseil d'État peut-il juger le roi ? || Il s'agit au contraire du roi qui juge, sur avis du Conseil.
+x: Un curé relève-t-il du juge ecclésiastique ? || La question est l'organisation de la justice administrative.
+=cc-80-119 | 8 | 3
+ap: L'indépendance de la juridiction administrative est garantie par un principe fondamental reconnu par les lois de la République
+=conseil-concurrence | 8 | 2
+ap: Le juge administratif a une compétence constitutionnellement réservée : l'annulation des décisions de la puissance publique
+=daillieres | 8 | 2
+ap: Le Conseil d'État est juge de cassation des juridictions administratives spéciales, même sans texte
+@procola | Procola c/ Luxembourg | CEDH, 28 sept. 1995 | CEDH | 1995 | 3 | 8
+h: Luxembourg, années 1990. Le Conseil d'État luxembourgeois, hérité du modèle napoléonien, cumule avis et jugement. Une laiterie, Procola, conteste un règlement sur les quotas laitiers.
+ap: Juger un texte sur lequel on a donné un avis fait naître un doute légitime sur l'impartialité
+f: Quatre des cinq membres de la formation contentieuse qui jugent le recours de Procola avaient déjà examiné le règlement litigieux dans leurs fonctions consultatives.
+pr: Procola saisit la Cour européenne des droits de l'homme.
+q: Le cumul de fonctions consultatives et juridictionnelles par les mêmes membres viole-t-il l'article 6 § 1 ?
+s: Oui. Les justiciables pouvaient légitimement craindre que ces membres se sentent liés par leur avis : l'impartialité de la juridiction pouvait être mise en doute.
+po: La théorie des apparences menace le modèle du Conseil d'État français, qui cumule les deux fonctions.
+x: Le Luxembourg peut-il avoir un Conseil d'État ? || Ce n'est pas l'existence de l'institution qui est en cause, mais la composition de la formation.
+x: Un règlement sur les quotas laitiers est-il légal ? || La Cour juge l'impartialité, pas le fond.
+@ufc-cote-or | UFC Que choisir de Côte-d'Or c/ France | CEDH, 30 juin 2009 | CEDH | 2009 | 2 | 8
+h: Années 2000. Une association de consommateurs conteste devant le Conseil d'État un projet autoroutier sur lequel le Conseil avait donné un avis. Elle invoque Procola.
+ap: Le cumul des fonctions du Conseil d'État n'est pas en soi contraire à l'impartialité, tant que ce ne sont pas les mêmes membres
+f: Le Conseil d'État juge un décret sur lequel il avait rendu un avis, dans une formation différente de celle qui l'avait donné.
+pr: L'association saisit la Cour européenne des droits de l'homme.
+q: Le Conseil d'État français, qui juge des textes sur lesquels il a donné un avis, viole-t-il l'article 6 § 1 ?
+s: Non. L'impartialité objective interdit qu'un même juge se prononce deux fois sur la même affaire ; l'organisation du Conseil d'État, qui sépare les formations, l'évite.
+po: Une forme de brevet de conventionnalité. Le décret du 6 mars 2008 écrit ces garanties dans le code de justice administrative.
+nf: 1
+x: Le Conseil d'État doit-il être supprimé ? || La Cour juge au contraire son organisation conforme.
+x: Le projet autoroutier est-il légal ? || La Cour juge l'impartialité, pas le fond.
+@sacilor | Sacilor-Lormines c/ France | CEDH, 9 nov. 2006 | CEDH | 2006 | 2 | 8
+h: Années 2000. Une société sidérurgique perd devant le Conseil d'État un procès contre le ministère de l'Industrie. Elle apprend qu'un des juges allait bientôt être nommé dans ce ministère.
+ap: Le juge qui négocie son départ vers un ministère partie au litige crée un doute légitime sur son indépendance
+f: Un membre de la formation de jugement était en pourparlers avec le ministère partie au litige pour y être nommé quelques mois plus tard.
+pr: La société saisit la Cour européenne des droits de l'homme.
+q: La mobilité des membres du Conseil d'État vers l'administration peut-elle porter atteinte à l'indépendance du juge ?
+s: Oui. La requérante pouvait légitimement nourrir des doutes sur l'indépendance de ce juge : violation de l'article 6 § 1.
+po: La Cour regarde le départ, non le retour, du juge. Il ne suffit pas d'être indépendant : il faut le paraître.
+x: Un membre du Conseil d'État peut-il être nommé dans un ministère ? || La mobilité n'est pas interdite ; c'est son effet sur un procès en cours qui est en cause.
+x: Le ministère avait-il raison sur le fond ? || La Cour ne juge pas le fond.
+@bouches-du-rhone | Département des Bouches-du-Rhône | CE, Ass., 15 avr. 2024 | CE | 2024 | 2 | 8
+h: 2024. Le Conseil d'État doit dire ce qu'exige l'impartialité de toute juridiction administrative.
+ap: La justice doit être rendue par une juridiction indépendante et impartiale, qui prévient tout doute légitime
+f: Un département conteste une décision juridictionnelle en invoquant un défaut d'impartialité.
+pr: L'affaire est portée devant l'assemblée du contentieux du Conseil d'État.
+q: Quelles exigences s'imposent à une juridiction administrative en matière d'impartialité ?
+s: En vertu des principes généraux applicables à la fonction de juger dans un État de droit, la justice doit être rendue par une juridiction indépendante et impartiale, qui doit prévenir tout doute légitime.
+po: Le Conseil d'État fonde l'exigence sur les principes généraux de la fonction de juger, à côté de l'article 6 § 1 et de l'article 16 de la Déclaration.
+nf: 1
+x: Un département peut-il saisir le Conseil d'État ? || Ce n'est pas la question tranchée.
+x: L'impartialité ne vaut-elle que pour le juge judiciaire ? || Elle s'impose à toute juridiction.

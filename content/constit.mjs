@@ -10,9 +10,9 @@ export const zones = [
   { id: 4, titre: 'La Révolution et 1791', lieu: 'États généraux, représentation, Constitution de 1791' },
   { id: 5, titre: 'Présidentiel et parlementaire', lieu: 'États-Unis, gouvernement de cabinet, Weimar' },
   { id: 6, titre: 'Les Chartes de 1814 et 1830', lieu: 'Octroi, monarchie constitutionnelle, ministres' },
-  { id: 7, titre: 'Les IIe et IIIe Républiques', lieu: 'Arrive avec le cours', travaux: true },
-  { id: 8, titre: 'Les facettes de la constitution', lieu: 'Arrive avec le cours', travaux: true },
-  { id: 9, titre: 'La justice constitutionnelle', lieu: 'Arrive avec le cours', travaux: true },
+  { id: 7, titre: 'Les IIe et IIIe Républiques', lieu: '1848, 1875, crise du 16 mai 1877' },
+  { id: 8, titre: 'Les facettes de la constitution', lieu: 'Formelle, matérielle, rigide, pouvoir constituant' },
+  { id: 9, titre: 'La justice constitutionnelle', lieu: 'Gardiens de la constitution, Marbury, cours constitutionnelles' },
   { id: 10, titre: 'L’Allemagne', lieu: 'Arrive avec le cours', travaux: true },
 ];
 
@@ -119,6 +119,41 @@ export const notions = [
   N('adresse-221', [6], 'Notion', 'Adresse des 221', 'Le 18 mars 1830, 221 députés disent au roi que le concours entre son gouvernement et le pays n’existe pas.', 'Les députés désavouent le ministère'),
   N('charte-1830', [6], 'Texte', 'Charte de 1830', 'Charte révisée : Louis-Philippe est « roi des Français », l’initiative des lois est partagée avec les deux chambres.', 'L’initiative des lois partagée'),
   N('roi-regne', [6], 'Adage', 'Le roi règne et ne gouverne pas', 'Formule de l’opposition sous la monarchie de Juillet ; Guizot la conteste.', 'La formule que Guizot conteste'),
+  // 7. Les IIe et IIIe Républiques
+  N('suffrage-universel-masculin', [7], 'Notion', 'Suffrage universel masculin', 'Droit de vote de tous les hommes majeurs, proclamé en mars 1848 par le gouvernement provisoire : la France est le premier pays à l’instaurer.', 'Tous les hommes votent, dès 1848', null, 'Les femmes ne votent qu’à partir de 1945.', 'SUFFRAGE'),
+  N('constitution-1848', [7], 'Texte', 'Constitution de 1848', 'Texte de 116 articles adopté par l’Assemblée constituante, sans référendum ; rigide, il crée le premier président de la République.', 'Le premier président de la République'),
+  N('amendement-grevy', [7], 'Notion', 'Amendement Grévy', 'Proposition, rejetée en 1848, de confier l’exécutif à un président du conseil élu et révocable par l’Assemblée.', 'L’exécutif collégial refusé', null, 'Rejeté par crainte d’un retour à la Convention.'),
+  N('president-1848', [7], 'Notion', 'Président de 1848', 'Chef de l’État unique, élu au suffrage universel direct pour quatre ans, non rééligible aussitôt, sans veto ni droit de dissolution.', 'Élu par le peuple pour quatre ans', 'Louis-Napoléon Bonaparte, élu en décembre 1848 avec 74 % des voix.', 'Il ne peut pas dissoudre l’Assemblée.'),
+  N('coup-2-decembre', [7], 'Notion', 'Coup d’État du 2 décembre 1851', 'Ne pouvant se faire réélire, Louis-Napoléon Bonaparte dissout l’Assemblée par la force et fait approuver une constitution autoritaire par plébiscite.', 'Le président abat la République', null, null, 'COUP'),
+  N('lois-constitutionnelles-1875', [7], 'Texte', 'Lois constitutionnelles de 1875', 'Trois lois brèves, purement organisationnelles, sans déclaration de droits : bicamérisme égalitaire, président élu par les deux chambres, ministres responsables.', 'Trois lois, aucune déclaration de droits'),
+  N('amendement-wallon', [7], 'Notion', 'Amendement Wallon', 'Amendement du 30 janvier 1875, adopté à une voix de majorité, qui mentionne l’élection du « président de la République » : la République s’installe.', 'La République à une voix'),
+  N('septennat', [7], 'Notion', 'Septennat', 'Mandat de sept ans du président de la République, fixé pour Mac-Mahon en 1873 puis repris en 1875 ; le président est rééligible.', 'Sept ans de mandat', null, null, 'SEPTENNAT'),
+  N('crise-16-mai', [7], 'Notion', 'Crise du 16 mai 1877', 'Mac-Mahon pousse le ministère Jules Simon à démissionner, puis dissout la Chambre ; les républicains gagnent les élections. Il doit « se soumettre ou se démettre ».', 'Mac-Mahon contre la Chambre', null, 'Elle fixe une lecture moniste : le gouvernement ne dépend plus que de la Chambre.'),
+  N('constitution-grevy', [7], 'Notion', 'Constitution Grévy', 'Message de janvier 1879 : Jules Grévy s’engage à ne jamais entrer en lutte contre la volonté nationale exprimée par ses représentants. Le droit de dissolution tombe en désuétude.', 'Le président renonce à la lutte'),
+  N('parlementarisme-absolu', [7], 'Notion', 'Parlementarisme absolu', 'Expression de Carré de Malberg : sous la IIIe République, la Chambre des députés domine, l’exécutif lui est soumis et la loi est incontestable.', 'La primauté de la Chambre'),
+  N('instabilite-ministerielle', [7], 'Notion', 'Instabilité ministérielle', 'Sous la IIIe République, un ministère dure en moyenne neuf mois, faute de majorité stable.', 'Neuf mois par ministère en moyenne'),
+  // 8. Les facettes de la constitution
+  N('constitution-reelle', [8], 'Notion', 'Constitution réelle', 'Pour Ferdinand Lassalle (1862), les rapports de pouvoir effectifs dans un pays, par opposition au texte qui porte le nom de constitution.', 'Les rapports de force réels'),
+  N('constitution-nominale', [8], 'Notion', 'Constitution nominale', 'Ce que la constitution prévoit sur le papier, par opposition à la constitution effective, celle qui est réellement appliquée.', 'Ce qui est censé être'),
+  N('constitution-coutumiere', [8], 'Notion', 'Constitution coutumière', 'Constitution faite de règles non écrites, comme au Royaume-Uni ; elle comporte pourtant des textes, comme la Grande Charte ou le Bill of Rights.', 'Des règles surtout non écrites', null, 'Aucun pays n’est purement coutumier ou purement écrit.'),
+  N('constitution-formelle', [8], 'Notion', 'Constitution formelle', 'Le texte écrit, versé dans un document, qui organise le pouvoir ; elle n’est pas nécessairement rigide.', 'Le texte qui porte ce nom', null, 'Formelle ne veut pas dire rigide.', 'TEXTE'),
+  N('constitution-materielle', [8], 'Notion', 'Constitution matérielle', 'L’ensemble des règles relatives à l’organisation du pouvoir et aux libertés, quelle que soit leur forme.', 'Les règles par leur contenu', 'Tout État a une constitution matérielle, même sans texte.'),
+  N('constitution-rigide', [8], 'Notion', 'Constitution rigide', 'Constitution qui ne peut être modifiée que selon une procédure plus exigeante que celle de la loi ordinaire.', 'Plus dure à changer qu’une loi', 'Celle de 1791, trop rigide, et celle des États-Unis.', null, 'RIGIDE'),
+  N('constitution-souple', [8], 'Notion', 'Constitution souple', 'Constitution qu’une simple loi peut modifier : elle n’a pas plus de force juridique qu’une loi, mais un poids politique.', 'Une loi suffit à la changer'),
+  N('ordre-constitutionnel', [8], 'Notion', 'Ordre constitutionnel', 'Ensemble des règles juridiques et institutionnelles qui s’imposent aux gouvernants et aux gouvernés ; il unit les facettes de la constitution.', 'Les facettes réunies'),
+  N('pouvoir-constituant-originaire', [8], 'Notion', 'Pouvoir constituant originaire', 'Pouvoir initial et inconditionné qui établit un nouvel ordre juridique après une rupture : révolution, coup d’État, naissance d’un État.', 'Fonder une constitution nouvelle', null, null, 'CONSTITUANT'),
+  N('pouvoir-revision', [8], 'Notion', 'Pouvoir constituant dérivé', 'Pouvoir de révision, créé et encadré par la constitution elle-même, qui la modifie selon une procédure prévue.', 'Réviser selon les règles prévues', 'L’article 89 de la Constitution de 1958.'),
+  N('clause-eternite', [8], 'Notion', 'Clause d’éternité', 'Disposition qui interdit de réviser certains principes de la constitution.', 'Ce qu’on ne peut jamais réviser', 'La forme républicaine du gouvernement depuis 1884 ; l’article 79 de la Loi fondamentale allemande.'),
+  N('coutume-constitutionnelle', [8], 'Notion', 'Coutume constitutionnelle', 'Règle non écrite née de la pratique ; selon Capitant, elle peut être conforme au texte, combler son silence, ou le contredire.', 'Une règle née de la pratique', 'La démission du Premier ministre après les élections législatives.'),
+  N('conventions-constitution', [8], 'Notion', 'Conventions de la constitution', 'Pour Dicey, règles non écrites par lesquelles les pouvoirs publics s’accordent sur la manière d’exercer le pouvoir, à côté du droit strict.', 'Les accords non écrits des gouvernants'),
+  // 9. La justice constitutionnelle
+  N('justice-constitutionnelle', [9], 'Notion', 'Justice constitutionnelle', 'Au sens étroit, les organes juridictionnels chargés de faire respecter les règles constitutionnelles supérieures ; au sens large, tout organe qui garantit la constitution.', 'Faire respecter la constitution'),
+  N('jury-constitutionnaire', [9], 'Notion', 'Jury constitutionnaire', 'Organe proposé par Sieyès en 1795 pour garantir la supériorité de la constitution sur les lois ; écarté par crainte qu’il domine les autres pouvoirs.', 'L’idée de Sieyès, écartée'),
+  N('senat-conservateur', [9], 'Notion', 'Sénat conservateur', 'Organe de la Constitution de l’an VIII (1799) chargé de maintenir ou d’annuler les actes inconstitutionnels ; il reste soumis au pouvoir.', 'Le gardien de l’an VIII'),
+  N('pouvoir-preservateur', [9], 'Notion', 'Pouvoir préservateur', 'Pour Benjamin Constant, un pouvoir chargé de juger les autres pouvoirs : une assemblée de sages, puis le roi.', 'Constant : le juge des pouvoirs'),
+  N('marbury', [9], 'Arrêt', 'Marbury c. Madison', 'Arrêt de la Cour suprême des États-Unis (1803) : tout juge peut écarter une loi contraire à la Constitution dans le procès qu’il tranche, sans texte qui le dise.', 'Tout juge contrôle la loi', null, 'Le principe n’est écrit nulle part : il repose sur la suprématie de la Constitution.', 'MARBURY'),
+  N('controle-diffus', [9], 'Notion', 'Modèle américain', 'Contrôle exercé par tous les juges ordinaires, à l’occasion d’un litige ; imité par la Grèce, la Suède ou le Japon.', 'Tous les juges contrôlent'),
+  N('cour-constitutionnelle', [9], 'Notion', 'Cour constitutionnelle', 'Juridiction spéciale, distincte des juges ordinaires, seule compétente pour contrôler la loi : Autriche 1920, Italie 1947, RFA 1949, France 1958.', 'Un juge spécial pour la loi', null, 'Souvent créée après un régime autoritaire.'),
 ];
 
 // Qui a dit ? Citations recopiées de la plaquette de TD ou des notes de cours.
@@ -127,8 +162,11 @@ export const auteurs = {
   hobbes: 'Hobbes', locke: 'Locke', kelsen: 'Hans Kelsen', hauriou: 'Maurice Hauriou', constant: 'Benjamin Constant', bagehot: 'Walter Bagehot',
   esmein: 'Adhémar Esmein', mirabeau: 'Mirabeau', guizot: 'Guizot', louis18: 'Louis XVIII', les221: 'Les 221 députés', charles10: 'Charles X',
   bodin: 'Jean Bodin', weber: 'Max Weber', burke: 'Edmund Burke', wilson: 'Woodrow Wilson', tocqueville: 'Tocqueville',
+  gambetta: 'Gambetta', carre: 'Carré de Malberg', grevy: 'Jules Grévy', lassalle: 'Ferdinand Lassalle', bolingbroke: 'Lord Bolingbroke', dicey: 'Albert Dicey', marshall: 'John Marshall', capitant: 'René Capitant',
 };
 export const citations = [
+  ['gambetta', 'Quand la France aura fait entendre sa voix souveraine, il faudra se soumettre ou se démettre.', 7, 'L’avertissement à Mac-Mahon'],
+  ['bolingbroke', 'Par constitution, on entend cet assemblage de lois, d’institutions et de coutumes, dérivées de certains principes établis par la raison.', 8],
   ['hauriou', 'Ce sont les institutions qui créent le droit plus que le droit crée les institutions.', 2],
   ['hobbes', 'Là où il n’y a pas de puissance commune, il n’y a pas de loi ; là où il n’y a pas de loi, il n’y a pas d’injustice.', 2],
   ['locke', 'Le pouvoir civil est bien le remède convenable aux inconvénients de l’état de nature.', 2],
@@ -163,11 +201,24 @@ export const idees = [
   ['sieyes', 'Le Tiers état, c’est tout', 4], ['burke', 'Le député représente l’intérêt général', 4], ['mirabeau', 'Des ministres pris parmi les députés', 4],
   ['bagehot', 'Le Cabinet, trait d’union', 5], ['wilson', 'Le gouvernement congressionnel', 5], ['esmein', 'Le gouvernement de cabinet', 5],
   ['guizot', 'Contre « le roi règne et ne gouverne pas »', 6],
+  ['gambetta', 'Se soumettre ou se démettre', 7], ['carre', 'Le parlementarisme absolu', 7], ['grevy', 'Ne jamais entrer en lutte contre la volonté nationale', 7],
+  ['lassalle', 'La constitution réelle', 8], ['bolingbroke', 'La constitution, assemblage de lois, d’institutions et de coutumes', 8], ['dicey', 'Les conventions de la constitution', 8],
+  ['marshall', 'Le juge écarte la loi contraire à la Constitution', 9],
 ];
 
 // Le mot du juriste : mot simple, indice court, notion liée, chambre.
 export const mots = [
   ['ETAT', 'Il a le monopole de la contrainte légitime.', 'contrainte-legitime', 2],
+  ['SUFFRAGE', 'En 1848, il devient universel pour les hommes.', 'suffrage-universel-masculin', 7],
+  ['COUP', 'Le 2 décembre 1851, le président l’organise.', 'coup-2-decembre', 7],
+  ['SEPTENNAT', 'Le mandat présidentiel de 1873 à 2002.', 'septennat', 7],
+  ['WALLON', 'Son amendement installe la République.', 'amendement-wallon', 7],
+  ['TEXTE', 'La constitution formelle en est un.', 'constitution-formelle', 8],
+  ['RIGIDE', 'Une constitution qu’une loi ne peut changer.', 'constitution-rigide', 8],
+  ['COUTUME', 'Une règle née de la pratique.', 'coutume-constitutionnelle', 8],
+  ['REVISION', 'Le pouvoir constituant dérivé l’opère.', 'pouvoir-revision', 8],
+  ['MARBURY', 'En 1803, il fonde le contrôle des lois par le juge.', 'marbury', 9],
+  ['SIEYES', 'Il imagine un jury constitutionnaire.', 'jury-constitutionnaire', 9],
   ['BODIN', 'Il théorise la souveraineté au XVIe siècle.', 'souverainete', 2],
   ['FEDERAL', 'Superposition, participation, autonomie : l’État …', 'etat-federal', 2],
   ['UNITAIRE', 'Un seul centre d’impulsion politique : l’État …', 'etat-unitaire', 2],
@@ -192,6 +243,13 @@ export const mots = [
 
 // Les frises.
 export const frises = [
+  { id: 'republiques', titre: 'De 1848 à la République parlementaire', zones: [7], p: 'Deux républiques, deux façons de placer le président.', q: 'Quelle étape fixe la lecture moniste du régime de 1875 ?', r: 4, e: [
+    { an: '1848', n: 'Constitution de 1848', t: 'Un président élu au suffrage universel direct', ch: 'Le premier président de la République' },
+    { an: '1851', n: 'Coup d’État du 2 décembre', t: 'Le président dissout l’Assemblée par la force', ch: 'Le « spectre du 2 décembre » hante les républicains' },
+    { an: '1875', n: 'Lois constitutionnelles', t: 'Un président élu par les deux chambres', ch: 'La Charte de 1830 transposée en République' },
+    { an: '1877', n: 'Crise du 16 mai', t: 'Mac-Mahon dissout la Chambre et perd les élections', ch: 'Le gouvernement ne dépend plus que de la Chambre' },
+    { an: '1879', n: 'Constitution Grévy', t: 'Le président renonce à entrer en lutte', ch: 'La dissolution tombe en désuétude' },
+  ] },
   { id: 'angleterre', titre: 'De la Grande Charte à Montesquieu', zones: [3], p: 'L’Angleterre limite peu à peu le pouvoir royal, puis Montesquieu en tire une théorie.', q: 'Quelle étape consacre le roi entouré du Parlement souverain ?', r: 4, e: [
     { an: '1215', n: 'Grande Charte', t: 'Les barons imposent des limites au roi', ch: 'Le roi ne juge plus seul et arbitrairement' },
     { an: '1649', n: 'Exécution de Charles Ier', t: 'Le Parlement gagne la guerre civile', ch: 'Le roi est jugé et exécuté' },
@@ -228,6 +286,14 @@ export const frises = [
 // Le bon plan.
 const P = (i, ia, ib, ii, iia, iib, ids = {}) => ({ 1: i, 2: ii, '1a': { t: ia, ids: ids.a || [] }, '1b': { t: ib, ids: ids.b || [] }, '2a': { t: iia, ids: ids.c || [] }, '2b': { t: iib, ids: ids.d || [] } });
 export const sujets = [
+  { id: 'dc-constitution-formelle', type: 'D', titre: 'La constitution se réduit-elle à un texte ?', zones: [8],
+    bon: P('Un texte qui organise le pouvoir', 'La constitution formelle, document écrit', 'Une supériorité assurée par la rigidité',
+      'Un texte qui ne dit pas tout', 'La concrétisation par les lois et les juges', 'Les règles non écrites : coutumes et conventions', { a: ['constitution-formelle'], b: ['constitution-rigide'], c: ['constitution-materielle'], d: ['coutume-constitutionnelle', 'conventions-constitution'] }),
+    mauvais: [
+      { code: 'RECIT', pourquoi: 'Le plan raconte l’histoire des constitutions françaises au lieu de répondre à la question.', plan: { 1: 'Les constitutions de la Révolution', 2: 'Les constitutions du XIXe siècle', '1a': '1791', '1b': 'L’an VIII', '2a': 'Les Chartes', '2b': '1875' } },
+      { code: 'CONTRESENS', pourquoi: 'Le plan croit qu’un pays sans texte n’a pas de constitution.', plan: { 1: 'Le texte, seule constitution', 2: 'Les pays sans constitution', '1a': 'L’écrit fait la constitution', '1b': 'La rigidité, toujours présente', '2a': 'Le Royaume-Uni sans constitution', '2b': 'Le règne de l’arbitraire' } },
+    ],
+    pb: 'La constitution est-elle tout entière dans le document qui porte ce nom ?', m: 'Le I montre ce que le texte apporte, le II ce qui lui échappe : le cours conclut à un ordre constitutionnel qui réunit texte, institutions et pratiques.' },
   { id: 'dc-legitimite', type: 'D', titre: 'Légalité et légitimité', zones: [1],
     bon: P('Deux notions distinctes', 'La légalité, conformité au droit en vigueur', 'La légitimité, qualité qui rend le pouvoir acceptable',
       'Deux notions qui peuvent se contredire', 'Un pouvoir légal peut être illégitime', 'L’État de droit cherche à les réunir', { a: ['legalite'], b: ['legitimite'], c: ['sources-legitimite'], d: ['etat-de-droit'] }),

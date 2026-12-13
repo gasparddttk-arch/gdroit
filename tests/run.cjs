@@ -2085,12 +2085,12 @@ async function execGroupe2(b, PORT, erreurs) {
     assert.equal(ad2.adminEquipe, 2); assert.deepEqual(ad2.adminParEquipe['1'].zones.gagnees, [1, 2], 'chambres de l’équipe 1 rangées');
     assert.deepEqual(ad2.zones.ouvertes, [1, 2], 'l’équipe 2 commence à ses premières chambres'); assert.equal(ad2.arrets.blanco.b, 4, 'fiche commune gardée');
     const ix2 = await d2.evaluate(() => ({ zones: window.__app.ix.zones.length, bonus: window.__app.ix.zones.some((z) => z.bonus), ids: window.__app.ix.arrets.map((a) => a.id) }));
-    assert.equal(ix2.zones, 6); assert.equal(ix2.bonus, false);
+    assert.equal(ix2.zones, 8); assert.equal(ix2.bonus, false);
     assert.ok(ix2.ids.includes('tiktok') && ix2.ids.includes('blanco'), 'arrêts de l’équipe 2 et fiches reprises');
     assert.ok(!ix2.ids.includes('eky'), 'pas d’arrêt propre à l’équipe 1');
-    for (let z = 1; z <= 6; z++) assert.ok(await d2.evaluate((id) => window.__app.ix.cartes.filter((a) => a.zones.includes(id)).length, z) >= 3, `chambre ${z} trop maigre`);
+    for (let z = 1; z <= 8; z++) assert.ok(await d2.evaluate((id) => window.__app.ix.cartes.filter((a) => a.zones.includes(id)).length, z) >= 3, `chambre ${z} trop maigre`);
     await d2.evaluate(() => { window.__app.etat().reglages.vueChambres = 'liste'; window.__app.aller('carte'); }); await d2.waitForSelector('.salle');
-    assert.equal(await d2.locator('.salle').count(), 6, 'six chambres');
+    assert.equal(await d2.locator('.salle').count(), 8, 'huit chambres');
     await debordement(d2, 'chambres admin équipe 2');
     await d2.screenshot({ path: CAP + 'admin2-chambres.png', fullPage: true });
     await d2.locator('.salle', { hasText: 'Un droit à part' }).locator('button').click();
@@ -2117,7 +2117,7 @@ async function execGroupe2(b, PORT, erreurs) {
     await d2.locator('.bascule button', { hasText: 'Équipe 2' }).click();
     await d2.waitForFunction(() => window.__app.etat().equipe === 2);
     assert.deepEqual((await etat(d2)).zones.gagnees, [1], 'les chambres de l’équipe 2 reviennent');
-    assert.equal(await d2.evaluate(() => window.__app.ix.zones.length), 6);
+    assert.equal(await d2.evaluate(() => window.__app.ix.zones.length), 8);
     await ad.close();
     log('administratif équipe 2 ok');
   }
@@ -2389,7 +2389,7 @@ async function execGroupe3(b, PORT, erreurs) {
     await co.locator('.porte-constit').click(); await co.waitForSelector('.tribune');
     assert.equal((await etat(co)).matiere, 'constit');
     const ixC = await co.evaluate(() => ({ zones: window.__app.ix.zones.length, travaux: window.__app.ix.zones.filter((z) => z.travaux).length, notions: window.__app.ix.articles.length }));
-    assert.equal(ixC.zones, 10); assert.equal(ixC.travaux, 4); assert(ixC.notions >= 80, 'au moins quatre-vingts notions');
+    assert.equal(ixC.zones, 10); assert.equal(ixC.travaux, 1); assert(ixC.notions >= 80, 'au moins quatre-vingts notions');
     await co.evaluate(() => { window.__app.etat().reglages.vueChambres = 'liste'; window.__app.aller('carte'); }); await co.waitForSelector('.salle');
     await debordement(co, 'chambres constit'); await co.screenshot({ path: CAP + 'constit-chambres.png', fullPage: true });
     await co.evaluate(() => { window.__app.etat().reglages.toutOuvert = true; window.__app.aller('role'); });

@@ -89,3 +89,35 @@ r: Un PFRLR interdit d'extrader quand la demande poursuit un but politique.
 rx: Un décret d'extradition touche aux relations avec un État étranger : c'est un acte de gouvernement. || Faux : il est détachable et contrôlé par le juge depuis longtemps.
 rx: Dès lors que les infractions sont de droit commun, le but de la demande est indifférent. || Faux : le juge recherche le but réel de la demande.
 rx: Seule la Convention européenne d'extradition peut fonder un refus. || Faux : le PFRLR suffit, et la Convention va dans le même sens.
+
+%aide-protection
+c: Une loi confie la gestion des assurances sociales à des caisses créées sous forme de mutuelles privées. Un décret interdit aux fonctionnaires de diriger ces caisses ; l'une d'elles soutient qu'en tant que personne privée elle échappe à cette règle.
+d: Tu rejettes : la caisse privée gère un service public et la règle s'applique | Tu annules : une personne privée ne peut gérer un service public | Tu requalifies la caisse en établissement public
+r: La loi peut confier un service public à une personne privée, soumise à ses règles.
+rx: Le service public est réservé aux personnes publiques, seules soumises au droit administratif. || Faux : c'est précisément ce que l'arrêt écarte.
+rx: Une caisse de sécurité sociale est un établissement public. || Faux : elle reste une personne privée.
+rx: La loi ne peut pas confier une mission d'intérêt général à une mutuelle. || Faux : le législateur l'a fait, et le juge l'admet.
+
+%gignac
+c: Des propriétaires se regroupent, sous l'impulsion du préfet, pour entretenir un canal ; l'association peut imposer des taxes à ses membres et reste sous le contrôle de l'administration. Un créancier veut saisir ses biens devant le juge civil. Tu présides le Tribunal des conflits.
+d: Tu confirmes le conflit : l'association est un établissement public | Tu annules le conflit : toute association est privée | Tu laisses le créancier saisir les biens
+r: Origine, prérogatives et contrôle administratif réunis : la personne est publique.
+rx: Le nom d'association suffit à en faire une personne privée. || Faux : le juge regarde les indices, non l'étiquette.
+rx: Une personne publique que la loi ne nomme pas peut être une collectivité territoriale comme une autre. || Faux : elle ne peut être qu'un établissement public.
+rx: Les biens d'une personne publique se saisissent comme ceux d'un particulier. || Faux : les voies d'exécution du droit privé ne s'appliquent pas.
+
+%procola
+c: Quatre des cinq juges qui examinent le recours d'une laiterie contre un règlement avaient déjà donné leur avis sur ce même règlement, dans leurs fonctions consultatives. Tu siègues à la Cour européenne des droits de l'homme.
+d: Tu constates une violation de l'article 6 § 1 | Tu rejettes : un juge expérimenté reste toujours impartial | Tu condamnes le principe même d'un Conseil d'État
+r: Les mêmes membres ont donné l'avis puis jugé : le doute sur leur impartialité est légitime.
+rx: Seule compte l'impartialité réelle du juge, que rien ne met en doute. || Faux : la Cour s'attache aussi aux apparences.
+rx: Toute institution qui cumule conseil et jugement est contraire à la Convention. || Faux : la Cour vise ici les mêmes membres, non l'institution.
+rx: Le règlement sur les quotas laitiers était illégal, ce qui suffit à donner raison à la laiterie. || Faux : la Cour ne juge pas le fond.
+
+%sacilor
+c: Une société perd son procès contre le ministère de l'Industrie devant le Conseil d'État. Elle apprend que l'un des juges négociait alors sa nomination dans ce ministère, effective quelques mois plus tard. Tu siègues à Strasbourg.
+d: Tu constates une violation de l'article 6 § 1 | Tu rejettes : le juge n'avait pas encore rejoint le ministère | Tu interdis toute mobilité des membres du Conseil d'État
+r: Un juge qui négocie son poste avec une partie crée un doute légitime sur son indépendance.
+rx: Tant que le juge n'est pas nommé, il n'existe aucun lien avec le ministère. || Faux : les pourparlers suffisent à créer le doute.
+rx: La mobilité des membres du Conseil d'État vers les ministères est en soi contraire à la Convention. || Faux : la Cour juge un cas précis, pas la pratique.
+rx: Le ministère avait raison sur le fond, donc la procédure importe peu. || Faux : l'équité du procès ne dépend pas de l'issue.
