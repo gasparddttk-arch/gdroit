@@ -4,7 +4,10 @@
 // Ce que le cours de l'équipe 2 ne traite pas est retiré ; ce qu'il dit autrement est réécrit.
 import * as b from './intro.mjs';
 
-export const zones = b.zones;
+// Le cours de l'équipe 2 étudie la géographie des droits là où l'équipe 3 voit les tendances du droit ; il ne traite pas la preuve.
+const HORS_EQ2 = new Set([7, 13]);
+const garde = (z) => !z.some((x) => HORS_EQ2.has(x));
+export const zones = b.zones.filter((z) => z.id !== 13).map((z) => (z.id === 7 ? { id: 7, titre: 'Les droits du monde', lieu: 'Familles de droits, common law, sources matérielles' } : z));
 
 const N = (id, z, etiquette, nom, regle, c, ex = null, pg = null, mot = null) => ({ id, z, etiquette, nom, regle, c, ex, pg, mot });
 const RETIRES = new Set(['quieta-non-movere', 'suppletive', 'imperative', 'lex-mercatoria', 'jus-lex', 'discours-preliminaire']);
@@ -25,7 +28,7 @@ const RETOUCHES = {
 };
 
 export const notions = [
-  ...b.notions.filter((n) => !RETIRES.has(n.id)).map((n) => ({ ...n, ...(RETOUCHES[n.id] || {}) })),
+  ...b.notions.filter((n) => !RETIRES.has(n.id) && n.z.some((x) => !HORS_EQ2.has(x))).map((n) => ({ ...n, z: n.z.filter((x) => !HORS_EQ2.has(x)), ...(RETOUCHES[n.id] || {}) })),
   // 1. Qu'est-ce que le droit ?
   N('nombre-dunbar', [1], 'Notion', 'Nombre de Dunbar', 'Environ 150 personnes : en dessous, un groupe s’organise spontanément, sans structure ; au-delà, il lui faut des règles.', 'Au-delà de 150, il faut des règles', null, null, 'DUNBAR'),
   N('harmonie-sociale', [1], 'Notion', 'Harmonie sociale', 'But du droit dans sa définition fonctionnelle : la pérennité du groupe, la prévision des actions, une coexistence pacifique. L’ordre social, plus la justice.', 'Le but du droit : l’ordre, plus la justice'),
@@ -48,6 +51,20 @@ export const notions = [
   // 6. Le Code civil
   N('redacteurs', [6], 'Notion', 'Les quatre rédacteurs', 'Portalis, Tronchet, Bigot de Préameneu et Maleville, praticiens du droit, rédigent le projet de Code civil en trois mois.', 'Portalis, Tronchet, Bigot de Préameneu, Maleville'),
   N('fenet', [6], 'Notion', 'Le Fenet', 'Recueil des travaux préparatoires du Code civil, qui réunit notamment les observations des tribunaux consultés.', 'Le recueil des travaux préparatoires'),
+  // 7. Les droits du monde
+  N('droit-culturel', [7], 'Notion', 'Le droit, phénomène culturel', 'Le droit n’est pas une mathématique universelle : il exprime les choix de vie collective d’un peuple, et les droits se nourrissent entre eux.', 'Un choix de vie collective'),
+  N('droit-compare', [7], 'Notion', 'Droit comparé', 'Étude des droits étrangers pour comprendre l’autre, trouver des modèles et se comprendre soi-même.', 'Regarder ailleurs pour se comprendre', '« Que connaît de l’Angleterre celui qui ne connaît que l’Angleterre ? » (Kipling)'),
+  N('familles-droits', [7], 'Notion', 'Familles de droits', 'Grands ensembles de systèmes juridiques voisins : droit continental, common law, droit musulman, droits coutumiers, droits asiatiques.', 'Les grands systèmes du monde'),
+  N('droit-continental', [7], 'Notion', 'Droit continental', 'Famille nourrie du droit romain, fondée sur la loi écrite et le syllogisme judiciaire.', 'Le règne de la loi écrite'),
+  N('common-law', [7], 'Notion', 'Common law', 'Droit façonné par le juge en Angleterre, raisonnant de cas en cas ; le nom vient de la « commune ley » des Normands.', 'Le droit fait par le juge', null, 'Les États-Unis ont une constitution écrite, mais beaucoup de droit prétorien.', 'PRECEDENT'),
+  N('precedent', [7], 'Notion', 'Règle du précédent', 'Les juridictions inférieures suivent les solutions des cours supérieures : la prévisibilité est assurée.', 'Les juges suivent les cours supérieures'),
+  N('distinguishing', [7], 'Notion', 'Distinguishing', 'Technique par laquelle le juge anglais écarte un précédent en montrant que son cas est différent.', 'Montrer que le cas diffère'),
+  N('droit-musulman', [7], 'Notion', 'Droit musulman', 'Famille fondée sur la charia, appliquée surtout au statut personnel et familial.', 'La charia, surtout pour la famille'),
+  N('sources-formelles', [7], 'Notion', 'Sources formelles', 'Pour Gény, les sources d’édiction : l’autorité qui émet la règle, loi, coutume, jurisprudence.', 'Qui édicte la règle'),
+  N('sources-materielles', [7], 'Notion', 'Sources matérielles', 'Pour Gény, les sources d’inspiration : ce dont le législateur s’inspire, morale, économie, histoire, réalité sociale.', 'D’où vient l’idée de la règle'),
+  N('ratio-legis', [7], 'Adage', 'Ratio legis', 'La raison d’être de la règle, qui guide son interprétation.', 'La raison de la règle', 'Un panneau interdit les chiens dans la gare : un ours dressé l’est a fortiori, car la règle vise les animaux dangereux.'),
+  N('politique-juridique', [7], 'Notion', 'Politique et technique juridiques', 'La politique juridique fixe les objectifs sociaux de la règle ; la technique juridique fournit les outils pour les atteindre.', 'Le but et les outils', 'La majorité fixée à 18 ans : une règle simple, injuste à la seconde près, mais praticable.'),
+  N('plerumque-fit', [7], 'Adage', 'Plerumque fit', 'Ce que font la plupart des gens : le droit se tisse de présomptions fondées sur le cas ordinaire.', 'Ce qui se fait le plus souvent'),
 ];
 
 // Le tri du greffe. Le règlement de la RATP a fait d'une convenance une règle de droit : la carte change de bord.
@@ -75,11 +92,13 @@ export const rangement = [
 // Qui a dit ?
 export const auteurs = {
   ...b.auteurs, schmitt: 'Éric-Emmanuel Schmitt', ripert: 'Georges Ripert', roubier: 'Paul Roubier', labbe: 'Labbé', paul: 'Paul (jurisconsulte)',
-  brassens: 'Georges Brassens', schiavone: 'Aldo Schiavone', comte: 'Auguste Comte', romano: 'Santi Romano',
+  brassens: 'Georges Brassens', kipling: 'Rudyard Kipling', schiavone: 'Aldo Schiavone', comte: 'Auguste Comte', romano: 'Santi Romano',
 };
 const CIT_RETIREES = new Set(['bentham', 'jestaz', 'stendhal']);
 export const citations = [
-  ...b.citations.filter(([a]) => !CIT_RETIREES.has(a)).map((c) => (c[0] === 'antigone'
+  ['kipling', 'Que connaît de l’Angleterre celui qui ne connaît que l’Angleterre ?', 7],
+  ['carbonnier', 'Tout élan intensément ressenti peut devenir un droit.', 9, 'Sur la poussière de droits subjectifs'],
+  ...b.citations.filter(([a, , z]) => !CIT_RETIREES.has(a) && !HORS_EQ2.has(z)).map((c) => (c[0] === 'antigone'
     ? ['antigone', 'Je ne pensais pas que tes ordres fussent assez puissants pour que l’homme mortel pût enfreindre les lois non écrites et immuables des Dieux.', 3, 'Réponse à Créon']
     : c)),
   ['schmitt', 'Il n’y a que les questions sans intérêt qui ont des réponses définitives.', 1],
@@ -94,7 +113,7 @@ export const citations = [
 
 // Memory : un auteur, son idée.
 export const idees = [
-  ...b.idees.filter(([a]) => a !== 'jestaz' && a !== 'portalis'),
+  ...b.idees.filter(([a, , z]) => a !== 'jestaz' && a !== 'portalis' && !HORS_EQ2.has(z)),
   ['portalis', 'Il dirige la rédaction du Code civil', 6],
   ['schiavone', 'L’invention du droit à Rome', 5],
   ['comte', 'L’observation neutre des faits', 3],
@@ -110,21 +129,23 @@ export const scanner = [
 
 // Le mot du juriste.
 export const mots = [
-  ...b.mots.map((m) => (m[0] === 'ROME' ? ['ROME', 'La cité où le droit devient un savoir autonome.', 'invention-droit', 5]
+  ['PRECEDENT', 'Les juges anglais le suivent.', 'precedent', 7],
+  ['GENY', 'Il distingue sources formelles et matérielles.', 'sources-formelles', 7],
+  ...b.mots.filter((m) => !HORS_EQ2.has(m[3])).map((m) => (m[0] === 'ROME' ? ['ROME', 'La cité où le droit devient un savoir autonome.', 'invention-droit', 5]
     : m[0] === 'PORTALIS' ? ['PORTALIS', 'Il dirige les quatre rédacteurs du Code civil.', 'redacteurs', 6] : m)),
   ['DUNBAR', 'Son nombre : 150. Au-delà, un groupe a besoin de règles.', 'nombre-dunbar', 1],
   ['PRETEUR', 'Le magistrat romain qui interprète le droit.', 'preteur', 5],
 ];
 
 // Les frises.
-export const frises = b.frises.map((f) => (f.id === 'rome-revolution'
+export const frises = b.frises.filter((f) => garde(f.zones)).map((f) => (f.id === 'rome-revolution'
   ? { ...f, e: f.e.map((e) => (e.n === 'Domat' ? { ...e, t: 'Il systématise le droit, avant Pothier' } : e)) }
   : f));
 
 // Le bon plan.
 const P = (i, ia, ib, ii, iia, iib, ids = {}) => ({ 1: i, 2: ii, '1a': { t: ia, ids: ids.a || [] }, '1b': { t: ib, ids: ids.b || [] }, '2a': { t: iia, ids: ids.c || [] }, '2b': { t: iib, ids: ids.d || [] } });
 export const sujets = [
-  ...b.sujets.map((s) => {
+  ...b.sujets.filter((s) => garde(s.zones)).map((s) => {
     if (s.id === 'l1-sanction') return { ...s, m: 'L’approche moderne renverse la cause et la conséquence ; un compromis fait de la sanction le révélateur de la volonté de discipliner.' };
     if (s.id === 'l1-civil') return { ...s, bon: { ...s.bon, '2a': { ...s.bon['2a'], ids: ['invention-droit'] } } };
     return s;

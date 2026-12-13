@@ -2302,7 +2302,7 @@ async function execGroupe2(b, PORT, erreurs) {
     const un = await l1.newPage(); un.on('pageerror', (x) => erreurs.push(x.message));
     await un.goto(URLB + '?test&matiere=intro'); await un.waitForSelector('.tribune');
     const ixL1 = await un.evaluate(() => ({ zones: window.__app.ix.zones.length, notions: window.__app.ix.articles.length, tri: window.__app.ix.tri.length }));
-    assert.equal(ixL1.zones, 6, 'six chambres en L1'); assert(ixL1.notions >= 60, 'au moins soixante notions'); assert.equal(ixL1.tri, 40, 'quarante cartes à trier');
+    assert.equal(ixL1.zones, 13, 'treize chambres en L1'); assert(ixL1.notions >= 60, 'au moins soixante notions'); assert.equal(ixL1.tri, 40, 'quarante cartes à trier');
     await un.screenshot({ path: CAP + 'l1-palais.png' }); await debordement(un, 'palais L1');
     await un.evaluate(() => window.__app.aller('role'));
     assert.equal(await un.locator('.role-ligne[data-mode="cas-l1"]').count(), 1, 'cas pratique annoncé');
@@ -2340,7 +2340,7 @@ async function execGroupe2(b, PORT, erreurs) {
     await de.locator('.porte-intro').click(); await de.waitForSelector('.tribune');
     let e2 = await etat(de); assert.equal(e2.equipeL1, 2); assert.equal(e2.matiere, 'intro');
     const ixE2 = await de.evaluate(() => ({ zones: window.__app.ix.zones.length, ids: window.__app.ix.articles.map((a) => a.id) }));
-    assert.equal(ixE2.zones, 6); assert.ok(ixE2.ids.includes('preteur') && ixE2.ids.includes('droit-objectif'), 'notions de l’équipe 2 et notions communes');
+    assert.equal(ixE2.zones, 12); assert.ok(ixE2.ids.includes('preteur') && ixE2.ids.includes('droit-objectif'), 'notions de l’équipe 2 et notions communes');
     assert.ok(!ixE2.ids.includes('lex-mercatoria'), 'pas de notion absente du cours de l’équipe 2');
     await de.evaluate(() => { window.__app.etat().reglages.toutOuvert = true; });
     await de.evaluate(() => window.__app.aller('role'));
