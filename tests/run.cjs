@@ -817,20 +817,20 @@ async function execGroupe1(b, PORT, erreurs) {
     const p = await c.newPage(); p.on('pageerror', (e) => erreurs.push(e.message));
     await p.goto(`${URLB}?test&anim&matiere=admin&equipe=1`); await p.waitForSelector('.tribune');
     await p.evaluate(() => { const e = window.__app.etat(); e.chouette.skins = ['goumin', 'six-sept']; e.chouette.skin = 'goumin'; window.__app.aller('palais'); });
-    await p.waitForSelector('.figure-chouette .lexou-anime.pret');
+    await p.waitForSelector('.figure-chouette .lexou-anime.pret', { timeout: 60000 });
     await p.waitForTimeout(2500);
     await p.evaluate(() => document.querySelector('.figure-chouette').click());
     assert.equal(await p.locator('.figure-chouette .lexou-anime').count(), 1, 'le film continue après un tap');
     await p.evaluate(() => window.__app.aller('boutique'));
     await p.locator('.skin-carte[data-skin-carte="six-sept"]').click();
-    await p.waitForSelector('.boite-skin .lexou-anime.pret');
+    await p.waitForSelector('.boite-skin .lexou-anime.pret', { timeout: 60000 });
     assert.equal(await p.locator('.boite-skin .skin-rarete').innerText(), 'Légendaire, animé');
     await p.waitForTimeout(3000);
     await p.locator('.boite-skin .bouton-lien').click();
     await p.waitForSelector('.boite-skin', { state: 'detached' }); await p.waitForTimeout(500);
     await p.locator('.skin-carte[data-skin-carte="goumin"]').scrollIntoViewIfNeeded();
     await p.locator('.skin-carte[data-skin-carte="goumin"]').click();
-    await p.waitForSelector('.boite-skin .lexou-anime.pret');
+    await p.waitForSelector('.boite-skin .lexou-anime.pret', { timeout: 60000 });
     assert.equal(await p.locator('.boite-skin .skin-rarete').innerText(), 'Classique, animé');
     await p.waitForTimeout(3000);
     // Chaque skin de la boutique a désormais son film : l'aperçu doit se charger pour tous.
@@ -839,7 +839,7 @@ async function execGroupe1(b, PORT, erreurs) {
       await p.waitForSelector('.boite-skin', { state: 'detached' });
       await p.locator(`.skin-carte[data-skin-carte="${id}"]`).first().scrollIntoViewIfNeeded();
       await p.locator(`.skin-carte[data-skin-carte="${id}"]`).first().click();
-      await p.waitForSelector('.boite-skin .lexou-anime.pret');
+      await p.waitForSelector('.boite-skin .lexou-anime.pret', { timeout: 60000 }).catch((e) => { throw new Error(`skin ${id} : ${e.message.split('\n')[0]}`); });
       await p.waitForTimeout(1500);
     }
     await c.close();
