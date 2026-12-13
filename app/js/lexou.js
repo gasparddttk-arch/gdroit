@@ -85,6 +85,7 @@ export function lexouAnime(nom, { taille = 210, repli, classe = '', fin } = {}) 
     let planche = -1;
     let affichee = -1;
     let attente = null; // début d'une attente de la planche suivante
+    let derniere = null; // instant de la dernière image calculée
     const tic = (t) => {
       if (!boite.isConnected) {
         // Retiré un instant (Lexou touché au Palais) : on attend son retour quelques secondes, puis on abandonne.
@@ -93,6 +94,9 @@ export function lexouAnime(nom, { taille = 210, repli, classe = '', fin } = {}) 
         return;
       }
       absent = null;
+      // Retour à l'appli après une pause (onglet caché, téléphone verrouillé) : une boucle reprend à sa première image.
+      if (def.boucle && derniere !== null && t - derniere > 1000) { t0 = t; attente = null; }
+      derniere = t;
       if (t0 === null) t0 = t;
       const n = Math.floor((t - t0) / (1000 / IPS));
       const i = def.boucle ? n % def.images : Math.min(n, def.images - 1);
