@@ -420,7 +420,7 @@ export async function lireIntro(fichier = 'intro.mjs') {
 
 // L1, DROIT CONSTITUTIONNEL (Pr Le Divellec) : même forme que l'introduction, plus les données
 // des trois jeux propres à la matière (régimes, nuancier, textes).
-const COURTS = { ddhc: 'DDHC 1789', c1791: '1791', charte1814: 'Charte 1814', charte1830: 'Charte 1830', weimar: 'Weimar 1919', autriche: 'Autriche 1920' };
+const COURTS = { ddhc: 'DDHC 1789', c1791: '1791', charte1814: 'Charte 1814', charte1830: 'Charte 1830', weimar: 'Weimar 1919', autriche: 'Autriche 1920', c1848: '1848', lc1875: 'Lois de 1875' };
 export async function lireConstit() {
   const c = await import(new URL('../content/constit.mjs', import.meta.url));
   const base = await lireIntro('constit.mjs');

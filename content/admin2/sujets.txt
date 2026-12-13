@@ -91,3 +91,27 @@ pb: Une mesure prise par une société privée peut-elle échapper à tout juge 
 m: Le I explique pourquoi la mesure de la société privée se rattache à l'État, le II tire la conséquence : l'acte de gouvernement échappe au juge judiciaire comme au juge administratif.
 b: CONTRESENS || Le plan juge le litige commercial entre deux sociétés. Le Tribunal des conflits ne se prononce que sur la compétence. || Un contrat de location de stand || La formation du contrat || Son inexécution || La responsabilité de l'organisateur || La faute de SOGENA || Le préjudice de la société israélienne
 b: HORS || Le plan parle du conflit au Proche-Orient, pas de l'acte de gouvernement. || Le conflit au Proche-Orient depuis octobre 2023 || L'origine de la guerre à Gaza || Ses conséquences humanitaires au Liban et à Gaza || La position diplomatique de la France || L'encadrement des ventes d'armes françaises || Les salons militaires et leurs exposants
+
+&personnes-privees | D | Les personnes privées et l'action administrative | 7
+pb: L'administration peut-elle se faire aider par des personnes privées sans perdre ce qui fait sa puissance ?
+1: Une participation largement admise
+1a: Des personnes privées chargées d'un service public | aide-protection, bouguen
+1b: Des personnes privées qui prennent des actes administratifs | monpeurt, gignac
+2: Une participation encadrée
+2a: Des missions de souveraineté qui ne se délèguent pas | air-france
+2b: Une frontière entre public et privé tracée par le juge | gignac, bouguen
+m: Le I montre l'ampleur de la participation, le II ses limites. La thèse : l'administration peut faire faire, pas abandonner sa souveraineté.
+b: RECIT || Le plan égrène les arrêts dans l'ordre chronologique, sans thèse. || De 1899 à 1938 || Gignac || Aide et protection || De 1942 à 2021 || Monpeurt et Bouguen || Air France
+b: CONTRESENS || Le plan croit que toute mission administrative peut être confiée à une personne privée. || Une délégation sans limite || La police générale déléguée || L'impôt confié au privé || Une administration privatisée || Le juge sans contrôle || La souveraineté partagée
+
+&juge-impartial | D | L'indépendance et l'impartialité du juge administratif | 8
+pb: Un juge né dans l'administration peut-il être pleinement indépendant et impartial ?
+1: Une indépendance conquise
+1a: De la justice retenue à la justice déléguée | rey, cadot
+1b: Une indépendance devenue constitutionnelle | cc-80-119, conseil-concurrence
+2: Une impartialité mise à l'épreuve
+2a: Le cumul des fonctions sous le regard de Strasbourg | procola, ufc-cote-or
+2b: Les garanties exigées de chaque juge | sacilor, bouches-du-rhone
+m: Le I montre comment le juge s'est détaché de l'administration, le II les doutes qui demeurent. La thèse : l'indépendance est acquise, l'impartialité se gagne au cas par cas.
+b: DESCR || Le plan décrit l'organisation du Conseil d'État sans répondre à la question. || Les sections administratives || Les avis au gouvernement || Les formations consultatives || La section du contentieux || Les formations de jugement || Le rapporteur public
+b: CONTRESENS || Le plan croit que la Cour européenne a condamné le Conseil d'État français pour son double rôle. || Un Conseil d'État condamné || Procola vise la France || La fin du cumul imposée || Un juge réformé || La suppression des avis || Un nouveau juge

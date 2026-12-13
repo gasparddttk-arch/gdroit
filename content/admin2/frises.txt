@@ -34,3 +34,21 @@ e: 2003 | OIP, grâces collectives | Ce qui touche à l'exécution des peines é
 e: 2014 | A. c/ ACPR | L'autorité qui agit comme partie civile relève du juge judiciaire | Le procès pénal n'est pas de l'administration | acpr
 e: 2023 | Syndicat de la magistrature, CSM | La nomination d'un membre du CSM est contrôlée par le Conseil d'État | Le critère fonctionnel l'emporte sur l'auteur | csm-2023
 q: Quelle étape pose la distinction entre organisation et fonctionnement ? | 1
+
+%juge-statut | Le juge administratif devient juge | 8
+p: D'une justice rendue au nom du chef de l'État à un juge indépendant et impartial.
+e: 1841 | Rey, curé de Goncelin | Le roi statue lui-même, sur avis du Conseil d'État | La justice est retenue | rey
+e: 1889 | Cadot | Le ministre n'est plus juge : le Conseil d'État est saisi directement | Le Conseil d'État devient juge de droit commun | cadot
+e: 1980 | Validation d'actes administratifs | L'indépendance de la juridiction administrative est un PFRLR | Elle devient constitutionnelle | cc-80-119
+e: 1995 | Procola | Les mêmes membres ne peuvent donner l'avis puis juger | L'impartialité structurelle est en cause | procola
+e: 2006 | Sacilor-Lormines | Le juge qui négocie son départ vers une partie crée un doute | Le départ, non le retour, compte | sacilor
+q: Quelle étape fait du Conseil d'État le juge de droit commun ? | 2
+
+%organique | Des personnes privées au service public | 7
+p: Le juge identifie les personnes publiques et admet que des personnes privées servent l'administration.
+e: 1899 | Canal de Gignac | Une personne innomée se qualifie par un faisceau d'indices | La méthode d'identification naît | gignac
+e: 1938 | Caisse primaire « Aide et protection » | Un organisme privé gère un service public | La gestion privée du service public | aide-protection
+e: 1942 | Monpeurt | Un comité privé prend des actes administratifs | Les actes des personnes privées relèvent du juge administratif | monpeurt
+e: 1943 | Bouguen | Un ordre professionnel concourt à un service public | Les ordres sont rattachés au droit public | bouguen
+e: 2021 | Société Air France | La police générale ne se délègue pas à une personne privée | Une limite constitutionnelle | air-france
+q: Quelle étape consacre pour la première fois la gestion d'un service public par une personne privée ? | 2

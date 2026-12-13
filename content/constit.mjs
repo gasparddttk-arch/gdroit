@@ -243,6 +243,13 @@ export const mots = [
 
 // Les frises.
 export const frises = [
+  { id: 'gardiens', titre: 'Qui garde la constitution ?', zones: [9], p: 'Des organes politiques aux juges constitutionnels.', q: 'Quelle étape fonde le contrôle des lois par tout juge ?', r: 3, e: [
+    { an: '1795', n: 'Jury constitutionnaire', t: 'Sieyès propose un gardien de la constitution', ch: 'L’idée est écartée par crainte d’un pouvoir dominant' },
+    { an: '1799', n: 'Sénat conservateur', t: 'Il maintient ou annule les actes inconstitutionnels', ch: 'Un gardien soumis au pouvoir' },
+    { an: '1803', n: 'Marbury c. Madison', t: 'Tout juge peut écarter une loi contraire à la Constitution', ch: 'Le modèle américain, sans texte' },
+    { an: '1920', n: 'Cour constitutionnelle autrichienne', t: 'Un juge spécial contrôle la loi', ch: 'Le modèle européen' },
+    { an: '1958', n: 'Conseil constitutionnel', t: 'La France se dote d’un juge de la loi', ch: 'Après l’Italie et la RFA' },
+  ] },
   { id: 'republiques', titre: 'De 1848 à la République parlementaire', zones: [7], p: 'Deux républiques, deux façons de placer le président.', q: 'Quelle étape fixe la lecture moniste du régime de 1875 ?', r: 4, e: [
     { an: '1848', n: 'Constitution de 1848', t: 'Un président élu au suffrage universel direct', ch: 'Le premier président de la République' },
     { an: '1851', n: 'Coup d’État du 2 décembre', t: 'Le président dissout l’Assemblée par la force', ch: 'Le « spectre du 2 décembre » hante les républicains' },
@@ -352,6 +359,36 @@ export const liensTypes = {
   accuse: 'met en accusation', juge: 'juge', confirme: 'confirme les nominations de',
 };
 export const regimes = [
+  { id: 'r1848', nom: 'France, 1848', zones: [7], famille: 'République à président élu',
+    organes: [['peuple', 'Peuple'], ['president', 'Président'], ['assemblee', 'Assemblée nationale'], ['ministres', 'Ministres']],
+    liens: [
+      ['peuple', 'president', 'elit', 'Le président est élu au suffrage universel direct, pour quatre ans.'],
+      ['peuple', 'assemblee', 'elit', 'L’Assemblée unique est élue au suffrage universel masculin, pour trois ans.'],
+      ['president', 'ministres', 'nomme', 'Le président nomme et révoque les ministres, sans contreseing.'],
+      ['assemblee', 'president', 'accuse', 'Le président qui dissout ou entrave l’Assemblée commet un crime de haute trahison.'],
+    ],
+    pieges: [
+      ['president', 'assemblee', 'dissout', 'L’Assemblée est indissoluble : la dissoudre serait un crime de haute trahison.'],
+      ['president', 'assemblee', 'veto', 'Le président n’a pas de veto : il peut seulement demander une nouvelle délibération.'],
+      ['assemblee', 'president', 'elit', 'L’amendement Grévy, qui l’aurait voulu, a été rejeté : le peuple élit le président.'],
+    ] },
+  { id: 'r1875', nom: 'France, 1875', zones: [7], famille: 'République parlementaire',
+    organes: [['electeurs', 'Électeurs'], ['deputes', 'Chambre des députés'], ['senat', 'Sénat'], ['president', 'Président'], ['ministres', 'Ministres']],
+    liens: [
+      ['electeurs', 'deputes', 'elit', 'Les députés sont élus au suffrage universel direct, pour quatre ans.'],
+      ['deputes', 'president', 'elit', 'Le président est élu par les deux chambres réunies en Assemblée nationale.'],
+      ['senat', 'president', 'elit', 'Le Sénat participe à l’élection du président, avec la Chambre.'],
+      ['president', 'ministres', 'nomme', 'Le président nomme les ministres ; ses actes sont contresignés.'],
+      ['deputes', 'ministres', 'renverse', 'Les ministres sont solidairement responsables devant les Chambres.'],
+      ['president', 'deputes', 'dissout', 'Le président dissout la Chambre, sur l’avis conforme du Sénat.'],
+      ['deputes', 'president', 'accuse', 'La Chambre met le président en accusation pour haute trahison.'],
+      ['senat', 'president', 'juge', 'Le Sénat juge le président accusé.'],
+    ],
+    pieges: [
+      ['electeurs', 'president', 'elit', 'Après 1851, les républicains refusent l’élection du président par le peuple.'],
+      ['president', 'senat', 'dissout', 'Seule la Chambre des députés peut être dissoute, jamais le Sénat.'],
+      ['deputes', 'president', 'renverse', 'Le président est irresponsable, sauf haute trahison.'],
+    ] },
   { id: 'angleterre', nom: 'Angleterre, XVIIIe siècle', zones: [3], famille: 'Monarchie limitée',
     organes: [['electeurs', 'Électeurs'], ['roi', 'Roi'], ['ministres', 'Ministres'], ['lords', 'Lords'], ['communes', 'Communes']],
     liens: [
@@ -472,9 +509,15 @@ export const nuancier = [
 // LA PLUME DU CONSTITUANT. Articles recopiés de la plaquette. {bon|leurre|leurre} marque un trou.
 export const sources = {
   ddhc: 'Déclaration des droits de l’homme, 1789', c1791: 'Constitution de 1791', charte1814: 'Charte de 1814', charte1830: 'Charte de 1830',
-  weimar: 'Constitution de Weimar, 1919', autriche: 'Constitution autrichienne, 1920',
+  weimar: 'Constitution de Weimar, 1919', autriche: 'Constitution autrichienne, 1920', c1848: 'Constitution de 1848', lc1875: 'Lois constitutionnelles de 1875',
 };
 export const textes = [
+  ['c1848', 'Article 20', 'Le peuple français délègue le pouvoir {législatif|exécutif|judiciaire} à une Assemblée {unique|double|élue à vie}.', [7]],
+  ['c1848', 'Article 43', 'Le peuple français délègue le pouvoir {exécutif|législatif|constituant} à un citoyen qui reçoit le titre de {président de la République|roi des Français|premier consul}.', [7]],
+  ['c1848', 'Article 68', 'Toute mesure par laquelle le président de la République {dissout|convoque|consulte} l’Assemblée nationale, la proroge ou met obstacle à l’exercice de son mandat, est un crime de {haute trahison|lèse-majesté|forfaiture}.', [7]],
+  ['lc1875', 'Loi du 25 février 1875, article 2', 'Le président de la République est élu à la majorité absolue des suffrages par le {Sénat|peuple|Conseil d’État} et par la Chambre des députés réunis en {Assemblée nationale|Congrès des États|Haute Cour}. Il est nommé pour {sept|quatre|cinq} ans. Il est rééligible.', [7]],
+  ['lc1875', 'Loi du 25 février 1875, article 5', 'Le président de la République peut, sur l’avis {conforme|simple|motivé} du Sénat, {dissoudre|convoquer|ajourner} la Chambre des députés avant l’expiration légale de son mandat.', [7]],
+  ['lc1875', 'Loi du 25 février 1875, article 6', 'Les ministres sont {solidairement|personnellement|jamais} responsables devant les Chambres de la politique générale du Gouvernement. Le président de la République n’est responsable que dans le cas de {haute trahison|faute grave|crime ordinaire}.', [7]],
   ['ddhc', 'Article 1', 'Les hommes naissent et demeurent {libres|égaux|soumis} et égaux en {droits|devoirs|richesses}. Les distinctions sociales ne peuvent être fondées que sur l’{utilité|naissance|fortune} commune.', [3, 4]],
   ['ddhc', 'Article 2', 'Le but de toute association politique est la {conservation|création|limitation} des droits naturels et imprescriptibles de l’homme. Ces droits sont la liberté, la {propriété|fraternité|égalité}, la sûreté, et la {résistance|soumission|participation} à l’oppression.', [3, 4]],
   ['ddhc', 'Article 3', 'Le principe de toute souveraineté réside essentiellement dans la {nation|peuple|loi}. Nul corps, nul individu ne peut exercer d’autorité qui n’en {émane|découle|dépende} expressément.', [4]],
