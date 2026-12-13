@@ -20,8 +20,8 @@
 
 # 3. Le fondement du contrat
 1102 | 3 | 3
-1103 | 3 | 3
-1104 | 3,9 | 3
+1103 | 3,19 | 3
+1104 | 3,9,19 | 3
 1162 | 3,14 | 3
 1172 | 3,6 | 3 | Consensualisme | Les contrats sont par principe consensuels. Par exception, la validité des contrats solennels dépend de formes fixées par la loi, et la formation de certains contrats suppose la remise d'une chose.
 1199 | 3 | 3 | Effet relatif | Le contrat ne crée d'obligations qu'entre les parties. Les tiers ne peuvent ni en demander l'exécution ni être contraints de l'exécuter, sauf exception légale.
@@ -42,9 +42,9 @@
 1110 | 6 | 3
 1111 | 6 | 1
 1111-1 | 6 | 1
-212-1 | 6 | 3 | Clause abusive du consommateur | Dans un contrat entre un professionnel et un consommateur, la clause qui crée un déséquilibre significatif au détriment du consommateur est abusive et réputée non écrite.
-1171 | 6 | 3 | Clause abusive | Dans un contrat d'adhésion, la clause non négociable, déterminée à l'avance par une partie, qui crée un déséquilibre significatif est réputée non écrite. Le contrôle ne porte ni sur l'objet principal du contrat ni sur l'adéquation du prix. Il ne joue pas pour les contrats de consommation (art. L. 212-1 C. conso.).
-1190 | 6 | 2 | Interprétation en cas de doute | Dans le doute, le contrat de gré à gré s'interprète contre le créancier et en faveur du débiteur, le contrat d'adhésion contre celui qui l'a proposé.
+212-1 | 6,17 | 3 | Clause abusive du consommateur | Dans un contrat entre un professionnel et un consommateur, la clause qui crée un déséquilibre significatif au détriment du consommateur est abusive et réputée non écrite.
+1171 | 6,17 | 3 | Clause abusive | Dans un contrat d'adhésion, la clause non négociable, déterminée à l'avance par une partie, qui crée un déséquilibre significatif est réputée non écrite. Le contrôle ne porte ni sur l'objet principal du contrat ni sur l'adéquation du prix. Il ne joue pas pour les contrats de consommation (art. L. 212-1 C. conso.).
+1190 | 6,19 | 2 | Interprétation en cas de doute | Dans le doute, le contrat de gré à gré s'interprète contre le créancier et en faveur du débiteur, le contrat d'adhésion contre celui qui l'a proposé.
 
 # 7. L'offre et la promesse
 1114 | 7 | 3
@@ -92,8 +92,42 @@
 1141 | 13 | 3
 1142 | 13 | 2
 1144 | 11,12,13 | 2
-1168 | 13 | 1
+1168 | 13,16 | 2
 
 # 14. L'ordre public
 6 | 14 | 2
 16-7 | 14 | 2 | Gestation pour autrui | Toute convention portant sur la procréation ou la gestation pour le compte d'autrui est nulle.
+
+# 15. Le prix
+1163 | 15 | 3
+1164 | 15 | 3
+1165 | 15 | 3
+1166 | 15 | 1
+1591 | 15 | 2 | Prix de la vente | Le prix de la vente doit être déterminé et désigné par les parties.
+
+# 16. La contrepartie
+1169 | 16 | 3
+1170 | 16 | 3
+1975 | 16 | 1 | Viager et maladie | La rente viagère créée sur la tête d'une personne atteinte de la maladie dont elle meurt dans les vingt jours du contrat ne produit aucun effet.
+
+# 17. Les clauses abusives
+442-1 | 17 | 2 | Déséquilibre entre professionnels | Engage sa responsabilité le professionnel qui soumet ou tente de soumettre son partenaire commercial à des obligations créant un déséquilibre significatif dans les droits et obligations des parties.
+
+# 18. La nullité
+1178 | 18 | 3 | Nullité | Le contrat qui ne remplit pas les conditions de sa validité est nul. Annulé, il est censé n'avoir jamais existé ; les prestations exécutées donnent lieu à restitution.
+1179 | 18 | 3 | Absolue ou relative | La nullité est absolue quand la règle violée protège l'intérêt général, relative quand elle protège seulement un intérêt privé.
+1180 | 18 | 2 | Nullité absolue | Toute personne qui justifie d'un intérêt, et le ministère public, peut demander la nullité absolue. Elle ne peut être couverte par la confirmation.
+1181 | 18 | 2 | Nullité relative | Seule la partie que la loi protège peut demander la nullité relative. Elle peut être couverte par la confirmation.
+1182 | 18 | 1 | Confirmation | La confirmation est l'acte par lequel celui qui pourrait invoquer la nullité y renonce, en connaissant le vice ; elle n'intervient qu'après la conclusion du contrat.
+1184 | 18 | 3 | Nullité partielle | La nullité d'une clause n'emporte celle du contrat entier que si la clause a été déterminante de l'engagement. Le contrat est maintenu quand la loi répute la clause non écrite ou quand le but de la règle l'exige.
+1352 | 18 | 2 | Restitution d'une chose | La chose autre qu'une somme d'argent se restitue en nature ou, si c'est impossible, en valeur, estimée au jour de la restitution.
+1352-8 | 18 | 1 | Restitution d'un service | La prestation de service se restitue en valeur, appréciée à la date à laquelle elle a été fournie.
+2224 | 18 | 2 | Prescription de cinq ans | Les actions personnelles se prescrivent par cinq ans à compter du jour où le titulaire a connu ou aurait dû connaître les faits qui lui permettent d'agir.
+
+# 19. La force obligatoire
+1188 | 19 | 3 | Commune intention | Le contrat s'interprète d'après la commune intention des parties plutôt qu'en s'arrêtant au sens littéral de ses termes ; à défaut, selon le sens que lui donnerait une personne raisonnable placée dans la même situation.
+1192 | 19 | 2 | Dénaturation | On ne peut interpréter les clauses claires et précises, à peine de dénaturation.
+1193 | 19 | 3 | Intangibilité | Les contrats ne peuvent être modifiés ou révoqués que du consentement mutuel des parties, ou pour les causes que la loi autorise.
+1194 | 19 | 2 | Suites du contrat | Les contrats obligent non seulement à ce qui y est exprimé, mais encore à toutes les suites que leur donnent l'équité, l'usage ou la loi.
+1195 | 19 | 3
+1231-5 | 19 | 1

@@ -114,3 +114,34 @@ m: Déontologie sans base légale | art. 1162 | Un ostéopathe commande un site 
 m: But illicite | art. 1162 | Une cagnotte en ligne valorise des violences commises contre un gendarme. | Le but suffit à rendre le contrat nul.
 m: Libéralité licite | art. 1162 | Un homme marié lègue ses biens à la femme avec qui il entretenait une relation adultère. | Elle n'est plus nulle comme contraire aux bonnes mœurs.
 
+
+%prix-modele | Quel régime du prix ? | 15
+m: Vente | art. 1591 | Un particulier vend sa voiture « au prix que fixera plus tard l'acheteur ». | Dans la vente, le prix doit être déterminé dès la formation.
+m: Prix déterminable | art. 1163 | Un bijou est vendu au cours de l'or du jeudi suivant, majoré de 10 %. | Le prix se calcule à partir d'un élément extérieur, sans nouvel accord.
+m: Prestation de service | art. 1165 | Un plombier répare une fuite sans annoncer de prix, puis présente sa facture. | Le contrat est formé sans accord sur le prix ; le créancier le fixe.
+m: Contrat-cadre | art. 1164 | Un franchisé s'engage à acheter ses stocks au tarif que publiera le franchiseur. | Les parties peuvent convenir d'une fixation unilatérale.
+
+%contrepartie | Y a-t-il une contrepartie ? | 16
+m: Contrepartie illusoire | art. 1169 | Un généalogiste fait payer à une héritière la révélation d'une succession qu'elle connaissait. | Il ne rend aucun service.
+m: Défaut d'aléa | art. 1169 | Le médecin traitant achète en viager la maison de sa patiente, qu'il sait condamnée. | Sans aléa, l'acheteur est sûr de gagner.
+m: Simple déséquilibre | art. 1168 | Une bague est vendue au quart de sa valeur à la suite d'une erreur d'étiquetage. | Le prix n'est pas dérisoire : la vente tient.
+m: Obligation essentielle vidée | art. 1170 | Un transporteur express promet la livraison en 24 heures et limite sa responsabilité au prix du transport. | La clause contredit la portée de l'engagement.
+
+%desequilibre | Quel texte contre la clause ? | 17
+m: Code de la consommation | art. L. 212-1 | Une auto-école impose à son élève des frais de résiliation exorbitants. | Contrat entre un professionnel et un consommateur.
+m: Code de commerce | art. L. 442-1 | Une centrale d'achat impose des ristournes sans contrepartie à ses fournisseurs. | Relation entre partenaires commerciaux.
+m: Code civil | art. 1171 | Un bailleur de matériel impose à une association, dans un contrat d'adhésion, une clause non négociable de résiliation à son seul profit. | Contrat d'adhésion qui ne relève d'aucun texte spécial.
+m: Aucun contrôle | art. 1171 | Un client trouve trop cher le prix d'un contrat d'adhésion. | Le déséquilibre ne porte pas sur l'adéquation du prix.
+
+%nullites | Quelle nullité ? | 18
+m: Nullité absolue | art. 1179 | Un bail est conclu pour exploiter une maison close. | La règle violée protège l'intérêt général.
+m: Nullité relative | art. 1179 | Un vendeur a consenti sous l'effet d'un dol. | La règle protège l'intérêt de la victime.
+m: Nullité partielle | art. 1184 | Une clause de non-concurrence illicite figure dans un contrat dont elle n'était pas déterminante. | Le contrat subsiste sans la clause.
+m: Réputé non écrit | art. 1170 | Une clause vide l'obligation essentielle du transporteur. | La clause disparaît, le contrat reste.
+
+%pouvoir-juge | Que fait le juge ? | 19
+m: Interprétation | art. 1188 | Une clause ambiguë peut se lire de deux façons ; le juge cherche ce que les parties ont voulu. | Il recherche la commune intention.
+m: Dénaturation | art. 1192 | Une cour d'appel donne à une clause claire un sens qu'elle n'a pas. | Les clauses claires ne s'interprètent pas.
+m: Découverte d'obligation | art. 1194 | Le juge impose au transporteur de conduire le voyageur sain et sauf. | Il ajoute au contrat une suite que lui donne l'équité.
+m: Révision pour imprévision | art. 1195 | Après un bouleversement imprévisible des prix, et faute d'accord, le juge adapte le contrat. | La loi l'y autorise depuis 2016.
+m: Modération de la pénalité | art. 1231-5 | Une clause pénale prévoit 100 000 euros pour un retard d'un jour. | La loi permet de réduire une pénalité manifestement excessive.

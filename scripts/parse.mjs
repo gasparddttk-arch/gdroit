@@ -217,6 +217,11 @@ export const ZONES_OBLIG1 = [
   { id: 12, titre: 'Le dol', lieu: 'Tromperie, intention, domaine, sanctions' },
   { id: 13, titre: 'La violence', lieu: 'Contrainte, voie de droit, abus de dépendance' },
   { id: 14, titre: "L'ordre public", lieu: 'Licéité, corps humain, économie, bonnes mœurs' },
+  { id: 15, titre: 'Le prix', lieu: 'Prestation déterminée, contrats-cadres, fixation unilatérale' },
+  { id: 16, titre: 'La contrepartie', lieu: 'Aléa, contrepartie dérisoire, obligation essentielle' },
+  { id: 17, titre: 'Les clauses abusives', lieu: 'Consommation, commerce, article 1171' },
+  { id: 18, titre: 'La nullité', lieu: 'Absolue ou relative, étendue, restitutions' },
+  { id: 19, titre: 'La force obligatoire', lieu: 'Interprétation, bonne foi, révision, imprévision' },
 ].map((z) => ({ ...z, titre: typo(z.titre) }));
 
 const ARTICLES_TEXTES = { '9-ord': ["Art. 9 de l'ordonnance", 'Ord. 9'], '16-loi': ['Art. 16 de la loi de 2018', 'Loi 16'], '212-1': ['Art. L. 212-1 C. conso.', 'Conso. L. 212-1'] };

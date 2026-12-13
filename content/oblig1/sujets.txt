@@ -177,3 +177,53 @@ pb: Jusqu'où la pression exercée sur un contractant vicie-t-elle son consentem
 m: Le I part de la violence classique et de sa limite, la voie de droit légitime ; le II montre l'extension à la pression économique, jusqu'à l'article 1143. Le plan répond à la question posée : la pression vicie le consentement quand elle est illégitime.
 b: RECIT || Le plan récite des articles dans l'ordre du code. || L'article 1140 || La définition || Les exemples || Les articles 1141 à 1143 || La voie de droit || La dépendance
 b: CONTRESENS || Le plan voit une violence dans toute mauvaise affaire. Le déséquilibre seul n'est pas une cause de nullité. || Toute pression est une violence || Le contrat déséquilibré || La lésion || Une nullité automatique || Le juge rétablit l'équilibre || Le prix révisé
+
+=dis-prix | 15
+
+&dis-contrepartie | D | La contrepartie après la réforme de 2016 | 16
+pb: La disparition de la cause a-t-elle affaibli le contrôle de la contrepartie ?
+1: Une exigence de contrepartie maintenue
+1a: L'engagement sans contrepartie réelle | genealogiste2008, viager1996
+1b: La frontière avec le simple déséquilibre | cartier1995, a1168
+2: Une exigence étendue
+2a: La protection de l'obligation essentielle | chronopost, faurecia
+2b: La prise en compte du but de l'opération | defisc2019, boco2025
+m: Le I montre que la fonction de la cause survit (art. 1169), le II qu'elle s'étend aux clauses et au but poursuivi. La thèse : « la cause est morte, vive la cause ».
+b: DESCR || Le plan raconte l'histoire de la cause sans répondre à la question. || La cause avant 2016 || Le code de 1804 || La jurisprudence || La contrepartie après 2016 || L'article 1169 || L'article 1170
+b: CONTRESENS || Le plan croit que tout déséquilibre annule le contrat. || Un contrat qui doit être équilibré || La lésion sanctionnée || Le prix juste exigé || Un juge gardien de l'équilibre || La révision du prix || La nullité pour prix trop bas
+
+&dis-clauses | D | Le déséquilibre significatif | 17
+pb: Une même notion peut-elle servir trois droits différents ?
+1: Une notion commune
+1a: Née pour protéger le consommateur | a212-1, neurologue2022
+1b: Étendue au droit commun des contrats d'adhésion | a1171
+2: Des régimes qui divergent
+2a: Un contrôle du prix admis entre professionnels | galec2017, a442-1
+2b: Une articulation qui fait primer le droit spécial | clauses2022, dexia2024
+m: Le I montre l'unité de la formule, le II la diversité des domaines, des sanctions et des contrôles. La thèse : une notion, trois régimes.
+b: DESCR || Le plan juxtapose les trois codes sans les comparer. || Le code de la consommation || Le consommateur || La clause abusive || Le code de commerce et le code civil || L'article L. 442-1 || L'article 1171
+b: CONTRESENS || Le plan croit que l'article 1171 s'applique à tous les contrats. || Un contrôle général || Tous les contrats || Toutes les clauses || Une sanction unique || La nullité || Le cumul des textes
+
+&dis-nullite | D | La nullité du contrat | 18
+pb: La nullité efface-t-elle vraiment le contrat ?
+1: Une sanction qui efface le contrat
+1a: Absolue ou relative selon l'intérêt protégé | a1179, a1180, a1181
+1b: Un contrat censé n'avoir jamais existé | a1178, a1352
+2: Une sanction qui ne peut tout effacer
+2a: La nullité limitée à la clause | a1184
+2b: Des restitutions paralysées par la turpitude | a2224
+m: Le I pose le principe, le II montre ses limites : le temps écoulé, la survie du contrat amputé, la morale des restitutions. La thèse : la nullité efface en droit plus qu'en fait.
+b: DESCR || Le plan récite les articles dans l'ordre. || Les conditions de la nullité || Article 1178 || Article 1179 || Les effets || Article 1184 || Article 1352
+b: CONTRESENS || Le plan confond nullité et résolution. || Une sanction de l'inexécution || Le manquement grave || La mise en demeure || Une rupture pour l'avenir || La résiliation || Les dommages et intérêts
+
+&dis-force | D | Le juge et le contrat | 19
+pb: Le juge est-il encore le serviteur du contrat ?
+1: Un juge au service du contrat
+1a: L'interprétation de la commune intention | a1188, denaturation1872
+1b: L'intangibilité du contrat | craponne, a1193
+2: Un juge qui fait plier le contrat
+2a: La découverte d'obligations et le contrôle de la bonne foi | securite1911, fdj2024
+2b: La révision pour imprévision | huard1992, a1195
+m: Le I montre le juge serviteur, le II le juge maître. La thèse : le juge reste au service du contrat, mais d'un contrat qu'il complète et adapte.
+b: DESCR || Le plan liste les pouvoirs du juge sans dire ce qu'ils révèlent. || L'interprétation || Les méthodes || La dénaturation || La révision || Craponne || L'article 1195
+b: CONTRESENS || Le plan croit que l'article 1195 donne au juge un pouvoir général de rééquilibrer le contrat. || Un juge rééquilibreur || L'équité || Le juste prix || Un juge libre || La révision à tout moment || L'imprévision d'ordre public

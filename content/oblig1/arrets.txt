@@ -255,3 +255,101 @@ q: Une clause du bail peut-elle interdire au locataire d'héberger ses proches ?
 s: Non. Au visa de l'article 8 de la Convention européenne, les clauses d'un bail d'habitation ne peuvent avoir cet effet. Cassation.
 po: L'ordre public européen a un effet horizontal : le contrat ne peut être l'instrument de la violation des droits fondamentaux.
 
+=alcatel | 15 | 2
+=ap1995 | 15 | 3
+@esso1971 | Stations Esso | Com., 27 avr. 1971 | Cass. | 1971 | 1 | 15
+ap: Le contrat-cadre de distribution est nul si le prix des ventes futures n'est pas déterminé
+f: Un pompiste s'engage à s'approvisionner exclusivement auprès d'une compagnie pétrolière, au prix que celle-ci pratiquera au jour des livraisons.
+q: Le contrat-cadre qui prévoit des ventes futures exige-t-il que leur prix soit déterminé dès sa conclusion ?
+s: Oui. La Cour applique au contrat-cadre l'article 1591, propre à la vente : faute de prix déterminé, le contrat est nul.
+po: C'est le début de la « chasse à l'indétermination du prix », pour protéger le distributeur dépendant. Le fondement change en 1978, la solution tombe en 1995.
+nf: 1
+@biere1978 | Contrats de bière | Com., 11 oct. 1978 | Cass. | 1978 | 1 | 15
+ap: La Cour fonde l'exigence d'un prix déterminé sur l'article 1129 ancien
+f: Un cafetier s'engage pour une longue durée à se fournir exclusivement en bière auprès d'un brasseur, aux tarifs que celui-ci fixera.
+q: Sur quel texte fonder la nullité d'un contrat-cadre dont le prix n'est pas déterminé ?
+s: Sur l'article 1129 ancien, qui exige que la chose objet de l'obligation soit déterminée : la Cour étend le mot « chose » au prix. Le contrat est nul.
+po: Le droit commun remplace le droit de la vente : l'exigence touche tous les contrats-cadres. La doctrine dénonce l'effet pervers d'une nullité absolue trentenaire, que le contractant de mauvaise foi invoque pour ne pas payer.
+@genealogiste2008 | Le généalogiste inutile | Civ. 1re, 5 juin 2008, n° 07-14.922 | Cass. | 2008 | 2 | 16
+ap: Le contrat de révélation de succession est nul quand l'héritière connaissait déjà ses droits
+f: Un généalogiste fait signer à la cousine d'une défunte un contrat de révélation de succession, contre 15 % de sa part. Elle savait déjà qu'elle était héritière, et le notaire avait les documents qui le prouvaient.
+q: Le contrat de révélation est-il valable quand il n'y a rien à révéler ?
+s: Non. Le généalogiste n'a rendu aucun service : le contrat est dépourvu de cause et annulé. Rejet du pourvoi.
+po: L'engagement de l'héritière n'a pas de contrepartie réelle. Depuis 2016, la solution relève de l'article 1169.
+@viager1996 | Viager du médecin | Civ. 1re, 16 avr. 1996, n° 93-19.661 | Cass. | 1996 | 2 | 16
+ap: La vente en viager est nulle pour défaut d'aléa si l'acheteur connaissait la gravité de l'état du vendeur
+f: Une patiente atteinte d'un cancer vend sa maison en viager à la société de son médecin traitant, qui suit son état depuis six ans. Elle meurt moins de deux mois après la vente.
+q: La vente en viager est-elle nulle quand le décès survient plus de vingt jours après le contrat ?
+s: Oui, si le débirentier connaissait la gravité de l'état de santé du vendeur : le contrat, dépourvu de tout aléa, est privé de cause. L'article 1975 n'empêche pas d'annuler sur le droit commun.
+po: Sans aléa, le contrat aléatoire n'a plus de contrepartie : l'un est sûr de gagner, l'autre de perdre.
+@cartier1995 | La bague Cartier | Civ. 1re, 4 juill. 1995, n° 93-16.198 | Cass. | 1995 | 2 | 16
+ap: Un prix inférieur à la valeur réelle mais non dérisoire n'annule pas la vente
+f: Une bague est vendue environ 100 000 francs à cause d'une erreur d'étiquetage ; elle en valait plus de 460 000. Le bijoutier demande la nullité pour défaut de prix sérieux.
+q: La vente est-elle nulle parce que le prix est très inférieur à la valeur de la chose ?
+s: Non. Le prix n'est pas dérisoire : même si la valeur réelle est supérieure, la vente n'est pas nulle pour absence de cause. Rejet.
+po: Il faut distinguer la contrepartie dérisoire, sanctionnée (art. 1169), et le simple défaut d'équivalence, indifférent (art. 1168).
+@defisc2019 | Investissement locatif | Civ. 3e, 18 avr. 2019, n° 18-10.693 | Cass. | 2019 | 2 | 16
+ap: La vente est nulle pour défaut de cause quand le but entré dans le champ contractuel ne peut être atteint
+f: Démarchée, une acheteuse acquiert un appartement en l'état futur d'achèvement pour un investissement locatif défiscalisé. La rentabilité est médiocre dès l'origine et la surévaluation du bien efface l'avantage fiscal.
+q: L'échec de l'opération espérée peut-il priver la vente de contrepartie ?
+s: Oui. L'investissement locatif et l'avantage fiscal étaient entrés dans le champ contractuel ; la médiocrité de la rentabilité préexistait à la vente. La nullité pour absence de cause est justifiée. Rejet.
+po: La contrepartie s'apprécie ici au regard de la finalité de l'opération, ce qui étonne : elle s'apprécie d'ordinaire objectivement.
+@boco2025 | Les bocaux de Boco | CA Paris, 24 sept. 2025, n° 23/19339 | CA | 2025 | 1 | 16
+ap: Un savoir-faire impropre dès l'origine prive de contrepartie l'engagement du franchisé
+f: Un franchiseur vend un concept de plats de grands chefs servis en bocaux de verre. En cours de contrat, il passe au surgelé et au plastique. Les franchisés demandent la nullité du contrat de franchise.
+q: La dénaturation du savoir-faire en cours de contrat peut-elle conduire à la nullité ?
+s: Oui. La faute commise en cours d'exécution révèle que le savoir-faire était dès l'origine inapte au succès promis : l'engagement du franchisé est privé de contrepartie.
+po: La cour d'appel rattache l'ancienne solution de la cause à l'article 1169.
+=chronopost | 16 | 3
+=faurecia | 16 | 2
+@neurologue2022 | Le neurologue au congrès | Civ. 1re, 31 août 2022, n° 21-11.097 | Cass. | 2022 | 2 | 17
+ap: Le médecin qui réserve un hôtel pour un congrès médical n'est pas un consommateur
+f: Un neurologue inscrit à un congrès réserve une chambre d'hôtel dans la ville. Hospitalisé, il annule et réclame le remboursement intégral en invoquant le code de la consommation.
+q: Le professionnel qui contracte pour les besoins d'un déplacement professionnel est-il un consommateur ?
+s: Non. Il agit à des fins qui entrent dans le cadre de son activité libérale : il ne peut se prévaloir de la protection du consommateur.
+po: La qualité de consommateur dépend de la finalité de l'acte, non de la compétence de la personne dans le domaine du contrat.
+@dexia2024 | Le prêt de l'association | Com., 16 oct. 2024, n° 23-20.114 | Cass. | 2024 | 2 | 17
+ap: Une association qui emprunte pour son activité n'est pas une non-professionnelle
+f: Une association d'aide aux personnes handicapées emprunte pour financer l'immeuble d'un de ses établissements. Elle invoque ensuite le caractère abusif de la clause de remboursement anticipé.
+q: L'absence de but lucratif fait-elle de l'association une non-professionnelle protégée contre les clauses abusives ?
+s: Non. L'absence de but lucratif n'exclut pas une activité professionnelle ; c'est la destination du prêt qui compte. Financer l'activité d'accueil de l'association est une fin professionnelle. Rejet.
+po: Le non-professionnel est la personne morale qui n'agit pas pour les besoins de son activité professionnelle.
+@galec2017 | Galec | Com., 25 janv. 2017, n° 15-23.547 | Cass. | 2017 | 2 | 17
+ap: Entre professionnels, le déséquilibre significatif peut résulter d'un prix sans rapport avec la valeur
+f: La centrale d'achat d'un grand distributeur impose à ses fournisseurs des ristournes sans contrepartie. Le ministre de l'Économie l'assigne pour déséquilibre significatif.
+q: Le juge commercial peut-il contrôler le prix au titre du déséquilibre significatif ?
+s: Oui. Le texte du code de commerce, à la différence du code de la consommation, n'exclut pas le contrôle de l'adéquation du prix : une ristourne sans contrepartie crée un déséquilibre significatif.
+po: La notion a deux sens : consumériste et commercialiste. Le Conseil constitutionnel valide cette lecture en 2018.
+@clauses2022 | 1171 ou code de commerce ? | Com., 26 janv. 2022, n° 20-16.782 | Cass. | 2022 | 3 | 17
+ap: L'article 1171 ne s'applique pas aux contrats qui relèvent du code de commerce
+f: Deux sociétés concluent un contrat d'adhésion. L'une invoque l'article 1171 pour faire réputer non écrite une clause qu'elle juge déséquilibrée.
+q: Le droit commun des clauses abusives s'applique-t-il entre professionnels soumis au code de commerce ?
+s: Non. Éclairé par les travaux parlementaires de la loi de 2018, l'article 1171 ne vise que les contrats qui ne relèvent pas de l'article L. 442-6, I, 2°, du code de commerce.
+po: Le droit spécial écarte le droit commun. Solution réaffirmée en 2026 ; le juge doit même rechercher d'office si le droit commercial s'applique.
+@denaturation1872 | Contrôle de la dénaturation | Civ., 15 avr. 1872 | Cass. | 1872 | 2 | 19
+ap: Les juges du fond ne peuvent dénaturer les clauses claires et précises d'un contrat
+f: Une cour d'appel interprète une clause pourtant claire et en tire des obligations qu'elle ne contient pas.
+q: La Cour de cassation contrôle-t-elle l'interprétation des contrats par les juges du fond ?
+s: Elle laisse l'interprétation au pouvoir souverain des juges du fond, mais censure la dénaturation : quand la clause est claire et précise, il n'y a pas lieu à interprétation.
+po: L'article 1192 consacre la règle. En contrôlant ce qui est clair, la Cour récupère une part du pouvoir qu'elle a laissé aux juges du fond.
+nf: 1
+@securite1911 | Obligation de sécurité | Civ., 21 nov. 1911 | Cass. | 1911 | 2 | 19
+ap: Le transporteur de personnes doit conduire le voyageur sain et sauf à destination
+f: Un passager est blessé pendant un transport maritime. Il agit contre la compagnie de transport.
+q: Le contrat de transport oblige-t-il le transporteur à assurer la sécurité du voyageur ?
+s: Oui. Le contrat de transport emporte pour le transporteur l'obligation de conduire le voyageur sain et sauf à destination.
+po: Le juge découvre dans le contrat une obligation que les parties n'avaient pas stipulée. L'obligation de sécurité s'étend ensuite aux remontées mécaniques, aux promenades à cheval, au parapente.
+=craponne | 19 | 3
+@huard1992 | Huard | Com., 3 nov. 1992, Bull. IV, n° 338 | Cass. | 1992 | 3 | 19
+ap: La bonne foi impose de donner au partenaire les moyens de rester compétitif
+f: Un distributeur agréé BP, lié par une clause d'approvisionnement exclusif, ne peut plus suivre les prix du marché après leur libération en 1983 : BP lui vend le carburant plus cher qu'elle ne le vend au consommateur par ses mandataires.
+q: Le fournisseur doit-il adapter le contrat aux nouvelles conditions du marché ?
+s: En privant son distributeur des moyens de pratiquer des prix concurrentiels, BP n'a pas exécuté le contrat de bonne foi. Rejet du pourvoi.
+po: La bonne foi sert à imposer une forme de renégociation, sans révision par le juge. Suivi par Chevassus-Marche (1998).
+=marechaux | 19 | 2
+@fdj2024 | Le second point de vente | Com., 5 juin 2024, n° 22-20.930 | Cass. | 2024 | 2 | 19
+ap: La bonne foi contrôle l'exercice d'une prérogative contractuelle, même sans clause d'exclusivité
+f: La Française des jeux agrée un buraliste, sans exclusivité territoriale. Elle agrée ensuite un concurrent à quinze mètres, sans justification. Le buraliste agit en responsabilité.
+q: Le mandant libre d'implanter ses points de vente manque-t-il à la bonne foi en agréant un concurrent si près ?
+s: Oui. Le juge ne porte pas atteinte à la substance du contrat : il contrôle l'exercice d'une prérogative au regard de la bonne foi et apprécie les motifs invoqués. Rejet.
+po: Sous couvert de bonne foi, le juge ajoute au contrat une obligation qui n'y figure pas.

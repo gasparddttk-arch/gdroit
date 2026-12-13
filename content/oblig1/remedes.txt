@@ -244,3 +244,36 @@ r: Disproportionnée à sa fonction, la clause freine la concurrence : elle est 
 rx: Une clause librement acceptée s'impose toujours. || La liberté contractuelle s'arrête à l'ordre public.
 rx: Seule l'Autorité de la concurrence peut écarter une clause. || Le juge civil prononce la nullité de la clause illicite.
 a: a1162, total1992
+
+=prix-abus | 15
+=imprevision | 19
+
+%chronopost-remede | 16 | 1
+c: Une société a payé un supplément pour une livraison express garantie en 24 heures. Le pli arrive en retard, et le contrat limite l'indemnité au prix du transport. Tu la conseilles.
+d: Faire réputer non écrite la clause limitative
+dx: Demander la nullité de tout le contrat de transport || La sanction vise la clause, le contrat subsiste.
+dx: Accepter le remboursement du prix du transport || La clause vide l'obligation essentielle : elle tombe.
+r: La clause contredit la portée de l'obligation essentielle de livrer à temps.
+rx: Toute clause limitative est interdite. || Faurecia II : seule tombe celle qui vide l'obligation essentielle.
+rx: Le retard est un cas de force majeure. || Rien d'imprévisible ni d'irrésistible ici.
+a: a1170, chronopost, faurecia
+
+%clause-abusive | 17 | 1
+c: Un consommateur découvre dans son contrat de téléphonie une clause qui interdit toute action en justice et impose un arbitrage à l'étranger. Il veut contester une facture.
+d: Faire réputer la clause non écrite
+dx: Demander la nullité de tout le contrat || Le contrat demeure, sans la clause.
+dx: Agir sur le fondement de l'article L. 442-1 du code de commerce || Ce texte vise les partenaires commerciaux.
+r: La clause crée, au détriment du consommateur, un déséquilibre significatif (art. L. 212-1 C. conso.).
+rx: La clause est valable puisqu'il l'a acceptée. || Le contrôle vise justement les clauses acceptées.
+rx: Seul le juge pénal peut écarter une clause. || Le juge civil la répute non écrite.
+a: a212-1, a1171
+
+%restitutions | 18 | 1
+c: Une vente de tableau est annulée pour dol de l'acheteur, qui a entre-temps abîmé la toile. Le vendeur veut récupérer son bien.
+d: Obtenir la restitution du tableau, avec une indemnité pour sa dégradation
+dx: Garder le prix et laisser le tableau à l'acheteur || L'annulation impose les restitutions réciproques.
+dx: Demander des dommages et intérêts seulement, sans restitution || Le contrat annulé est censé n'avoir jamais existé : on remet les choses en l'état.
+r: Le contrat annulé est censé n'avoir jamais existé : chacun restitue ce qu'il a reçu, en tenant compte des dégradations.
+rx: La nullité ne vaut que pour l'avenir. || C'est la résiliation, pas la nullité.
+rx: L'acheteur fautif garde le tableau. || Sa mauvaise foi aggrave au contraire ses obligations de restitution.
+a: a1178, a1352

@@ -153,3 +153,54 @@
 12 | 3 | L'acquéreur d'un immeuble qui garde le bien peut réclamer... || l'excès de prix || tout le prix payé || le prix et les frais d'acte réunis
 12 | 3 | Le dolus bonus vient du droit... || romain || canonique || allemand
 12 | 3 | L'erreur sur la valeur peut annuler le contrat si elle résulte... || d'un dol || d'une négligence || d'un simple oubli
+
+15 | 1 | En droit commun, la prestation doit être... || déterminée ou déterminable || fixée par le juge || payée d'avance
+15 | 1 | Dans la vente, le prix doit être... || déterminé ou déterminable dès la formation || fixé plus tard par le vendeur || laissé au juge
+15 | 1 | Dans la prestation de service, sans accord, le prix est fixé par... || le créancier || le juge || un expert
+15 | 2 | L'abus dans la fixation du prix est sanctionné par... || des dommages et intérêts ou la résolution || la nullité du contrat || la révision du prix par le juge
+15 | 2 | Le contrat-cadre organise... || des contrats d'application futurs || une seule vente immédiate || un prêt d'argent
+15 | 2 | La prestation est déterminable quand on peut la déduire... || du contrat, des usages ou des relations antérieures || d'un nouvel accord des parties || de l'avis d'une seule partie
+15 | 2 | Si la qualité n'est pas fixée, le débiteur doit une qualité... || conforme aux attentes légitimes des parties || la plus basse possible || la meilleure du marché
+15 | 3 | En 1978, la Cour exige un prix déterminé sur le fondement de l'article... || 1129 ancien || 1591 || 1382 ancien
+15 | 3 | Les arrêts qui abandonnent l'exigence du prix déterminé datent du... || 1er décembre 1995 || 11 octobre 1978 || 29 novembre 1994
+15 | 3 | Selon l'article 1164, la fixation unilatérale du prix suppose... || que les parties en soient convenues || un texte spécial || l'autorisation du juge
+16 | 1 | Le défaut d'équivalence des prestations entraîne-t-il la nullité ? || Non, sauf texte contraire || Oui, toujours || Seulement entre professionnels
+16 | 1 | Le contrat à titre onéreux est nul si la contrepartie est... || illusoire ou dérisoire || inférieure au prix du marché || payée tardivement
+16 | 1 | La clause qui prive de sa substance l'obligation essentielle est... || réputée non écrite || valable || cause de nullité de tout le contrat
+16 | 2 | Le viager est nul quand l'acheteur savait le vendeur... || condamné à brève échéance || âgé de plus de 80 ans || propriétaire d'autres biens
+16 | 2 | Avant 2016, la contrepartie était contrôlée par la notion de... || cause || objet || consentement
+16 | 2 | La bague Cartier vendue à prix bas : la vente est... || valable, le prix n'est pas dérisoire || nulle pour défaut de prix sérieux || nulle pour lésion
+16 | 2 | Le généalogiste ne révèle rien à une héritière qui se savait héritière : le contrat est... || nul, faute de contrepartie || valable, il a été signé || réduit de moitié
+16 | 3 | La vente d'immeuble est rescindable pour lésion de plus des... || sept douzièmes || trois quarts || deux tiers
+16 | 3 | Faurecia II : la clause limitative tombe-t-elle toujours ? || Non, seulement si elle vide l'obligation essentielle || Oui, entre professionnels || Oui, si le préjudice est grave
+16 | 3 | Le partage est rescindable pour une lésion de plus... || du quart || de la moitié || des sept douzièmes
+17 | 1 | La clause abusive du code de la consommation est... || réputée non écrite || nulle avec tout le contrat || valable si elle a été signée
+17 | 1 | L'article 1171 ne s'applique qu'aux contrats... || d'adhésion || de gré à gré || de consommation
+17 | 1 | Le consommateur est une personne physique qui agit... || hors de son activité professionnelle || pour son entreprise || toujours seule
+17 | 2 | Le non-professionnel est... || une personne morale qui n'agit pas à des fins professionnelles || un salarié || une personne physique sans emploi
+17 | 2 | Selon l'article 1171, le déséquilibre ne porte pas sur... || l'objet principal ni l'adéquation du prix || les clauses de responsabilité || les clauses de résiliation
+17 | 2 | Entre professionnels, le déséquilibre significatif est sanctionné par... || le code de commerce || le seul code civil || le code de la consommation
+17 | 2 | Galec (2017) : le juge commercial peut-il contrôler le prix ? || Oui || Non, jamais || Seulement en consommation
+17 | 3 | Depuis 2018, l'article 1171 vise les clauses... || non négociables, déterminées à l'avance || de prix || négociées entre les parties
+17 | 3 | Selon Com. 26 janv. 2022, quand le code de commerce s'applique, l'article 1171... || est écarté || s'applique en plus || s'applique seul
+17 | 3 | Une association qui emprunte pour son activité d'accueil est-elle non-professionnelle ? || Non || Oui, faute de but lucratif || Oui, si elle est reconnue d'utilité publique
+18 | 1 | La nullité qui protège l'intérêt général est... || absolue || relative || partielle
+18 | 1 | Le contrat annulé est censé... || n'avoir jamais existé || prendre fin pour l'avenir || être suspendu
+18 | 1 | La nullité relative peut être demandée par... || la seule partie protégée || toute personne intéressée || le ministère public seul
+18 | 2 | La confirmation peut couvrir... || la nullité relative || la nullité absolue || toutes les nullités
+18 | 2 | La nullité d'une clause emporte celle du contrat si la clause était... || déterminante de l'engagement || écrite en petits caractères || ajoutée après coup
+18 | 2 | L'action en nullité se prescrit en principe par... || cinq ans || trente ans || deux ans
+18 | 2 | La prestation de service se restitue... || en valeur || en nature || jamais
+18 | 3 | « Nul ne peut se prévaloir de sa propre turpitude » paralyse... || les restitutions || la nullité elle-même || la prescription
+18 | 3 | À turpitude égale... || la restitution cesse || la nullité est écartée || le juge partage les frais
+18 | 3 | Le vice du consentement est sanctionné par une nullité... || relative || absolue || de plein droit
+19 | 1 | « Les contrats légalement formés tiennent lieu de loi » : article... || 1103 || 1104 || 1195
+19 | 1 | Le contrat s'interprète d'abord d'après... || la commune intention des parties || le sens littéral des mots || l'intérêt du créancier
+19 | 1 | Les clauses claires et précises... || ne s'interprètent pas || s'interprètent librement || s'interprètent contre le débiteur
+19 | 2 | En 1876, Canal de Craponne refuse au juge le pouvoir de... || réviser le contrat pour imprévision || interpréter le contrat || annuler le contrat
+19 | 2 | En 1911, la Cour découvre dans le contrat de transport... || une obligation de sécurité || une clause pénale || un droit de rétractation
+19 | 2 | L'article 1195 peut être écarté par les parties ? || Oui, il est supplétif || Non, il est d'ordre public || Seulement par un notaire
+19 | 2 | Le juge peut réduire une clause pénale... || manifestement excessive || toujours || jamais
+19 | 3 | Huard (1992) fonde le devoir d'adapter le contrat sur... || la bonne foi || l'imprévision || la force majeure
+19 | 3 | Selon Les Maréchaux, la bonne foi ne permet pas de toucher à... || la substance des droits et obligations || l'usage d'une prérogative || l'exécution du contrat
+19 | 3 | Dans l'affaire de la Française des jeux (2024), le juge contrôle... || l'exercice d'une prérogative au regard de la bonne foi || la substance du contrat || le prix des jeux

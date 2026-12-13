@@ -89,3 +89,37 @@ q: Quelle étape renverse la solution de l'ancien forçat ? | 2
 
 =violence | 13
 =bonnesmoeurs | 14
+
+=prix | 15
+
+%contrepartie-frise | De la cause à la contrepartie | 16 | 1
+p: La cause disparaît du code, son rôle protecteur demeure.
+e: 1804 | Article 1131 | L'obligation sans cause ne peut avoir aucun effet | La cause protège le contractant qui s'engage pour rien
+e: 1996 | Chronopost | La clause qui contredit l'obligation essentielle est réputée non écrite | La cause sert à contrôler les clauses | chronopost
+e: 2010 | Faurecia II | Seule la clause qui vide l'obligation essentielle tombe | Le contrôle se resserre | faurecia
+e: 2016 | Articles 1169 et 1170 | Contrepartie illusoire ou dérisoire, obligation essentielle | La réforme codifie les fonctions de la cause sans le mot | a1169
+q: Quelle étape fait disparaître le mot « cause » du code ? | 4
+
+%clauses-frise | La lutte contre les clauses abusives | 17 | 1
+p: Né en droit de la consommation, le contrôle gagne le commerce puis le droit commun.
+e: 1978 | Loi Scrivener | Le consommateur est protégé contre les clauses abusives | Naissance du contrôle en droit de la consommation
+e: 2017 | Galec | Le déséquilibre entre professionnels peut porter sur le prix | Le sens commercialiste diffère du sens consumériste | galec2017
+e: 2018 | Loi de ratification | L'article 1171 ne vise que les clauses non négociables | Le droit commun est encadré | a1171
+e: 2022 | Article 1171 subsidiaire | L'article 1171 s'efface quand le code de commerce s'applique | Le droit spécial prime le droit commun | clauses2022
+q: Quelle étape limite l'article 1171 aux clauses non négociables ? | 3
+
+%prescription-frise | Le temps de la nullité | 18 | 1
+p: L'action en nullité se resserre dans le temps.
+e: 1804 | Code civil | La nullité absolue se prescrit par trente ans | Une menace durable sur les contrats
+e: 1978 | Contrats de bière | Le prix indéterminé rend le contrat-cadre nul | La nullité trentenaire devient une arme contre le cocontractant | biere1978
+e: 2008 | Réforme de la prescription | Les actions personnelles se prescrivent par cinq ans | La sécurité juridique gagne | a2224
+e: 2016 | Articles 1178 à 1185 | La nullité, absolue ou relative, est enfin définie dans le code | Le régime est codifié | a1179
+q: Quelle étape ramène la prescription à cinq ans ? | 3
+
+%imprevision-frise | Le juge et l'imprévision | 19 | 1
+p: Du refus de toute révision à la révision encadrée.
+e: 1876 | Canal de Craponne | Le juge ne peut modifier le contrat, même devenu inéquitable | Intangibilité absolue | craponne
+e: 1916 | Gaz de Bordeaux | Le juge administratif admet l'imprévision | Le droit public prend une autre voie
+e: 1992 | Huard | La bonne foi impose de donner au partenaire les moyens de rester compétitif | Une renégociation par la bonne foi | huard1992
+e: 2016 | Article 1195 | Renégociation, puis révision ou résiliation par le juge | L'imprévision entre dans le code civil | a1195
+q: Quelle étape permet au juge judiciaire de réviser le contrat ? | 4

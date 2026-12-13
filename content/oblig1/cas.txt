@@ -472,3 +472,118 @@ x: Le contrat est valable : Paul a été élu || Le succès électoral ne purge 
 x: Le contrat est nul, mais Paul ne récupère rien || La nullité impose les restitutions.
 v: Sous couvert de participation aux dépenses, le contrat rémunère l'investiture, objet hors du commerce. Contraire à l'ordre public par son but (art. 1162), il est nul, et les sommes versées doivent être restituées.
 a: a1162, investiture2013
+
+%tarif-franchise | Le tarif du franchiseur | 15 | 1 | Cours
+c: En 2027, une boutique signe un contrat de franchise de dix ans avec exclusivité d'approvisionnement : les vêtements seront facturés « au tarif en vigueur du franchiseur ». Huit ans plus tard, le franchisé, endetté, refuse de payer ses commandes et soutient que le contrat est nul, faute de prix déterminé.
+s: Qualifier || De quel contrat s'agit-il ? || D'un contrat-cadre, suivi de contrats d'application || Il fixe le cadre des ventes à venir.
+x: D'une vente unique || Les ventes se succèdent pendant dix ans.
+x: D'une prestation de service || Le franchisé achète des marchandises.
+s: Règle || Le prix doit-il être déterminé dès la conclusion du contrat-cadre ? || Non : les parties peuvent convenir que le prix sera fixé unilatéralement (art. 1164) || La solution reprend les arrêts de 1995.
+x: Oui : l'article 1591 l'exige || Il régit la vente, non le contrat-cadre.
+x: Oui : l'article 1129 ancien l'exige || La Cour l'a écarté pour le prix dès 1995.
+s: Trancher || Quel est ton jugement ? || Le contrat est valable ; le franchisé doit payer, sauf à prouver un abus dans la fixation du prix || L'abus ouvre droit à des dommages et intérêts ou à la résolution.
+x: Le contrat est nul et les restitutions se font à prix coûtant || C'était l'effet pervers de la jurisprudence de 1978.
+x: Le juge fixe lui-même un juste prix || Il contrôle l'abus, il ne cherche pas le juste prix.
+v: Le contrat-cadre peut prévoir la fixation unilatérale du prix (art. 1164 ; Ass. plén., 1er déc. 1995). Le franchisé doit payer ses commandes ; s'il prouve un abus, il obtiendra des dommages et intérêts et, le cas échéant, la résolution, non la nullité.
+a: a1164, ap1995, biere1978
+
+=architecte | 15
+=colis | 16
+
+%viager | La maison de la voisine | 16 | 1 | Création
+c: Lucien, 84 ans, vend sa maison en viager à sa voisine, infirmière, qui lui fait ses soins chaque jour et sait qu'il est en phase terminale d'un cancer. Il meurt trois mois plus tard. Ses héritiers veulent récupérer la maison.
+s: Qualifier || Quel est le contrat ? || Une vente aléatoire, contre une rente viagère || Le prix dépend de la durée de vie du vendeur.
+x: Une donation déguisée || Il y a un prix, versé sous forme de rente.
+x: Une vente ordinaire à prix fixe || Le montant total dépend d'un événement incertain.
+s: Règle || Sur quel fondement agir ? || L'absence de contrepartie : sans aléa, le contrat est nul (art. 1169) || Viager du médecin, 1996.
+x: L'article 1975 seulement || Il ne vise que le décès dans les vingt jours : ici, trois mois se sont écoulés.
+x: La lésion de plus des sept douzièmes || La lésion ne joue pas dans les contrats aléatoires.
+s: Trancher || Quel est ton jugement ? || La vente est nulle : l'acheteuse connaissait l'état du vendeur || L'article 1975 n'empêche pas d'annuler sur le droit commun.
+x: La vente tient : le décès est survenu après vingt jours || Le délai de l'article 1975 n'épuise pas le contrôle.
+x: La vente tient : nul ne sait quand il mourra || Ici, l'acheteuse le savait à peu près.
+v: L'acheteuse savait le vendeur condamné à brève échéance : le contrat était dépourvu d'aléa, donc de contrepartie réelle. La vente est nulle (art. 1169 ; Civ. 1re, 16 avr. 1996), même si le décès est survenu plus de vingt jours après.
+a: a1169, a1975, viager1996
+
+%conditions-generales | Les conditions de la salle de sport | 17 | 1 | Création
+c: Inès s'abonne en ligne à une salle de sport. Les conditions générales, à prendre ou à laisser, permettent à la salle de modifier les horaires et les tarifs à tout moment, sans droit de résiliation pour l'abonnée. La salle ferme le soir et augmente ses prix de 30 %.
+s: Qualifier || Inès est-elle consommatrice ? || Oui : personne physique, elle agit hors de toute activité professionnelle || Article liminaire du code de la consommation.
+x: Non : elle a accepté les conditions en cochant une case || L'acceptation ne change pas sa qualité.
+x: Non : la salle n'est pas une grande entreprise || La qualité de professionnel suffit.
+s: Règle || Quel texte s'applique ? || L'article L. 212-1 du code de la consommation || Il prime l'article 1171, droit commun.
+x: L'article 1171 seulement || Le droit spécial de la consommation s'applique d'abord.
+x: L'article L. 442-1 du code de commerce || Il vise les relations entre professionnels.
+s: Trancher || Quel est ton jugement ? || La clause de modification unilatérale est abusive et réputée non écrite || Elle crée un déséquilibre significatif au détriment de l'abonnée.
+x: Le contrat entier est nul || La clause seule disparaît, le contrat demeure.
+x: La clause tient : Inès pouvait refuser de s'abonner || C'est justement le propre d'un contrat d'adhésion.
+v: Inès est une consommatrice. La clause qui permet au professionnel de modifier seul les conditions essentielles, sans faculté de résiliation, crée un déséquilibre significatif (art. L. 212-1 C. conso.) : elle est réputée non écrite, et l'abonnement continue aux conditions initiales.
+a: a212-1, a1171, neurologue2022
+
+%fournisseur-clause | La clause du distributeur | 17 | 1 | Création
+c: Une PME fournit des yaourts à une grande enseigne. Le contrat-type de l'enseigne lui permet de rompre sans préavis ni indemnité, alors que la PME s'engage pour trois ans. La PME invoque l'article 1171 du code civil.
+s: Qualifier || Quelle relation lie les parties ? || Une relation entre partenaires commerciaux || Les deux sont des professionnels.
+x: Une relation de consommation || Aucun consommateur n'est partie.
+x: Un simple contrat de gré à gré sans enjeu || Le contrat-type est imposé : c'est un contrat d'adhésion.
+s: Règle || Quel texte s'applique ? || L'article L. 442-1 du code de commerce || Com. 26 janv. 2022 : l'article 1171 s'efface quand le code de commerce s'applique.
+x: L'article 1171, puisque le contrat est d'adhésion || Le droit spécial écarte le droit commun.
+x: Les deux textes au choix de la PME || La Cour refuse le cumul.
+s: Trancher || Quel est ton jugement ? || L'article 1171 est écarté ; la PME peut obtenir réparation sur le fondement du code de commerce || La sanction est la responsabilité, non le réputé non écrit.
+x: La clause est réputée non écrite en vertu de l'article 1171 || Le texte ne s'applique pas ici.
+x: La PME n'a aucun recours || Le code de commerce sanctionne le déséquilibre significatif.
+v: Entre partenaires commerciaux, le déséquilibre significatif relève de l'article L. 442-1 du code de commerce, qui écarte l'article 1171 (Com. 26 janv. 2022). La PME peut obtenir réparation de son préjudice si elle prouve la soumission et le déséquilibre.
+a: a442-1, a1171, clauses2022
+
+%maison-close | Le bail de la maison close | 18 | 1 | Cours
+c: Un propriétaire loue un appartement. Le locataire y installe une maison close, ce que le propriétaire ignore. Quand le propriétaire réclame les loyers impayés, le locataire répond que le bail est nul et qu'il ne doit rien.
+s: Qualifier || Quelle nullité est en cause ? || Une nullité absolue : le but illicite heurte l'ordre public || Art. 1179.
+x: Une nullité relative au profit du propriétaire || L'ordre public protège l'intérêt général.
+x: Aucune nullité, faute de connaissance par le bailleur || Art. 1162 : le but illicite suffit, connu ou non de tous.
+s: Règle || Le locataire peut-il invoquer la nullité ? || Oui : toute personne intéressée peut agir en nullité absolue || Art. 1180.
+x: Non : seul le bailleur peut agir || Ce serait une nullité relative.
+x: Non : il faut que les deux parties aient connu le but || L'article 1162 dit le contraire.
+s: Trancher || Le locataire récupère-t-il les loyers déjà payés ? || Non : nul ne peut se prévaloir de sa propre turpitude || L'adage paralyse les restitutions à son profit.
+x: Oui : ce qui est nul ne produit aucun effet || La turpitude du locataire bloque ses restitutions.
+x: Oui, mais seulement la moitié || Aucun partage de ce genre.
+v: Le bail, contraire à l'ordre public par son but, est frappé de nullité absolue (art. 1162, 1179, 1180), que le locataire peut invoquer. Mais il ne peut obtenir la restitution des loyers : nul ne peut se prévaloir de sa propre turpitude.
+a: a1162, a1179, a1180
+
+%clause-noncurrence | La clause de trop | 18 | 1 | Création
+c: Un contrat de travail de serveur contient une clause de non-concurrence de dix ans, sans contrepartie financière, que le juge juge illicite. L'employeur soutient que tout le contrat tombe ; le salarié veut garder son emploi.
+s: Qualifier || Qu'est-ce qui est illicite ? || La clause, non le contrat || L'emploi lui-même est licite.
+x: Le contrat entier || Seule la clause pose problème.
+x: Rien : le salarié l'a signée || La signature ne purge pas l'illicéité.
+s: Règle || Quel texte règle l'étendue de la nullité ? || L'article 1184 || La clause n'entraîne le contrat que si elle était déterminante.
+x: L'article 1178 || Il définit la nullité, pas son étendue.
+x: L'article 1195 || Il traite de l'imprévision.
+s: Trancher || Quel est ton jugement ? || La clause seule tombe, le contrat est maintenu || Le but de la règle, protéger le salarié, exige le maintien du contrat.
+x: Tout le contrat tombe || L'annulation totale tournerait contre le salarié protégé.
+x: La clause est réduite à deux ans par le juge || Le juge annule ; il ne réécrit pas ici.
+v: L'illicéité ne touche que la clause. Selon l'article 1184, le contrat est maintenu quand les fins de la règle méconnue l'exigent : annuler l'emploi sanctionnerait le salarié que la règle protège. La clause tombe, le contrat demeure.
+a: a1184, a1178
+
+%fdj | Le concurrent d'en face | 19 | 1 | TD
+c: Un buraliste est agréé pour vendre les jeux d'une société nationale, sans exclusivité territoriale. La société agrée ensuite le café situé à quinze mètres, sans raison commerciale particulière. Le buraliste agit.
+s: Qualifier || De quoi la société dispose-t-elle ? || D'une prérogative contractuelle : choisir ses points de vente || Le contrat lui laisse cette liberté.
+x: D'une obligation d'exclusivité envers le buraliste || Le contrat l'exclut expressément.
+x: D'un droit de résilier le contrat du buraliste || Elle ne résilie rien.
+s: Règle || Quel texte limite l'usage de cette prérogative ? || L'exigence de bonne foi (art. 1104) || Le juge contrôle l'exercice de la prérogative.
+x: L'article 1195 || Il n'y a aucun changement imprévisible de circonstances.
+x: Aucun : le contrat est clair || La clarté n'exclut pas le contrôle de la bonne foi.
+s: Trancher || Quel est ton jugement ? || La société a manqué à la bonne foi : elle doit réparer le préjudice || Com., 5 juin 2024.
+x: La société a violé une exclusivité || Il n'y en avait pas.
+x: Le juge impose une exclusivité pour l'avenir || Il contrôle l'exercice, il ne touche pas la substance.
+v: Libre d'implanter ses points de vente, la société devait user de cette prérogative de bonne foi. Agréer sans justification un concurrent à quinze mètres manque à cette exigence : sans toucher à la substance du contrat, le juge condamne la société à réparer le préjudice (Com., 5 juin 2024).
+a: a1104, fdj2024, marechaux
+
+%gaz | Le prix du gaz | 19 | 1 | Création
+c: Une boulangerie a signé en 2025 un contrat de fourniture de gaz à prix fixe pour cinq ans, sans écarter l'article 1195. Une crise imprévisible triple le prix du marché. Le fournisseur veut cesser de livrer.
+s: Qualifier || Qu'est-il arrivé ? || Un changement de circonstances imprévisible rend l'exécution excessivement onéreuse || C'est l'hypothèse de l'imprévision.
+x: Un cas de force majeure || L'exécution reste possible, elle est seulement ruineuse.
+x: Une inexécution de la boulangerie || Elle paie ce qui est convenu.
+s: Règle || Que permet l'article 1195 ? || De demander une renégociation, puis, à défaut d'accord, l'intervention du juge || Le texte est supplétif : il s'applique ici.
+x: De cesser aussitôt d'exécuter || Le fournisseur doit continuer pendant la renégociation.
+x: Rien : Canal de Craponne interdit toute révision || La réforme de 2016 l'a remis en cause.
+s: Trancher || Que conseilles-tu au fournisseur ? || Demander la renégociation en continuant à livrer || Puis saisir le juge si elle échoue.
+x: Résilier seul le contrat || Ce n'est pas ce que prévoit le texte.
+x: Augmenter seul le prix || Il n'a aucun pouvoir de fixation unilatérale.
+v: Le changement imprévisible rend l'exécution excessivement onéreuse pour le fournisseur, qui n'en avait pas accepté le risque. L'article 1195, non écarté, lui permet de demander une renégociation en continuant d'exécuter ; à défaut d'accord, le juge peut réviser ou mettre fin au contrat.
+a: a1195, craponne
