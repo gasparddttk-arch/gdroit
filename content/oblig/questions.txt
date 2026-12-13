@@ -80,3 +80,32 @@
 9 | 3 | Quel arrêt a ouvert la responsabilité du fait d'autrui hors des cas du code ? || Blieck || Teffaine || Franck
 9 | 3 | Qui répond du produit défectueux ? || Le producteur || Le seul vendeur final || L'assureur de la victime
 9 | 3 | Quelle ancienne numérotation correspond à l'article 1240 ? || L'article 1382 || L'article 1134 || L'article 1147
+
+10 | 1 | La nullité qui protège l'intérêt général est... || absolue || relative || partielle
+10 | 1 | Le contrat annulé est censé... || n'avoir jamais existé || prendre fin pour l'avenir || être suspendu
+10 | 1 | La nullité relative peut être demandée par... || la seule partie protégée || toute personne intéressée || le ministère public seul
+10 | 2 | La confirmation peut couvrir... || la nullité relative || la nullité absolue || toutes les nullités
+10 | 2 | Depuis 2016, le régime de la nullité dépend... || de l'intérêt protégé par la règle || de l'élément manquant du contrat || du choix du juge
+10 | 2 | La vente à prix vil est frappée d'une nullité... || relative || absolue || de plein droit
+10 | 2 | L'exécution des travaux suffit-elle à confirmer le contrat nul ? || Non, il faut connaître le vice || Oui, toujours || Oui, si le contrat est écrit
+10 | 3 | Les formalités du mandat de l'agent immobilier sont sanctionnées par une nullité... || relative || absolue || partielle
+10 | 3 | L'exception de nullité est perpétuelle si le contrat... || n'a reçu aucune exécution || a été signé devant notaire || est à durée indéterminée
+10 | 3 | Le délai de l'action interrogatoire est de... || six mois || cinq ans || un mois
+11 | 1 | La caducité frappe un contrat... || valablement formé || nul dès l'origine || jamais exécuté
+11 | 1 | Un contrat devient caduc si disparaît... || l'un de ses éléments essentiels || l'intérêt d'une partie || son écrit
+11 | 2 | La caducité met fin au contrat et peut donner lieu à... || restitution || dommages et intérêts automatiques || nullité
+11 | 2 | La nullité sanctionne un vice... || de formation || d'exécution || de prescription
+11 | 2 | La caducité sanctionne un événement... || postérieur à la formation || antérieur à la formation || imputable à une faute
+11 | 3 | Dans l'affaire NRJ (2026), l'élément essentiel disparu est... || la réputation de l'animateur || le prix de l'émission || la fréquence radio
+11 | 3 | Une situation seulement provisoire suffit-elle à rendre le contrat caduc ? || Non || Oui || Seulement entre professionnels
+11 | 3 | Les contrats interdépendants tombent ensemble si le cocontractant... || connaissait l'opération d'ensemble || l'a stipulé en caractères gras || est un consommateur
+12 | 1 | « Les contrats légalement formés tiennent lieu de loi » : article... || 1103 || 1104 || 1195
+12 | 1 | Les contrats ne peuvent être modifiés que... || du consentement mutuel ou par la loi || par le juge || par la partie la plus forte
+12 | 1 | La bonne foi s'impose à l'exécution du contrat ? || Oui, c'est d'ordre public || Non, seulement à la formation || Seulement entre commerçants
+12 | 2 | En 1911, la Cour découvre dans le contrat de transport... || une obligation de sécurité || une clause pénale || un droit de rétractation
+12 | 2 | Canal de Craponne refuse au juge le pouvoir de... || réviser le contrat pour imprévision || interpréter le contrat || annuler le contrat
+12 | 2 | Le juge doit vérifier que la clause résolutoire a été mise en œuvre... || de bonne foi || par écrit recommandé || dans un délai d'un an
+12 | 2 | L'article 1195 ouvre d'abord... || une renégociation || une révision par le juge || une résolution de plein droit
+12 | 3 | Le juge peut réduire des honoraires d'avocat payés après service rendu ? || Non || Oui, toujours || Oui, s'ils dépassent 10 %
+12 | 3 | Selon Les Maréchaux, la bonne foi ne permet pas d'atteindre... || la substance des droits et obligations || l'usage d'une prérogative || la clause résolutoire
+12 | 3 | Josserand décrit en 1933... || le contrat dirigé || le contrat d'adhésion || le contrat-cadre

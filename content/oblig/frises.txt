@@ -92,3 +92,19 @@ e: 1804 | Article 1184 ancien | La résolution doit être demandée en justice |
 e: 1998 | Tocqueville | La gravité du comportement permet de rompre à ses risques et périls | La rupture unilatérale apparaît | tocqueville
 e: 2016 | Article 1226 | La résolution par notification entre dans le code | La loi organise la rupture | a1226
 q: Quelle étape admet la rupture unilatérale aux risques et périls du créancier ? | 2
+
+%nullite-critere | Le critère de la nullité | 10 | 2
+p: De l'élément manquant à l'intérêt protégé.
+e: 1804 | Code civil | La nullité de l'action dure cinq ans, l'action de droit commun trente | Deux régimes, sans critère net
+e: 2012 | Prix vil, troisième chambre civile | La nullité pour prix vil protège l'intérêt privé du vendeur | Le critère de l'intérêt protégé s'impose
+e: 2016 | Article 1179 | Absolue pour l'intérêt général, relative pour l'intérêt privé | La réforme consacre le critère | a1179
+e: 2017 | Chambre mixte | Les formalités du mandat de l'agent immobilier relèvent d'une nullité relative | Le critère s'étend aux textes spéciaux | hoguet2017
+q: Quelle étape inscrit le critère de l'intérêt protégé dans le code ? | 3
+
+%revision | Le juge et la révision | 12 | 2
+p: De l'intangibilité à la révision encadrée.
+e: 1876 | Canal de Craponne | Le juge ne peut modifier le contrat, même devenu inéquitable | Intangibilité absolue | craponne
+e: 1911 | Obligation de sécurité | Le transporteur doit conduire le voyageur sain et sauf | Le juge ajoute au contrat | securite1911
+e: 2007 | Les Maréchaux | La bonne foi n'atteint pas la substance du contrat | Le contrôle porte sur l'usage des prérogatives | marechaux
+e: 2016 | Article 1195 | Renégociation, puis révision ou fin du contrat par le juge | L'imprévision entre dans le code | a1195
+q: Quelle étape permet au juge de réviser le contrat pour imprévision ? | 4

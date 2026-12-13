@@ -333,12 +333,7 @@ q: La Cour de cassation contrôle-t-elle l'interprétation des contrats par les 
 s: Elle laisse l'interprétation au pouvoir souverain des juges du fond, mais censure la dénaturation : quand la clause est claire et précise, il n'y a pas lieu à interprétation.
 po: L'article 1192 consacre la règle. En contrôlant ce qui est clair, la Cour récupère une part du pouvoir qu'elle a laissé aux juges du fond.
 nf: 1
-@securite1911 | Obligation de sécurité | Civ., 21 nov. 1911 | Cass. | 1911 | 2 | 19
-ap: Le transporteur de personnes doit conduire le voyageur sain et sauf à destination
-f: Un passager est blessé pendant un transport maritime. Il agit contre la compagnie de transport.
-q: Le contrat de transport oblige-t-il le transporteur à assurer la sécurité du voyageur ?
-s: Oui. Le contrat de transport emporte pour le transporteur l'obligation de conduire le voyageur sain et sauf à destination.
-po: Le juge découvre dans le contrat une obligation que les parties n'avaient pas stipulée. L'obligation de sécurité s'étend ensuite aux remontées mécaniques, aux promenades à cheval, au parapente.
+=securite1911 | 19 | 2
 =craponne | 19 | 3
 @huard1992 | Huard | Com., 3 nov. 1992, Bull. IV, n° 338 | Cass. | 1992 | 3 | 19
 ap: La bonne foi impose de donner au partenaire les moyens de rester compétitif
@@ -347,9 +342,4 @@ q: Le fournisseur doit-il adapter le contrat aux nouvelles conditions du marché
 s: En privant son distributeur des moyens de pratiquer des prix concurrentiels, BP n'a pas exécuté le contrat de bonne foi. Rejet du pourvoi.
 po: La bonne foi sert à imposer une forme de renégociation, sans révision par le juge. Suivi par Chevassus-Marche (1998).
 =marechaux | 19 | 2
-@fdj2024 | Le second point de vente | Com., 5 juin 2024, n° 22-20.930 | Cass. | 2024 | 2 | 19
-ap: La bonne foi contrôle l'exercice d'une prérogative contractuelle, même sans clause d'exclusivité
-f: La Française des jeux agrée un buraliste, sans exclusivité territoriale. Elle agrée ensuite un concurrent à quinze mètres, sans justification. Le buraliste agit en responsabilité.
-q: Le mandant libre d'implanter ses points de vente manque-t-il à la bonne foi en agréant un concurrent si près ?
-s: Oui. Le juge ne porte pas atteinte à la substance du contrat : il contrôle l'exercice d'une prérogative au regard de la bonne foi et apprécie les motifs invoqués. Rejet.
-po: Sous couvert de bonne foi, le juge ajoute au contrat une obligation qui n'y figure pas.
+=fdj2024 | 19 | 2

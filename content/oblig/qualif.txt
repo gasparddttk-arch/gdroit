@@ -105,3 +105,21 @@ m: Fait des choses | art. 1242 | Une échelle mal calée bascule sur une voiture
 m: Fait d'autrui, parents | art. 1242 | Un enfant de 8 ans casse le pare-brise d'un voisin avec un ballon. | Les parents répondent de leur enfant mineur vivant avec eux.
 m: Fait d'autrui, commettant | art. 1242 | Un salarié blesse un passant pendant sa mission. | Le commettant répond de son préposé.
 m: Produit défectueux | art. 1245 | Une batterie neuve explose dans un téléphone, à cause d'un défaut de fabrication. | Le producteur répond du défaut.
+
+%nullite-type | Quelle nullité ? | 10
+m: Nullité absolue | art. 1179 | Un bail est conclu pour exploiter une maison close. | La règle violée protège l'intérêt général.
+m: Nullité relative | art. 1179 | Des associés cèdent leurs parts pour un prix symbolique. | La règle ne protège que les cédants.
+m: Exception perpétuelle | art. 1185 | Dix ans après une vente jamais exécutée, l'acheteur réclame la chose ; le vendeur oppose la nullité. | L'exception ne se prescrit pas si le contrat n'a pas été exécuté.
+m: Confirmation | art. 1182 | Le sous-traitant, qui sait que la caution manque, exécute volontairement le contrat. | Il renonce à invoquer la nullité.
+
+%fin-contrat | Nullité ou caducité ? | 11
+m: Nullité | art. 1178 | Le consentement d'un vendeur a été obtenu par dol. | Le vice existe dès la formation.
+m: Caducité | art. 1186 | La réputation d'un animateur, stipulée essentielle, s'effondre en cours de contrat. | L'élément essentiel disparaît après la formation.
+m: Caducité par ricochet | art. 1186 | Un contrat de crédit finance un équipement ; la vente de l'équipement disparaît, et la banque connaissait l'opération. | Les contrats concourent à la même opération.
+m: Résolution | art. 1224 | Un fournisseur ne livre jamais la marchandise commandée. | C'est une inexécution, non la disparition d'un élément.
+
+%juge-contrat | Que peut le juge ? | 12
+m: Découverte d'obligation | art. 1194 | Le juge impose au transporteur de conduire le voyageur sain et sauf. | Il ajoute une suite que donne l'équité.
+m: Contrôle de la bonne foi | art. 1104 | Un bailleur met en œuvre la clause résolutoire puis refuse les loyers qu'on lui envoie. | Le juge vérifie la bonne foi de l'usage de la clause.
+m: Réduction des honoraires | art. 1193 | Un avocat réclame des honoraires exagérés au regard du service rendu, avant tout paiement. | La loi permet de les réduire.
+m: Révision pour imprévision | art. 1195 | Un bouleversement imprévisible ruine l'un des contractants ; la renégociation échoue. | Le juge peut réviser ou mettre fin au contrat.

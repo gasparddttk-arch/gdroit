@@ -465,3 +465,45 @@ x: La faute du fabricant et la date de fabrication || Ce régime n'exige pas de 
 x: Le prix payé et la facture remise par le revendeur || Sans rapport avec la responsabilité.
 v: Le producteur répond du défaut de son produit, même sans contrat avec la victime (art. 1245). Celle-ci prouve le dommage, le défaut et le lien de causalité.
 a: a1245, a1242
+
+%cession-symbolique | Les parts à prix symbolique | 10 | 2 | TD
+c: En 2019, trois associés cèdent chacun 5 % du capital de leur société à un nouveau directeur commercial, pour 500 euros. En 2026, brouillés avec lui, ils demandent la nullité des cessions pour prix dérisoire.
+s: Qualifier || Quelle nullité est en cause ? || Une nullité relative : la règle protège les seuls cédants || Com., 22 mars 2016 ; art. 1179.
+x: Une nullité absolue : un élément essentiel manque || La Cour a abandonné ce critère en 2016.
+x: Aucune : le prix est convenu || Un prix dérisoire n'est pas un vrai prix.
+s: Règle || Dans quel délai fallait-il agir ? || Cinq ans à compter de la connaissance des faits || Art. 2224.
+x: Trente ans || C'était l'ancienne prescription de la nullité absolue.
+x: Sans limite || L'exception est perpétuelle, pas l'action.
+s: Trancher || Quel est ton jugement ? || L'action est prescrite : la nullité relative se prescrit par cinq ans || Les cédants ont agi sept ans après.
+x: Les cessions sont annulées || L'action est tardive.
+x: Le juge fixe un nouveau prix || Il n'a pas ce pouvoir ici.
+v: La nullité pour prix vil ne protège que l'intérêt privé des cédants : elle est relative (art. 1179 ; Com., 22 mars 2016) et se prescrit par cinq ans (art. 2224). Engagée sept ans après les cessions, l'action est prescrite.
+a: a1179, a2224, prixvil2016
+
+%animateur | L'animateur déchu | 11 | 2 | TD
+c: Une chaîne confie une émission à la société d'une humoriste ; sa participation personnelle et son image sont stipulées essentielles. L'humoriste est mise en cause publiquement dans une affaire pénale qui la discrédite pour longtemps. La chaîne cesse de payer.
+s: Qualifier || Qu'est-ce qui a disparu ? || Un élément essentiel du contrat : l'image de l'humoriste || Elle était entrée dans le champ contractuel.
+x: La validité du contrat dès sa formation || Le contrat était valable au départ.
+x: Rien : l'humoriste peut encore animer || Ce n'est pas sa capacité qui compte, mais son image.
+s: Règle || Quel texte invoquer ? || L'article 1186 sur la caducité || Le contrat valablement formé devient caduc si l'un de ses éléments essentiels disparaît.
+x: L'article 1178 sur la nullité || La nullité suppose un vice de formation.
+x: L'article 1195 sur l'imprévision || L'exécution n'est pas devenue onéreuse, elle a perdu son objet.
+s: Trancher || Quel est ton jugement ? || Le contrat est caduc si la disparition est durable et étrangère à la volonté des parties || Com., 2 sept. 2026.
+x: Le contrat est nul depuis l'origine || La caducité n'a pas d'effet sur la formation.
+x: Le contrat continue : la présomption d'innocence l'impose || Le contrat dépend de l'image, non de la culpabilité.
+v: L'image de l'humoriste, stipulée essentielle, a disparu sans possibilité raisonnable de la rétablir pendant la durée du contrat, indépendamment de la volonté des parties. Le contrat est caduc (art. 1186 ; Com., 2 sept. 2026) : il prend fin, sans faute de quiconque.
+a: a1186, a1187, nrj2026
+
+%cheques-refuses | Les chèques refusés | 12 | 2 | TD
+c: Les nouveaux propriétaires d'un local commercial délivrent à la locataire un commandement visant la clause résolutoire, pour un loyer en retard. Ensuite, ils refusent d'encaisser chaque chèque qu'elle leur envoie. Ils demandent la résiliation du bail.
+s: Qualifier || De quoi les bailleurs font-ils usage ? || D'une prérogative contractuelle : la clause résolutoire || Le contrat la prévoit.
+x: D'un pouvoir du juge || La clause joue sans le juge, qui la constate.
+x: De l'article 1195 || Rien d'imprévisible ici.
+s: Règle || Quel texte limite l'usage de la clause ? || L'article 1104 : le contrat s'exécute de bonne foi || Civ. 3e, 12 févr. 2026.
+x: L'article 1193 seulement || Il pose l'intangibilité, non le contrôle de l'usage.
+x: Aucun : la clause est claire || La clarté n'exclut pas le contrôle de la bonne foi.
+s: Trancher || Quel est ton jugement ? || Le juge doit rechercher si la clause a été mise en œuvre de bonne foi ; le refus des chèques révèle la mauvaise foi || La résiliation ne peut être constatée sans ce contrôle.
+x: La résiliation est acquise : le délai d'un mois est passé || C'est ce que la Cour a censuré.
+x: La clause résolutoire est nulle || La clause reste valable ; c'est son usage qui est déloyal.
+v: La clause résolutoire est une prérogative que les bailleurs doivent exercer de bonne foi (art. 1104). Refuser les loyers offerts tout en invoquant leur défaut révèle la mauvaise foi : le juge ne peut constater la résiliation sans vérifier cette bonne foi (Civ. 3e, 12 févr. 2026).
+a: a1104, clauseresolutoire2026, marechaux

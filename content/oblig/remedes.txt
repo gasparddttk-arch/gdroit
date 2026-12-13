@@ -164,3 +164,23 @@ r: Le commettant répond de son préposé, resté dans sa mission.
 rx: Le salarié répond toujours de ses actes, même dans sa mission. || Costedoat l'écarte, sauf infraction intentionnelle.
 rx: L'employeur s'exonère s'il prouve avoir bien surveillé. || Cet argument ne suffit pas.
 a: a1242-5, costedoat, cousin
+
+%confirmation | 10 | 2
+c: Un sous-traitant découvre qu'on ne lui a pas fourni la caution exigée par la loi. Il veut sortir du contrat, mais il a déjà exécuté la moitié des travaux, sans savoir que la caution manquait. Tu le conseilles.
+d: Agir en nullité relative du sous-traité
+dx: Laisser passer : l'exécution vaut confirmation || L'exécution ne confirme que si elle a lieu en connaissance du vice.
+dx: Demander la caducité du contrat || Le vice existait dès la formation : c'est une nullité.
+r: La règle protège le sous-traitant : il peut agir, tant qu'il n'a pas confirmé en connaissance du vice.
+rx: Seul le maître de l'ouvrage peut agir. || La nullité relative appartient à la partie protégée.
+rx: La nullité est absolue, tout le monde peut l'invoquer. || La règle ne protège qu'un intérêt privé.
+a: a1181, a1182, soustraitance2023
+
+%caduc | 11 | 2
+c: Un club de football signe un contrat de sponsoring avec une marque, à condition que le club joue en première division, ce que le contrat qualifie d'essentiel. Le club est relégué pour plusieurs saisons. La marque te consulte.
+d: Invoquer la caducité du contrat
+dx: Demander la nullité du contrat || Le contrat était valable lors de sa conclusion.
+dx: Continuer à payer jusqu'au terme || L'élément essentiel a disparu durablement.
+r: Un élément essentiel du contrat a disparu après sa formation.
+rx: Le club a commis une faute contractuelle. || La caducité ne suppose aucune faute.
+rx: C'est un changement de circonstances imprévisible. || Il ne rend pas l'exécution onéreuse, il lui retire son objet.
+a: a1186, a1187, nrj2026

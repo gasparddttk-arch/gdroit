@@ -123,3 +123,15 @@ pb: La détermination du prix est-elle encore une condition du contrat, ou seule
 m: Le plan montre le déplacement du contrôle, de la formation vers l'exécution.
 b: CHRONO || Le plan découpe des époques au lieu de démontrer. || Le droit jusqu'en 1995 || 1804 || Les années 1970 || Le droit depuis 1995 || Les arrêts || La réforme
 b: DESEQ || Le I ne dit rien, et tout se joue dans le II. || Une définition || Le mot prix || Le mot contrat || L'ensemble du sujet || Le prix et le contrat-cadre || Le prix dans tous les autres contrats
+
+&dis-juge | D | Le juge et la force obligatoire du contrat | 12
+pb: Le juge est-il encore le serviteur du contrat ?
+1: Un juge au service du contrat
+1a: L'intangibilité du contrat | craponne, a1193
+1b: Des pouvoirs de révision exceptionnels | honoraires1998, honoraires2003
+2: Un juge qui fait plier le contrat
+2a: L'ajout d'obligations et le contrôle de la bonne foi | securite1911, clauseresolutoire2026
+2b: La révision pour imprévision | a1195, marechaux
+m: Le I montre le juge serviteur, le II le juge qui complète et adapte. La thèse : le juge reste au service du contrat, mais d'un contrat qu'il complète.
+b: DESCR || Le plan énumère les pouvoirs du juge sans thèse. || Les pouvoirs anciens || Craponne || Les honoraires || Les pouvoirs nouveaux || La bonne foi || L'imprévision
+b: CONTRESENS || Le plan croit que la bonne foi permet au juge de réécrire le contrat. || Une bonne foi toute-puissante || Le juste équilibre || La réécriture des clauses || Un juge rééquilibreur || L'équité || La révision libre

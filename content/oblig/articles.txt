@@ -7,8 +7,8 @@
 1100-2 | 1 | 1 | Faits juridiques | Les faits juridiques sont des agissements ou des événements auxquels la loi attache des effets de droit.
 1101 | 1 | 3 | Définition du contrat | Le contrat est un accord de volontés destiné à créer, modifier, transmettre ou éteindre des obligations.
 1102 | 1,2 | 3 | Liberté contractuelle | Chacun est libre de contracter ou non, de choisir son cocontractant, de fixer le contenu et la forme du contrat, dans les limites de la loi et sans déroger à l'ordre public.
-1103 | 1 | 3 | Force obligatoire | Les contrats légalement formés tiennent lieu de loi à ceux qui les ont faits.
-1104 | 1,2 | 3 | Bonne foi | Les contrats doivent être négociés, formés et exécutés de bonne foi. Cette disposition est d'ordre public.
+1103 | 1,12 | 3 | Force obligatoire | Les contrats légalement formés tiennent lieu de loi à ceux qui les ont faits.
+1104 | 1,2,12 | 3 | Bonne foi | Les contrats doivent être négociés, formés et exécutés de bonne foi. Cette disposition est d'ordre public.
 1106 | 1 | 2 | Synallagmatique ou unilatéral | Le contrat est synallagmatique si les contractants s'obligent réciproquement, unilatéral si l'engagement n'est pas réciproque.
 1107 | 1 | 2 | Onéreux ou gratuit | Le contrat est à titre onéreux si chacun reçoit un avantage en contrepartie de celui qu'il procure, à titre gratuit si l'un procure un avantage sans contrepartie.
 1108 | 1 | 2 | Commutatif ou aléatoire | Le contrat est commutatif si les avantages sont regardés comme équivalents, aléatoire si les parties font dépendre gains et pertes d'un événement incertain.
@@ -72,7 +72,7 @@
 1166 | 7 | 1 | Qualité de la prestation | Si la qualité n'est pas déterminée, le débiteur doit une prestation conforme aux attentes légitimes des parties.
 1168 | 7 | 2 | Lésion | Dans les contrats synallagmatiques, le défaut d'équivalence des prestations n'est pas une cause de nullité, sauf si la loi en dispose autrement.
 1169 | 7 | 2 | Contrepartie dérisoire | Un contrat à titre onéreux est nul si, au moment de sa formation, la contrepartie convenue est illusoire ou dérisoire.
-1195 | 8 | 2 | Imprévision | En cas de changement de circonstances imprévisible rendant l'exécution excessivement onéreuse, une partie peut demander une renégociation, puis saisir le juge.
+1195 | 8,12 | 3 | Imprévision | En cas de changement de circonstances imprévisible rendant l'exécution excessivement onéreuse, une partie peut demander une renégociation, puis saisir le juge.
 1217 | 8 | 3 | Tableau des sanctions | Face à l'inexécution, le créancier peut refuser d'exécuter, poursuivre l'exécution forcée, réduire le prix, provoquer la résolution, demander réparation.
 1218 | 8 | 3 | Force majeure | Il y a force majeure quand un événement échappant au contrôle du débiteur, imprévisible et irrésistible, empêche l'exécution.
 1219 | 8 | 3 | Exception d'inexécution | Une partie peut refuser d'exécuter son obligation si l'autre n'exécute pas la sienne et si cette inexécution est suffisamment grave.
@@ -94,3 +94,21 @@
 1242-4 | 9 | 3 | Responsabilité des parents | Les parents qui exercent l'autorité parentale sont solidairement responsables du dommage causé par leurs enfants mineurs habitant avec eux.
 1242-5 | 9 | 3 | Responsabilité des commettants | Les maîtres et commettants sont responsables du dommage causé par leurs domestiques et préposés dans les fonctions auxquelles ils les ont employés.
 1245 | 9 | 3 | Produits défectueux | Le producteur est responsable du dommage causé par un défaut de son produit, qu'il soit ou non lié par un contrat avec la victime.
+
+# 10. La nullité
+1178 | 10 | 3 | Nullité | Le contrat qui ne remplit pas les conditions de sa validité est nul. Annulé, il est censé n'avoir jamais existé ; les prestations exécutées donnent lieu à restitution.
+1179 | 10 | 3 | Absolue ou relative | La nullité est absolue quand la règle violée protège l'intérêt général, relative quand elle protège seulement un intérêt privé.
+1180 | 10 | 2 | Nullité absolue | Toute personne qui justifie d'un intérêt, et le ministère public, peut demander la nullité absolue. Elle ne peut être couverte par la confirmation.
+1181 | 10 | 2 | Nullité relative | Seule la partie que la loi protège peut demander la nullité relative. Elle peut être couverte par la confirmation.
+1182 | 10 | 2 | Confirmation | La confirmation est l'acte par lequel celui qui pourrait invoquer la nullité y renonce, en connaissant le vice ; l'exécution volontaire du contrat, en connaissance de la cause de nullité, vaut confirmation.
+1183 | 10 | 1 | Action interrogatoire | Une partie peut demander par écrit à celle qui pourrait invoquer la nullité de confirmer le contrat ou d'agir dans les six mois, à peine de forclusion.
+1185 | 10 | 2 | Exception perpétuelle | L'exception de nullité ne se prescrit pas si elle se rapporte à un contrat qui n'a reçu aucune exécution.
+2224 | 10 | 2 | Prescription de cinq ans | Les actions personnelles se prescrivent par cinq ans à compter du jour où le titulaire a connu ou aurait dû connaître les faits qui lui permettent d'agir.
+
+# 11. La caducité
+1186 | 11 | 3 | Caducité | Un contrat valablement formé devient caduc si l'un de ses éléments essentiels disparaît. Quand des contrats concourent à une même opération, la disparition de l'un rend caducs ceux que cette disparition rend impossibles ou dont il était une condition déterminante, si le cocontractant le savait.
+1187 | 11 | 2 | Effets de la caducité | La caducité met fin au contrat. Elle peut donner lieu à restitution.
+
+# 12. La force obligatoire
+1193 | 12 | 3 | Intangibilité | Les contrats ne peuvent être modifiés ou révoqués que du consentement mutuel des parties, ou pour les causes que la loi autorise.
+1194 | 12 | 2 | Suites du contrat | Les contrats obligent non seulement à ce qui y est exprimé, mais encore à toutes les suites que leur donnent l'équité, l'usage ou la loi.

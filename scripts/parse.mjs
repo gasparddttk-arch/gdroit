@@ -197,6 +197,9 @@ export const ZONES_OBLIG = [
   { id: 5, titre: "L'erreur et le dol", lieu: 'Validité, vices du consentement' },
   { id: 6, titre: 'Violence et capacité', lieu: 'Violence, abus de dépendance, incapacités' },
   { id: 7, titre: 'Le contenu du contrat', lieu: 'Ordre public, prestation, prix' },
+  { id: 10, titre: 'La nullité', lieu: 'Absolue ou relative, confirmation, prescription' },
+  { id: 11, titre: 'La caducité', lieu: 'Élément essentiel disparu, contrats interdépendants' },
+  { id: 12, titre: 'La force obligatoire', lieu: 'Intangibilité, bonne foi, révision, imprévision' },
   { id: 8, titre: 'Inexécution et sanctions', lieu: 'Exercices généraux, en attendant le cours', travaux: true },
   { id: 9, titre: 'La responsabilité civile', lieu: 'Exercices généraux, en attendant le cours', travaux: true },
 ].map((z) => ({ ...z, titre: typo(z.titre) }));

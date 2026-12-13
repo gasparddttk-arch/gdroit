@@ -2027,15 +2027,15 @@ async function execGroupe2(b, PORT, erreurs) {
     assert.equal(await e1.locator('.porte-equipe').count(), 0, 'question posée une seule fois');
     await e1.locator('.porte-oblig').click(); await e1.waitForSelector('.tribune');
     let ixe = await e1.evaluate(() => ({ eq: window.__app.ix.equipe, zones: window.__app.ix.zones.length, cas: window.__app.ix.cas.map((c) => c.id), travaux: window.__app.ix.zones.filter((z) => z.travaux).map((z) => z.id), arrets: window.__app.ix.arrets.map((a) => a.id) }));
-    assert.equal(ixe.eq, 1); assert.equal(ixe.zones, 14); assert.deepEqual(ixe.travaux, []);
+    assert.equal(ixe.eq, 1); assert.equal(ixe.zones, 19); assert.deepEqual(ixe.travaux, []);
     assert.ok(!ixe.arrets.includes('mixte2006'), 'pas d’arrêt propre à l’équipe 2');
     assert.ok(!ixe.cas.includes('michel'), 'pas de cas propre à l’équipe 2');
     await e1.evaluate(() => { window.__app.etat().reglages.vueChambres = 'liste'; window.__app.aller('carte'); }); await e1.waitForSelector('.salle');
-    assert.equal(await e1.locator('.salle').count(), 14);
+    assert.equal(await e1.locator('.salle').count(), 19);
     await debordement(e1, 'chambres équipe 1');
     await e1.screenshot({ path: CAP + 'equipe-chambres.png', fullPage: true });
     assert.equal(await e1.locator('.salle', { hasText: 'L’ordre public' }).count(), 1, 'chambre de l’ordre public');
-    for (const z of [1, 3, 6, 10, 12, 13, 14]) {
+    for (const z of [1, 3, 6, 10, 12, 13, 14, 15, 16, 17, 18, 19]) {
       const r = await e1.evaluate((id) => { const ix = window.__app.ix; return ix.cartes.filter((a) => a.zones.includes(id)).length; }, z);
       assert.ok(r > 0, `chambre ${z} vide`);
     }
@@ -2051,7 +2051,7 @@ async function execGroupe2(b, PORT, erreurs) {
     et = await etat(e1);
     assert.deepEqual(et.oblig.zones.gagnees, [], 'les chambres de l’équipe 2 sont à part');
     assert.equal(et.oblig.arrets.manoukian.b, 3, 'la fiche commune reste acquise');
-    assert.equal(await e1.evaluate(() => window.__app.ix.zones.length), 9);
+    assert.equal(await e1.evaluate(() => window.__app.ix.zones.length), 12);
     await e1.locator('.bascule button', { hasText: 'Équipe 1' }).click();
     await e1.waitForFunction(() => window.__app.etat().equipe === 1);
     et = await etat(e1);

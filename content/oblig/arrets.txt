@@ -259,8 +259,9 @@ q: L'indétermination du prix des contrats d'application affecte-t-elle la valid
 s: Non, sauf texte particulier. L'abus dans la fixation du prix ne donne lieu qu'à résiliation ou indemnisation.
 po: Ces quatre arrêts inspirent les articles 1164 et 1165. Attention : ils datent du 1er décembre, pas du 12.
 
-@craponne | Canal de Craponne | Civ., 6 mars 1876 | Cass. | 1876 | 3 | 8
+@craponne | Canal de Craponne | Civ., 6 mars 1876 | Cass. | 1876 | 3 | 8,12
 ap: Le juge ne peut pas modifier le contrat, même devenu injuste
+ap12: Le juge ne peut pas réviser le contrat pour imprévision, même au nom de l'équité
 f: Une redevance d'arrosage fixée au XVIe siècle est devenue dérisoire. La cour d'appel l'augmente.
 q: Le juge peut-il réviser un contrat que le temps a déséquilibré ?
 s: Non. Le juge ne peut pas, même au nom de l'équité, modifier les conventions des parties.
@@ -285,8 +286,9 @@ q: La clause limitative est-elle nulle du seul fait qu'elle porte sur l'obligati
 s: Non. Elle n'est réputée non écrite que si elle vide cette obligation de toute substance.
 po: La Cour apprécie le plafond au regard de l'économie du contrat.
 
-@marechaux | Les Maréchaux | Com., 10 juill. 2007, n° 06-14.768 | Cass. | 2007 | 2 | 8
+@marechaux | Les Maréchaux | Com., 10 juill. 2007, n° 06-14.768 | Cass. | 2007 | 2 | 8,12
 ap: La bonne foi sanctionne l'usage déloyal d'une prérogative, pas la substance du contrat
+ap12: La bonne foi ne permet pas de porter atteinte à la substance des droits et obligations convenus
 q: Le juge peut-il, au nom de la bonne foi, atteindre la substance des droits et obligations ?
 s: Non. Il peut sanctionner l'usage déloyal d'une prérogative contractuelle, mais pas toucher à la substance du contrat.
 po: L'arrêt fixe la limite de la bonne foi de l'article 1104.
@@ -351,3 +353,63 @@ f: Un comptable commet, sur ordre, une escroquerie aux subventions.
 q: Le préposé reste-t-il à l'abri quand il commet intentionnellement une infraction ?
 s: Non. Condamné pénalement pour une infraction intentionnelle, même commise sur ordre, il engage sa responsabilité civile.
 po: L'immunité de Costedoat trouve sa limite. La chambre criminelle l'écarte aussi pour la faute qualifiée d'un préposé délégataire (Crim., 28 mars 2006).
+@securite1911 | Obligation de sécurité | Civ., 21 nov. 1911 | Cass. | 1911 | 3 | 12
+ap: Le transporteur de personnes doit conduire le voyageur sain et sauf à destination
+f: Un passager est blessé pendant un transport maritime. Il agit contre la compagnie de transport.
+q: Le contrat de transport oblige-t-il le transporteur à assurer la sécurité du voyageur ?
+s: Oui. Le contrat de transport emporte pour le transporteur l'obligation de conduire le voyageur sain et sauf à destination.
+po: Le juge découvre dans le contrat une obligation que les parties n'avaient pas stipulée. L'obligation de sécurité s'étend ensuite aux remontées mécaniques, aux promenades à cheval, au parapente.
+@fdj2024 | Le second point de vente | Com., 5 juin 2024, n° 22-20.930 | Cass. | 2024 | 2 | 12
+ap: La bonne foi contrôle l'exercice d'une prérogative contractuelle, même sans clause d'exclusivité
+f: La Française des jeux agrée un buraliste, sans exclusivité territoriale. Elle agrée ensuite un concurrent à quinze mètres, sans justification. Le buraliste agit en responsabilité.
+q: Le mandant libre d'implanter ses points de vente manque-t-il à la bonne foi en agréant un concurrent si près ?
+s: Oui. Le juge ne porte pas atteinte à la substance du contrat : il contrôle l'exercice d'une prérogative au regard de la bonne foi et apprécie les motifs invoqués. Rejet.
+po: Sous couvert de bonne foi, le juge ajoute au contrat une obligation qui n'y figure pas.
+@prixvil2016 | Prix vil, nullité relative | Com., 22 mars 2016, n° 14-14.218 | Cass. | 2016 | 3 | 10
+ap: La nullité pour prix vil ou indéterminé est relative : elle protège l'intérêt privé du vendeur
+f: Trois associés cèdent chacun 5 % du capital de leur société à un nouveau directeur commercial pour un prix symbolique. Sept ans plus tard, ils demandent la nullité des cessions pour indétermination ou vileté du prix.
+q: La nullité d'une vente sans prix sérieux est-elle absolue, donc soumise à la prescription trentenaire ?
+s: Non. Le régime de la nullité se détermine selon la nature, privée ou générale, de l'intérêt protégé par la règle, non selon l'absence d'un élément essentiel. L'action ne protégeait que les cédants : nullité relative, prescrite par cinq ans.
+po: La chambre commerciale abandonne sa jurisprudence et rejoint les chambres civiles. La réforme de 2016 consacre le critère (art. 1179).
+@hoguet2017 | Mandat de l'agent immobilier | Ch. mixte, 24 févr. 2017, n° 15-20.411 | Cass. | 2017 | 3 | 10
+ap: Les formalités du mandat de l'agent immobilier sont sanctionnées par une nullité relative
+f: Un agent immobilier délivre à une locataire, pour le bailleur, un congé pour vendre. La locataire demande la nullité du congé : le mandat ne respecterait pas les formalités de la loi Hoguet.
+q: La méconnaissance des formalités du mandat est-elle sanctionnée par une nullité absolue que tout intéressé peut invoquer ?
+s: Non. Ces règles visent la seule protection du mandant dans ses rapports avec l'agent : la nullité est relative. La locataire ne peut l'invoquer. Rejet.
+po: Revirement : la Cour jugeait jusqu'alors la nullité absolue. Elle invoque l'évolution du droit des obligations issue de l'ordonnance de 2016.
+@soustraitance2023 | Le sous-traitant sans caution | Civ. 3e, 23 nov. 2023, n° 22-21.463 | Cass. | 2023 | 2 | 10
+ap: Le sous-traité nul faute de caution peut être confirmé par son exécution volontaire en connaissance du vice
+f: Un entrepreneur sous-traite des travaux de marbre sans fournir la caution exigée par la loi de 1975. Le sous-traitant exécute les travaux, puis demande la nullité du contrat.
+q: Le sous-traitant peut-il encore invoquer la nullité après avoir exécuté le contrat ?
+s: Non. La règle protège le sous-traitant : la nullité est relative et le contrat peut être confirmé (art. 1182). L'exécution volontaire en connaissance du vice vaut confirmation ; la seule exécution des travaux ne suffirait pas. Rejet.
+po: La confirmation n'est possible que pour la nullité relative ; elle suppose la connaissance du vice.
+@caducite2008 | La pension de l'enfant | Civ. 1re, 30 oct. 2008, n° 07-17.646 | Cass. | 2008 | 2 | 11
+ap: L'engagement à exécution successive devient caduc quand sa cause disparaît
+f: En 1972, un père reconnaît devoir à son ex-épouse une somme payable par mensualités, pour l'entretien de leur fils. Dès 1974, l'enfant vit chez son père. L'ex-épouse réclame les sommes.
+q: La disparition de la cause en cours d'exécution affecte-t-elle un engagement valablement formé ?
+s: Oui. L'engagement étant à exécution successive, la disparition de sa cause entraîne sa caducité. Rejet.
+po: La caducité sanctionne la disparition d'un élément essentiel après la formation. L'article 1186 la consacre.
+@nrj2026 | L'animateur de NRJ | Com., 2 sept. 2026, n° 25-11.818 | Cass. | 2026 | 3 | 11
+ap: La réputation de l'animateur, entrée dans le champ contractuel, est un élément essentiel dont la disparition rend le contrat caduc
+f: Une radio confie à la société d'un animateur une émission quotidienne ; la participation personnelle de l'animateur est stipulée essentielle. Visé par des plaintes pour violences sexuelles largement relayées, il est retiré de l'antenne ; la radio invoque la caducité.
+q: La disparition de la réputation de l'animateur rend-elle le contrat caduc, malgré la présomption d'innocence ?
+s: Oui. La réputation et l'image positive de l'animateur étaient entrées dans le champ contractuel comme élément essentiel ; elles ont disparu indépendamment de la volonté des parties, sans possibilité raisonnable de les rétablir pendant la durée du contrat. Rejet.
+po: La disparition doit être durable et étrangère à la volonté des parties. Une situation seulement provisoire ne suffirait pas.
+@clauseresolutoire2026 | La clause résolutoire de mauvaise foi | Civ. 3e, 12 févr. 2026, n° 24-16.691 | Cass. | 2026 | 2 | 12
+ap: Le juge doit rechercher si la clause résolutoire a été mise en œuvre de bonne foi
+f: De nouveaux bailleurs délivrent à leur locataire un commandement visant la clause résolutoire, puis refusent d'encaisser les chèques de loyer qu'elle leur envoie chaque mois.
+q: Le juge peut-il constater la résiliation du bail sans vérifier la bonne foi du bailleur ?
+s: Non. Au visa de l'article 1104, la cour d'appel devait rechercher, comme on le lui demandait, si la clause avait été mise en œuvre de bonne foi. Cassation.
+po: La bonne foi contrôle l'usage d'une prérogative contractuelle, sans toucher à la clause elle-même.
+@honoraires1998 | Honoraires exagérés | Civ. 1re, 3 mars 1998, n° 95-15.799 | Cass. | 1998 | 2 | 12
+ap: Le juge peut réduire les honoraires convenus avec l'avocat s'ils sont exagérés au regard du service rendu
+f: Un cabinet d'avocats et sa cliente fixent d'un commun accord des honoraires forfaitaires. Après la rupture, la cour d'appel refuse de les réduire.
+q: Le juge peut-il réduire des honoraires d'avocat convenus d'avance ?
+s: Oui. La loi de 1971 n'empêche pas les tribunaux de réduire les honoraires convenus lorsqu'ils apparaissent exagérés au regard du service rendu. Cassation.
+po: Une exception à l'intangibilité du contrat, propre aux mandats et aux honoraires.
+@honoraires2003 | Honoraires payés après service rendu | Civ. 2e, 18 sept. 2003, n° 01-16.013 | Cass. | 2003 | 2 | 12
+ap: Les honoraires acceptés et payés après service rendu ne peuvent plus être réduits
+f: Un jeune homme blessé convient avec ses avocats d'un honoraire de résultat de 15 %, le réitère après le jugement et le paie, puis en conteste le montant.
+q: Le juge peut-il réduire un honoraire accepté et réglé après le service rendu ?
+s: Non. Les juges ne peuvent réduire l'honoraire dont le principe et le montant ont été acceptés par le client après service rendu. Cassation.
+po: Le pouvoir de réduction s'arrête quand le client a payé en connaissance du service rendu.
