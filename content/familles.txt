@@ -297,13 +297,29 @@ m: campanon-rey = Contrat avec l'usager : de droit privé, même exorbitant
 m: galland = Dommage de travaux publics à l'usager : juge judiciaire
 m: labat = Pas venu utiliser le service : tiers, juge administratif
 m: barbaza = Préposé de l'abonné : tiers
+m: destailleur = Vidangeur qui dépose en station : usager, contrat de droit privé
 
 %spic-tiers-agents | SPIC : tiers et agents, et domaine privé
 p: Tous posent un principe judiciaire et ses exceptions administratives.
 m: melinette = Tiers : juge judiciaire en principe
-m: matisse = Tiers contre un acte administratif : juge administratif
+m: matisse = Tiers victime d'une faute de gestion : juge judiciaire
+m: ratp2024 = Acte général unilatéral d'un EPIC : juge administratif, sauf accord collectif
 m: jalenques = Agents : directeur et comptable public de droit public
 m: barbier = Acte réglementaire d'organisation : juge administratif
 m: courriere = Domaine privé support d'un SPA : juge administratif
 m: brasserie-theatre = Gestion au juge judiciaire, disposition au juge administratif
 m: bac-eloka = SPA et SPIC : la distinction de départ
+
+%gardien-judiciaire | Le juge judiciaire, gardien
+p: Tous protègent la propriété ou la liberté par le juge judiciaire, mais pas aux mêmes conditions.
+m: action-francaise = Saisie d'un journal sans nécessité : voie de fait
+m: bergoend = Voie de fait réduite à l'extinction de la propriété ou à l'atteinte à la liberté individuelle
+m: panizzon = Emprise : juge judiciaire seulement si la propriété est éteinte
+m: urbanisme-1989 = Propriété immobilière : un principe fondamental reconnu par les lois de la République
+
+%execution-conflits | Exécution forcée et conflits
+p: Tous règlent un heurt entre l'administration, le juge judiciaire et le juge administratif.
+m: saint-just = Exécution forcée : le juge judiciaire ne peut en arrêter les effets
+m: rosay = Contrariété de décisions : le Tribunal des conflits juge le fond
+m: septfonds = Le juge civil interprète le règlement, renvoie la légalité
+m: cheneau = Le juge civil écarte un acte contraire au droit de l'Union

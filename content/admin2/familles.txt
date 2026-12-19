@@ -143,3 +143,17 @@ m: procola = Les mêmes membres donnent l'avis puis jugent : partialité
 m: ufc-cote-or = Des formations distinctes : le cumul des fonctions est admis
 m: sacilor = Un juge négocie son départ vers le ministère partie : doute sur l'indépendance
 m: bouches-du-rhone = Le Conseil d'État pose lui-même l'exigence d'un juge indépendant et impartial
+
+%criteres-competence | Les critères de la compétence administrative
+p: Tous fondent la compétence administrative sur le service public, mais par un angle différent.
+m: terrier = Un département lutte contre les nuisibles : but de service public
+m: feutry = La responsabilité d'un département pour un service public
+m: therond = Un contrat qui confie l'exécution du service public
+m: bac-eloka = Un service géré comme une entreprise : le juge judiciaire
+
+%reserve-judiciaire | Ce que le juge judiciaire garde
+p: Tous tracent une limite au juge administratif, au profit du juge judiciaire ou contre lui.
+m: saint-just = Le juge judiciaire ne peut arrêter l'exécution d'un acte administratif
+m: bergoend = Voie de fait : liberté individuelle ou propriété éteinte
+m: urbanisme-1989 = La propriété immobilière, matière réservée
+m: septfonds = Le juge civil interprète, sans apprécier la légalité

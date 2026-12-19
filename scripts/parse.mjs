@@ -28,6 +28,7 @@ export const ZONES = [
   { id: 12, titre: 'Délais et jugement', lieu: 'Délai, cristallisation, référés, injonction' },
   { id: 13, titre: 'Séparation des pouvoirs', lieu: 'Justice, Parlement, actes de gouvernement, suffrage' },
   { id: 14, titre: 'Séparation des autorités', lieu: 'Questions préjudicielles, SPIC, domaine privé' },
+  { id: 15, titre: 'Le juge judiciaire gardien', lieu: 'Voie de fait, emprise, Tribunal des conflits' },
   { id: 10, titre: 'Bonus TD', lieu: 'Arrêts des fiches 2 et 3 absents de la carte', bonus: true },
 ].map((z) => ({ ...z, titre: typo(z.titre) }));
 
@@ -451,6 +452,7 @@ export const ZONES_ADMIN2 = [
   { id: 6, titre: 'L’administration au sens fonctionnel', lieu: 'Actes de gouvernement, justice, assemblées' },
   { id: 7, titre: 'L’administration au sens organique', lieu: 'Personnes publiques, personnes privées, faisceau d’indices' },
   { id: 8, titre: 'Le juge administratif', lieu: 'Justice retenue et déléguée, indépendance, impartialité' },
+  { id: 9, titre: 'La compétence du juge administratif', lieu: 'Critères, matières réservées, questions préjudicielles' },
 ].map((z) => ({ ...z, titre: typo(z.titre) }));
 
 // Les fiches de l'équipe 1 reprises gardent leur identifiant : la progression suit l'étudiant qui change d'équipe.

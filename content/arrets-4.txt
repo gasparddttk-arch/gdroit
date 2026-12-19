@@ -385,14 +385,16 @@ q: Quel juge connaît du dommage causé à un tiers par le fonctionnement d'un S
 s: En principe le juge judiciaire, sauf acte administratif pris avec des prérogatives de puissance publique (Matisse) ou dommage de travaux publics (loi de pluviôse).
 po: Principe judiciaire, deux exceptions administratives.
 
-@matisse | Matisse | TC, 22 nov. 1993 | TC | 1993 | 1 | 14
-ap: Le tiers qui conteste un acte administratif d'un SPIC saisit le juge administratif
-nf: 1
-h: Le principe Mélinette connaît une exception.
-q: Le juge administratif est-il compétent quand un tiers conteste un acte du gestionnaire public d'un SPIC pris avec des prérogatives de puissance publique ?
-s: Oui : l'acte administratif reste au juge administratif, même dans un SPIC.
-po: Exception au principe judiciaire pour les tiers.
-
+@matisse | Matisse | TC, 22 nov. 1993 | TC | 1993 | 2 | 14
+h: 1991. La Poste, alors exploitant public, émet un timbre à l'effigie de Louis Aragon, réalisé d'après un dessin de Matisse.
+ap: Le tiers victime d'une faute de gestion d'un SPIC saisit le juge judiciaire, sauf si une prérogative de puissance publique est en cause
+f: La Poste reproduit, sans l'accord des héritiers et imparfaitement, une œuvre de Matisse sur un timbre. Les héritiers demandent réparation de l'atteinte au droit d'auteur.
+pr: Le juge des référés judiciaire et le tribunal administratif se déclarent tous deux concernés ; le Tribunal des conflits est saisi.
+q: L'action d'un tiers contre La Poste, pour une faute commise en émettant un timbre, relève-t-elle du juge administratif parce que l'émission des timbres est une prérogative de puissance publique ?
+s: Non. La faute reprochée a été commise dans la gestion du service industriel et commercial, sans que soit mis en cause l'exercice de la prérogative d'émettre des timbres : le juge judiciaire est compétent.
+po: Principe judiciaire pour les tiers d'un SPIC ; le juge administratif ne revient que si la prérogative de puissance publique elle-même est en cause. Décider d'émettre relève de la puissance publique, fabriquer le timbre de la gestion.
+x: Un timbre-poste peut-il reproduire une œuvre d'art ? || C'est le fond ; le Tribunal ne tranche que la compétence.
+x: La Poste est-elle une personne publique ? || Elle l'était en 1993, mais ce n'est pas ce qui décide : c'est la nature de l'activité en cause.
 @jalenques | Jalenques de Labeau | CE, Sect., 8 mars 1957 | CE | 1957 | 2 | 14
 ap: Dans un SPIC, seuls le directeur et le comptable public sont agents de droit public
 nf: 1
@@ -419,3 +421,85 @@ s: Le juge judiciaire, pour les actes de gestion, qui ne mettent en cause que de
 po: Retour à la distinction civiliste gestion / disposition. Un principe judiciaire, trois exceptions : service public, ouvrage public, acte de disposition.
 x: Le bail d'un local du domaine privé est-il un contrat administratif ? || Non : c'est un acte de gestion, de droit privé ; juge judiciaire.
 x: La vente d'une parcelle du domaine privé relève-t-elle du juge judiciaire ? || Non : c'est un acte de disposition, qui relève du juge administratif.
+@destailleur | Destailleur | TC, 11 avr. 2022 | TC | 2022 | 2 | 14
+h: Métropole de Lille. Un vidangeur agréé dépose dans les stations d'épuration de la métropole les boues qu'il collecte. La métropole résilie la convention après des déversements d'hydrocarbures et lui réclame le coût du curage.
+ap: La personne agréée qui dépose ses matières en station est usager du SPIC d'assainissement : son contrat est de droit privé
+f: La métropole émet un titre exécutoire contre le vidangeur pour le coût des opérations de curage. Elle soutient que la convention, qui contient des clauses exorbitantes, est un contrat administratif.
+pr: Le juge judiciaire, puis le tribunal administratif, se déclarent incompétents ; le Tribunal des conflits est saisi.
+q: Celui qui dépose ses matières de vidange dans les stations d'un SPIC est-il un usager du service ou participe-t-il à son exécution ?
+s: Il est usager : il élimine les matières dont la loi lui confie la charge, sans exécuter le service public. Les litiges entre le SPIC et ses usagers relèvent du juge judiciaire, eu égard aux rapports de droit privé nés de leur contrat.
+po: Le bloc Canasse neutralise les clauses exorbitantes. Au surplus, le juge administratif ne statue pas sur la responsabilité d'une personne privée envers une personne publique.
+x: La convention contenait-elle des clauses exorbitantes ? || Peut-être, mais face à un usager du SPIC, cela ne change rien.
+x: Un titre exécutoire est-il un acte administratif ? || Le Tribunal raisonne sur le rapport de droit en cause, non sur la forme de l'acte.
+@ratp2024 | RATP c/ UNSA RATP | TC, 22 avr. 2024 | TC | 2024 | 2 | 14
+h: RATP, 2016. Une note du service des ressources humaines fixe les modalités du temps partiel thérapeutique des agents. Un syndicat en demande l'annulation devant le juge judiciaire.
+ap: Les actes généraux unilatéraux d'un EPIC qui régissent son personnel sont administratifs, sauf s'ils complètent un accord collectif
+f: La RATP, établissement public industriel et commercial, organise par une note interne le temps partiel thérapeutique de ses agents de droit privé.
+pr: La cour d'appel de Paris annule la note ; saisie d'un pourvoi, la Cour de cassation renvoie la question de compétence au Tribunal des conflits.
+q: Quel juge connaît de la légalité d'un acte général pris unilatéralement par un EPIC pour régir la situation de ses agents de droit privé ?
+s: Le juge administratif. Les litiges individuels des agents relèvent du juge judiciaire ; mais le statut et les actes généraux unilatéraux d'organisation sont administratifs. Seuls les accords collectifs, et les actes qui les complètent, relèvent du juge judiciaire. La note ne complète aucun accord.
+po: Prolonge Barbier (1968) : l'organisation du service attire le juge administratif, quel que soit le statut des agents.
+x: Un agent de la RATP est-il un agent de droit public ? || Non, il est de droit privé ; mais c'est un acte général qui est attaqué, non sa situation individuelle.
+x: Le temps partiel thérapeutique est-il un droit ? || C'est le fond ; le Tribunal tranche la compétence.
+@saint-just | Société immobilière de Saint-Just | TC, 2 déc. 1902 | TC | 1902 | 2 | 15
+h: 1902. En application de la loi sur les associations, le préfet du Rhône fait fermer par la force un établissement de congrégation non autorisée. La propriétaire saisit le juge judiciaire.
+ap: L'administration peut exécuter d'office ses décisions quand la loi le permet, en cas d'urgence ou faute d'autre sanction ; le juge judiciaire ne peut en arrêter les effets
+f: Le préfet ordonne la fermeture d'un établissement congréganiste et fait apposer les scellés. La société propriétaire demande au juge des référés de les faire lever.
+pr: Le préfet élève le conflit ; le Tribunal des conflits est saisi.
+q: Le juge judiciaire peut-il empêcher l'exécution forcée d'une décision administrative ?
+s: Non. Il ne saurait appartenir à l'autorité judiciaire d'annuler les effets et d'empêcher l'exécution des actes administratifs. Le conflit est confirmé.
+po: Les conclusions Romieu fixent les cas de l'exécution forcée (texte, urgence, absence d'autre sanction) : « quand la maison brûle, on ne va pas demander au juge l'autorisation d'y envoyer les pompiers ». L'exécution forcée irrégulière est l'une des voies de fait.
+x: Une congrégation peut-elle s'établir sans autorisation ? || C'est le fond ; le Tribunal juge la compétence.
+x: Le préfet peut-il toujours recourir à la force ? || Non, seulement dans les cas que fixent les conclusions Romieu.
+@action-francaise | Action française | TC, 8 avr. 1935 | TC | 1935 | 2 | 15
+h: 1934. Le préfet de police fait saisir chez les marchands de journaux, à Paris et en banlieue, tous les exemplaires du quotidien L'Action française.
+ap: La saisie générale d'un journal, sans nécessité d'ordre public, est une voie de fait : juge judiciaire
+f: Le préfet ordonne la saisie de tous les exemplaires d'un journal, sans que la situation l'exige pour maintenir l'ordre.
+pr: Le journal agit devant le juge judiciaire ; le conflit est élevé.
+q: La saisie de tout un tirage, qu'aucune nécessité d'ordre public n'imposait, se rattache-t-elle aux pouvoirs de l'administration ?
+s: Non. La mesure n'était pas indispensable au maintien de l'ordre : elle constitue une voie de fait, et le juge judiciaire est compétent pour en connaître.
+po: Illustration classique de la voie de fait, qui fait perdre à l'acte son caractère administratif. Le Tribunal en a réduit les cas en 2013 (Bergoend).
+x: Le préfet de police peut-il saisir un journal ? || Seulement si l'ordre public l'exige ; ici, rien ne le justifiait.
+x: La liberté de la presse est-elle constitutionnelle ? || La question tranchée est celle du juge compétent.
+@bergoend | Bergoend | TC, 17 juin 2013 | TC | 2013 | 3 | 15
+h: Haute-Savoie. Une propriétaire découvre qu'ERDF a implanté un poteau électrique sur son terrain sans avoir suivi la procédure de servitude. Elle demande au juge civil d'en ordonner l'enlèvement.
+ap: Voie de fait : exécution forcée irrégulière ou décision insusceptible de se rattacher à un pouvoir de l'administration, qui porte atteinte à la liberté individuelle ou éteint le droit de propriété
+f: Le poteau a été posé sans servitude régulière sur une propriété privée ; la propriétaire en demande le déplacement.
+pr: La Cour de cassation renvoie la question de compétence au Tribunal des conflits.
+q: L'implantation irrégulière d'un ouvrage sur une propriété privée est-elle une voie de fait relevant du juge judiciaire ?
+s: Non. Il n'y a voie de fait que si l'administration a porté atteinte à la liberté individuelle ou a abouti à l'extinction d'un droit de propriété. Le poteau, rattachable au pouvoir de la société d'implanter des ouvrages, n'éteint pas la propriété : le juge administratif est compétent.
+po: Redéfinition restrictive : la simple atteinte à la propriété ne suffit plus, il faut son extinction. Le juge administratif dispose désormais du référé-liberté pour protéger les droits fondamentaux.
+x: ERDF devait-elle obtenir une servitude ? || Sans doute, mais la question est celle du juge compétent pour ordonner l'enlèvement.
+x: Toute atteinte à la propriété est-elle une voie de fait ? || C'est précisément ce que le Tribunal écarte depuis 2013.
+@panizzon | Panizzon | TC, 9 déc. 2013 | TC | 2013 | 2 | 15
+h: Une commune occupe une parcelle privée pour y faire passer une canalisation, sans titre. Le propriétaire demande réparation devant le juge judiciaire.
+ap: L'emprise irrégulière ne relève du juge judiciaire que si elle éteint le droit de propriété
+f: La commune installe un ouvrage sur un terrain privé sans procédure d'acquisition ni servitude. Le propriétaire demande l'indemnisation de son préjudice.
+pr: Le Tribunal des conflits est saisi de la question de compétence.
+q: L'occupation irrégulière d'une propriété privée par l'administration relève-t-elle toujours du juge judiciaire ?
+s: Non. Le juge administratif est compétent pour réparer les conséquences dommageables d'une emprise irrégulière, sauf si elle aboutit à l'extinction du droit de propriété : alors seulement, le juge judiciaire est compétent.
+po: Alignement de l'emprise sur la voie de fait redéfinie par Bergoend : la protection de la propriété par le juge judiciaire se resserre.
+nf: 1
+x: Une commune peut-elle faire passer une canalisation sur un terrain privé ? || Avec une servitude ou une expropriation ; la question est ici celle du juge de la réparation.
+x: L'emprise est-elle une voie de fait ? || Non, c'est une notion voisine : une dépossession, sans gravité exceptionnelle.
+@urbanisme-1989 | Urbanisme et agglomérations nouvelles | CC, 25 juill. 1989, n° 89-256 DC | CC | 1989 | 2 | 15
+h: 1989. Une loi sur l'urbanisme organise l'expropriation par une procédure d'extrême urgence. Le Conseil constitutionnel est saisi.
+ap: La protection de la propriété immobilière par l'autorité judiciaire est un principe fondamental reconnu par les lois de la République
+f: La loi permet une prise de possession accélérée des terrains, sous le contrôle du juge de l'expropriation.
+pr: Des parlementaires saisissent le Conseil constitutionnel.
+q: Le législateur doit-il respecter un rôle particulier du juge judiciaire en matière de propriété immobilière ?
+s: Oui. Les principes fondamentaux reconnus par les lois de la République confèrent à l'autorité judiciaire d'importantes attributions en matière de protection de la propriété immobilière.
+po: La propriété immobilière rejoint l'état des personnes et la liberté individuelle parmi les matières réservées « par nature » au juge judiciaire, expression que le cours tient pour une fiction.
+x: L'expropriation est-elle contraire à la Déclaration de 1789 ? || L'article 17 la permet, moyennant une juste et préalable indemnité.
+x: Le juge administratif peut-il connaître de l'expropriation ? || Il juge la déclaration d'utilité publique ; le transfert de propriété et l'indemnité reviennent au juge judiciaire.
+@rosay | Rosay | TC, 8 mai 1933 | TC | 1933 | 2 | 15
+h: Un passager blessé dans une collision entre une voiture particulière et un véhicule militaire se voit débouté par le juge judiciaire, puis par le juge administratif : chacun estime que l'accident est dû à l'autre conducteur.
+ap: En cas de contrariété de décisions aboutissant à un déni de justice, le Tribunal des conflits juge le fond
+f: Les deux ordres de juridiction rejettent successivement la demande de la victime, chacun imputant la faute au conducteur relevant de l'autre ordre.
+pr: Sur le fondement de la loi du 20 avril 1932, la victime saisit le Tribunal des conflits.
+q: Le Tribunal des conflits peut-il trancher lui-même le fond d'un litige pour mettre fin à un déni de justice ?
+s: Oui. Saisi en vertu de la loi de 1932, il juge le fond et condamne l'État à réparer le préjudice.
+po: Premier usage de la loi de 1932 : le Tribunal des conflits devient, exceptionnellement, juge du fond. Le cours y voit la preuve que le dualisme ne doit pas priver la victime de juge.
+nf: 1
+x: Le conducteur militaire était-il fautif ? || C'est ce que les deux juges ont contradictoirement apprécié ; la question posée est le déni de justice.
+x: Le Tribunal des conflits peut-il annuler un jugement ? || Il peut le déclarer nul et non avenu dans un conflit ; ici, il tranche le fond.

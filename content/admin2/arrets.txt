@@ -5,17 +5,20 @@
 # Les arrêts des fiches de TD sont rédigés d'après leur texte reproduit dans la plaquette.
 
 # 1. Un droit à part : caractères et domaine du droit administratif
-=blanco | 1 | 3
+=blanco | 1,9 | 3
 ap: Un droit spécial pour l'administration, loin du Code civil, et un juge pour l'appliquer
+ap9: Le litige administratif appartient au juge administratif, qui applique un droit spécial
 =cadot | 1,8 | 2
 ap: Le Conseil d'État devient juge de droit commun : le droit administratif a son juge
 ap8: Fin du ministre-juge : le Conseil d'État devient le juge de droit commun en premier ressort
-=bac-eloka | 1 | 2
+=bac-eloka | 1,9 | 2
 ap: Le service public ne suffit plus à fixer le domaine du droit administratif
+ap9: Le service géré comme une entreprise relève du juge judiciaire : le critère matériel de la gestion
 
 # 2. La soumission de l'administration au droit
-@saint-just | Société immobilière de Saint-Just | TC, 2 déc. 1902 | TC | 1902 | 3 | 2
+@saint-just | Société immobilière de Saint-Just | TC, 2 déc. 1902 | TC | 1902 | 3 | 2,9
 ap: L'exécution forcée : permise seulement dans des cas précis, sous le contrôle du juge administratif
+ap9: Le juge judiciaire ne peut ni annuler les effets ni empêcher l'exécution d'un acte administratif
 h: Lyon, été 1902. Le gouvernement ferme les établissements congréganistes non autorisés. Le préfet du Rhône fait poser les scellés sur l'immeuble d'une congrégation, sans passer par un juge. La société propriétaire de l'immeuble saisit le juge judiciaire pour les faire lever.
 f: En application de la législation de 1901 et 1902 sur les congrégations, le préfet du Rhône fait fermer d'office un établissement et poser les scellés. La Société immobilière de Saint-Just, propriétaire de l'immeuble, demande au juge judiciaire leur levée.
 pr: Le juge des référés se déclare compétent. Le préfet élève le conflit, et le Tribunal des conflits est saisi.
@@ -464,8 +467,9 @@ s: Oui. Le service des assurances sociales est un service public, et la loi en a
 po: Pour la première fois, le juge admet qu'une personne privée accomplisse la fonction administrative : la gestion privée du service public est consacrée.
 x: Un organisme privé peut-il être soumis à la tutelle de l'État ? || La question est plus fondamentale : peut-il gérer un service public ?
 x: Les caisses de sécurité sociale sont-elles des établissements publics ? || Elles restent des personnes privées : c'est tout l'apport de l'arrêt.
-=monpeurt | 7 | 2
+=monpeurt | 7,9 | 2
 ap: Les comités d'organisation, personnes privées, prennent des actes administratifs pour gérer un service public
+ap9: Le critère organique : l'acte d'une personne privée gérant un service public peut être administratif
 @bouguen | Bouguen | CE, Ass., 2 avr. 1943 | CE | 1943 | 2 | 7
 h: 1943. Le régime de Vichy organise les professions libérales en ordres. Un médecin, le docteur Bouguen, conteste une décision du conseil supérieur de l'ordre des médecins qui lui interdit d'exercer dans deux cabinets.
 ap: Les ordres professionnels, personnes privées, participent à un service public
@@ -549,3 +553,43 @@ po: Le Conseil d'État fonde l'exigence sur les principes généraux de la fonct
 nf: 1
 x: Un département peut-il saisir le Conseil d'État ? || Ce n'est pas la question tranchée.
 x: L'impartialité ne vaut-elle que pour le juge judiciaire ? || Elle s'impose à toute juridiction.
+
+# 9. La compétence du juge administratif
+=septfonds | 9 | 2
+ap: Le juge civil interprète un règlement mais renvoie au juge administratif l'appréciation de sa légalité
+=cheneau | 9 | 3
+ap: Le juge civil peut écarter lui-même un acte manifestement illégal ou contraire au droit de l'Union
+=bergoend | 9 | 3
+ap: La voie de fait, réduite à l'atteinte à la liberté individuelle ou à l'extinction de la propriété, revient au juge judiciaire
+=urbanisme-1989 | 9 | 2
+ap: La protection de la propriété immobilière est une matière réservée au juge judiciaire
+@terrier | Terrier | CE, 6 févr. 1903 | CE | 1903 | 2 | 9
+h: Saône-et-Loire, fin du XIXe siècle. Le conseil général offre une prime pour chaque vipère tuée. Un chasseur, M. Terrier, réclame la prime que le département refuse de lui verser, faute de crédits.
+ap: Le juge administratif connaît des litiges qui naissent de la gestion d'un service public par une collectivité
+f: Le département a promis une prime pour la destruction des animaux nuisibles. Le crédit est épuisé ; un chasseur réclame quand même son dû.
+pr: Il saisit le Conseil d'État, qui doit d'abord dire s'il est compétent.
+q: Le litige né d'une mesure du département pour détruire les animaux nuisibles relève-t-il du juge administratif ?
+s: Oui. La lutte contre les animaux nuisibles poursuit un but de service public : le juge administratif est compétent pour les litiges qu'elle fait naître.
+po: Les conclusions Romieu étendent la logique de Blanco aux collectivités locales : le service public devient le critère de la compétence administrative.
+x: Une prime pour tuer des vipères est-elle légale ? || C'est le fond ; l'arrêt est célèbre pour la compétence.
+x: Le département peut-il refuser de payer faute de crédits ? || Question de fond, que la compétence commande de poser au juge administratif.
+@feutry | Feutry | TC, 29 févr. 1908 | TC | 1908 | 2 | 9
+h: Oise, début du XXe siècle. Un malade mental s'échappe de l'asile départemental et met le feu à deux meules de paille. Leur propriétaire demande réparation au département.
+ap: La responsabilité d'un département pour le fonctionnement d'un service public relève du juge administratif
+f: Un aliéné évadé de l'asile géré par le département incendie des meules de paille.
+pr: Le propriétaire agit devant le juge judiciaire ; le conflit est élevé.
+q: Le litige qui met en cause la responsabilité d'un département pour la garde des aliénés relève-t-il du juge administratif ?
+s: Oui. Le dommage trouve son origine dans le fonctionnement du service public départemental des aliénés : le juge administratif est compétent.
+po: Après Blanco pour l'État et Terrier pour le département, le Tribunal des conflits étend la compétence administrative à la responsabilité des collectivités locales.
+x: L'aliéné est-il responsable de l'incendie ? || La question est celle de la responsabilité du département, et d'abord du juge compétent.
+x: L'asile est-il une prison ? || C'est un service public d'assistance ; seul compte son lien avec le dommage.
+@therond | Thérond | CE, 4 mars 1910 | CE | 1910 | 2 | 9
+h: Montpellier, début du XXe siècle. La ville confie par contrat à M. Thérond la capture des chiens errants et l'enlèvement des bêtes mortes. Elle ne respecte pas l'exclusivité promise.
+ap: Le contrat qui confie à un particulier l'exécution même d'un service public relève du juge administratif
+f: La ville concède au requérant la capture et la mise en fourrière des chiens errants, puis méconnaît ses engagements.
+pr: Le concessionnaire saisit le Conseil d'État.
+q: Le contrat par lequel une commune confie l'exécution d'un service public relève-t-il du juge administratif ?
+s: Oui. En confiant ce service, la ville agit en vue de l'hygiène et de la sécurité de la population, pour assurer un service public : le litige relève du juge administratif.
+po: Le service public fonde la compétence administrative en matière contractuelle, avant que le critère des clauses exorbitantes ne s'y ajoute (Société des granits porphyroïdes des Vosges, 1912).
+x: Une ville peut-elle capturer des chiens errants ? || C'est le fond ; l'arrêt tranche la compétence.
+x: Tout contrat d'une commune est-il administratif ? || Non : c'est son objet, l'exécution d'un service public, qui compte.
