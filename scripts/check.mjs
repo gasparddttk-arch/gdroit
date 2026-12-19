@@ -1,5 +1,5 @@
 // Contrôle du contenu : références, champs obligatoires et règles anti-devinette.
-import { lireContenu, lireObligations, lireObligations1, lireAdmin2, lireAteliers } from './parse.mjs';
+import { lireContenu, lireObligations, lireObligations1, lireAdmin2, lireAteliers, lireIntro } from './parse.mjs';
 import { TYPES as TYPES_FORMULES, ARRETS as ARRETS_FORMULES } from '../content/formules.mjs';
 import { indexer, creerRng, optionsProbleme, blocsPuzzle, casJuge, roundPlan, planOf, roundArchitecte, grillePaires, composerDefi, composerBoss, questionsDunk, tirerDunk } from '../app/js/engine.js';
 
@@ -251,6 +251,12 @@ for (const f of ARRETS_FORMULES) {
     if (!ds) e(`matière ${f.matiere} ou équipe ${eq} inconnue`);
     else if (!ds.arrets.some((a) => a.id === f.arret)) e(`fiche ${f.arret} absente de ${f.matiere} équipe ${eq}`);
   }
+}
+
+// Intro L1 : chaque plan défectueux renvoie à un défaut connu.
+for (const f of ['intro.mjs', 'intro2.mjs']) {
+  const d = await lireIntro(f);
+  for (const s of d.sujets || []) for (const m of s.mauvais || []) if (!d.defauts[m.code]) erreurs.push(`intro (${f}) : sujet ${s.id}, défaut ${m.code} inconnu`);
 }
 
 if (erreurs.length) { console.error(`\n${erreurs.length} erreur(s) :\n- ` + [...new Set(erreurs)].slice(0, 60).join('\n- ')); process.exit(1); }

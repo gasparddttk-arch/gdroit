@@ -459,7 +459,7 @@ export const sujets = [
     bon: P('Une source contestée', 'L’interdiction des arrêts de règlement', 'Une source absente de la hiérarchie de la Constitution',
       'Une source incontournable', 'Les juridictions suprêmes unifient l’interprétation', 'Le juge peut même écarter la loi', { a: ['arret-reglement'], b: ['hierarchie-1958'], c: ['jurisprudence'], d: ['jacques-vabre'] }),
     mauvais: [
-      { code: 'CONFUSION', pourquoi: 'Le plan confond la jurisprudence avec l’ensemble des décisions de justice.', plan: { 1: 'Des milliers de décisions', 2: 'Des décisions publiées', '1a': 'Les jugements de première instance', '1b': 'Les arrêts d’appel', '2a': 'Le Bulletin', '2b': 'Le Rapport' } },
+      { code: 'CONTRESENS', pourquoi: 'Le plan confond la jurisprudence avec l’ensemble des décisions de justice.', plan: { 1: 'Des milliers de décisions', 2: 'Des décisions publiées', '1a': 'Les jugements de première instance', '1b': 'Les arrêts d’appel', '2a': 'Le Bulletin', '2b': 'Le Rapport' } },
       { code: 'HORS', pourquoi: 'Le plan traite de la coutume, pas de la jurisprudence.', plan: { 1: 'L’élément matériel', 2: 'L’élément psychologique', '1a': 'La répétition', '1b': 'La durée', '2a': 'Le sentiment d’obligation', '2b': 'La coutume contre la loi' } },
     ],
     pb: 'Le juge, censé appliquer la loi, crée-t-il du droit ?', m: 'Le cours montre une source niée par les textes mais bien réelle, qui va jusqu’à écarter la loi.' },
