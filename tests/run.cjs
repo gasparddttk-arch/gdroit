@@ -894,6 +894,28 @@ async function execGroupe1(b, PORT, erreurs) {
     log('solennelle l1 ok');
   }
 
+  if (matchSeul('mot du juriste')) {
+    // Retour de testeur : le mot du juriste reproposait toujours les mêmes mots.
+    // La première notion due ne doit pas ouvrir chaque séance, et une séance ne répète pas un mot.
+    const { indexer, tirerIntro, creerRng } = await import('../app/js/engine.js');
+    const ix = indexer(JSON.parse(fs.readFileSync('docs/intro.json')), 1);
+    const rng = creerRng(11);
+    for (const z of ix.zones.filter((x) => !x.travaux)) {
+      const ids = ix.mots.filter((m) => m.zones.includes(z.id)).map((m) => m.carte);
+      if (ids.length < 3) continue;
+      const premiers = new Set();
+      for (let i = 0; i < 40; i++) {
+        const deja = new Set();
+        const seance = [0, 1, 2].map(() => tirerIntro(ix, 'mot', [z.id], ids, rng, deja));
+        assert(seance.every((r) => r.type === 'mot'), `chambre ${z.id} : épreuve qui n'est pas le mot du juriste`);
+        assert.equal(new Set(seance.map((r) => r.mot)).size, 3, `chambre ${z.id} : mot répété dans une séance`);
+        premiers.add(seance[0].mot);
+      }
+      assert(premiers.size >= 2, `chambre ${z.id} : la séance commence toujours par le même mot`);
+    }
+    log('mot du juriste ok');
+  }
+
   if (matchSeul('production')) {
     const { indexer, composerDefi, composerBoss, estProduction, creerRng, tirerRound, melange, typesIntro } = await import('../app/js/engine.js');
     const read = (f) => JSON.parse(fs.readFileSync('docs/' + f));

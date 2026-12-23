@@ -644,7 +644,10 @@ export function tirerIntro(ix, type, zones, dus, rng = Math.random, deja = new S
   const prendre = (liste) => {
     const frais = liste.filter((x) => !deja.has(x.id));
     const base = frais.length ? frais : liste;
-    const du = dus.find((id) => base.some((x) => x.id === id || x.carte === id));
+    // Les fiches à revoir passent d'abord, mais on tire parmi les trois premières :
+    // sinon la même notion ouvre chaque séance tant qu'elle reste due.
+    const dusIci = dus.filter((id) => base.some((x) => x.id === id || x.carte === id));
+    const du = dusIci.length ? choix(dusIci.slice(0, 3), rng) : null;
     const pris = du ? base.find((x) => x.id === du || x.carte === du) : choix(base, rng);
     deja.add(pris.id);
     return pris;
