@@ -135,6 +135,12 @@ export const mots = [
     : m[0] === 'PORTALIS' ? ['PORTALIS', 'Il dirige les quatre rédacteurs du Code civil.', 'redacteurs', 6] : m)),
   ['DUNBAR', 'Son nombre : 150. Au-delà, un groupe a besoin de règles.', 'nombre-dunbar', 1],
   ['PRETEUR', 'Le magistrat romain qui interprète le droit.', 'preteur', 5],
+  ['CHARIA', 'Le droit musulman se fonde sur elle, surtout pour le statut familial.', 'droit-musulman', 7],
+  ['KIPLING', 'Il se demande ce que connaît de l’Angleterre celui qui ne connaît qu’elle.', 'droit-compare', 7],
+  ['CONTINENTAL', 'La famille nourrie du droit romain, où règne la loi écrite.', 'droit-continental', 7],
+  ['REGLEMENT', 'L’acte de l’Union qui s’applique tel quel dans tous les États, sans transposition.', 'reglement-ue', 8],
+  ['RECIPROCITE', 'Le traité ne prime la loi que si l’autre partie l’applique elle aussi.', 'reciprocite', 8],
+  ['SUBSIDIARITE', 'Hors de ses compétences exclusives, l’Union n’agit que si les États n’y suffisent pas.', 'subsidiarite', 8],
 ];
 
 // Les frises.

@@ -239,6 +239,17 @@ export const mots = [
   ['CHARTE', 'La constitution de 1814, octroyée par le roi.', 'charte-octroyee', 6],
   ['PAIRS', 'La chambre haute de 1814, nommée par le roi.', 'chambre-pairs', 6],
   ['OCTROI', 'Le roi accorde la Charte : c’est un …', 'charte-octroyee', 6],
+  ['HABILITATION', 'Une règle qui permet d’agir, sans rien ordonner.', 'habilitation', 1],
+  ['ULPIEN', 'Ce jurisconsulte romain séparait déjà droit public et droit privé.', 'droit-public', 1],
+  ['DIRECTORIAL', 'L’exécutif sort du parlement mais garde son indépendance, comme en Suisse.', 'directorial', 5],
+  ['DUALISME', 'À Weimar, le chancelier dépend du président du Reich et du Reichstag.', 'dualisme', 5],
+  ['MONISME', 'En Autriche en 1920, le gouvernement ne dépend que du Conseil national.', 'monisme', 5],
+  ['WILSON', 'Il décrit un Congrès qui domine la présidence, de 1865 à 1900.', 'gouvernement-congressionnel', 5],
+  ['CENS', 'En 1814, il faut payer 300 francs d’impôt pour voter.', 'suffrage-censitaire', 6],
+  ['CONSTANT', 'Pour lui, le chef de l’État est un pouvoir neutre, au-dessus de la mêlée.', 'pouvoir-neutre', 6],
+  ['RESTAURATION', 'Le retour des Bourbons sur le trône en 1814.', 'restauration', 6],
+  ['SENAT', 'En l’an VIII, il doit annuler les actes inconstitutionnels, mais il obéit au pouvoir.', 'senat-conservateur', 9],
+  ['AUTRICHE', 'En 1920, elle confie le contrôle de la loi à une cour constitutionnelle.', 'cour-constitutionnelle', 9],
 ];
 
 // Les frises.
