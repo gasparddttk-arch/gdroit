@@ -35,11 +35,16 @@ export function noter(t, d = {}) {
 export async function vider() {
   if (envoi || !file.length || navigator.onLine === false) return;
   envoi = true;
+  // Le lot quitte la file avant l'envoi : si l'appli est suspendue pendant la requête (iPhone, appli
+  // quittée), la requête part quand même (keepalive) et le lot ne doit pas repartir à l'ouverture suivante.
   const lot = file.slice(0, 40);
+  file = file.slice(lot.length); ecrire(CLE, JSON.stringify(file));
   try {
     await envoyerEvenements(appareil(), lot);
-    file = file.slice(lot.length); ecrire(CLE, JSON.stringify(file));
-  } catch { /* on réessaiera */ }
+  } catch {
+    // Échec certain : le lot revient en tête de file, on réessaiera.
+    file = [...lot, ...file].slice(-150); ecrire(CLE, JSON.stringify(file));
+  }
   envoi = false;
   if (file.length) minuteur = setTimeout(vider, 3000);
 }

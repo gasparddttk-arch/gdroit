@@ -916,6 +916,44 @@ async function execGroupe1(b, PORT, erreurs) {
     log('mot du juriste ok');
   }
 
+  if (matchSeul('suivi sans doublon')) {
+    // Un même téléphone renvoyait le même lot d'étapes à chaque ouverture : l'appli était suspendue
+    // pendant l'envoi, le lot restait dans la file et repartait. Le lot quitte la file avant l'envoi,
+    // et n'y revient que si l'envoi échoue.
+    const sc = await b.newContext({ ...devices['iPhone 13'], serviceWorkers: 'block' });
+    const sp = await sc.newPage();
+    await sp.route(/supabase\.co/, (r) => r.abort());
+    await sp.goto(URLB);
+    let liberer; let recus = 0; let echec = false;
+    await sp.unroute(/supabase\.co/);
+    await sp.route(/supabase\.co/, async (r) => {
+      if (!r.request().url().includes('noter_evenements')) return r.abort();
+      recus++;
+      if (echec) return r.fulfill({ status: 500, body: '' });
+      await new Promise((ok) => { liberer = ok; });
+      return r.fulfill({ status: 204, body: '' });
+    });
+    const file = () => sp.evaluate(() => JSON.parse(localStorage.getItem('gdroit-suivi') || '[]').filter((e) => e.d && e.d.essai).length);
+    await sp.evaluate(async () => { const m = await import('./js/suivi.js'); window.__suivi = m; localStorage.setItem('gdroit-suivi', '[]'); });
+    // noter() est muet en mode test : on remplit la file à la main, puis on vide.
+    await sp.evaluate(() => { localStorage.setItem('gdroit-suivi', JSON.stringify([{ t: 'ouverture', d: { essai: 1 }, q: new Date().toISOString() }])); });
+    await sp.reload();
+    await sp.waitForFunction(() => true);
+    await sp.evaluate(async () => { const m = await import('./js/suivi.js'); m.vider(); });
+    await sp.waitForFunction(() => JSON.parse(localStorage.getItem('gdroit-suivi') || '[]').every((e) => !e.d || !e.d.essai), null, { timeout: 5000 });
+    assert.equal(await file(), 0, 'pendant l’envoi, le lot n’est plus dans la file');
+    assert(recus >= 1, 'le lot est bien parti');
+    if (liberer) liberer();
+    // Échec franc du serveur : le lot revient dans la file.
+    echec = true;
+    await sp.evaluate(() => { localStorage.setItem('gdroit-suivi', JSON.stringify([{ t: 'ouverture', d: { essai: 2 }, q: new Date().toISOString() }])); });
+    await sp.reload();
+    await sp.evaluate(async () => { const m = await import('./js/suivi.js'); await m.vider(); });
+    assert.equal(await file(), 1, 'après un échec, le lot attend dans la file');
+    await sc.close();
+    log('suivi sans doublon ok');
+  }
+
   if (matchSeul('production')) {
     const { indexer, composerDefi, composerBoss, estProduction, creerRng, tirerRound, melange, typesIntro } = await import('../app/js/engine.js');
     const read = (f) => JSON.parse(fs.readFileSync('docs/' + f));
