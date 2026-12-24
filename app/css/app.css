@@ -512,7 +512,7 @@ body:has(#onglets[hidden]) #app { padding-bottom: 0; }
   transition: box-shadow .15s, border-color .15s, background .15s;
 }
 .banc-case b { color: var(--titre-or); font-weight: 700; font-size: 15px; }
-.banc-case .vide { color: var(--texte-2); font-style: italic; font-size: 15px; }
+.banc-case .vide { grid-column: 2; padding: 0; justify-self: start; text-align: left; color: var(--texte-2); font-style: italic; font-size: 15px; }
 .banc-case.cible { box-shadow: inset 0 0 0 1.5px var(--or-3); background: rgba(242, 197, 92, .06); }
 .banc-case.survol {
   box-shadow: inset 0 0 0 2px var(--or) !important;
