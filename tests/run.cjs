@@ -954,6 +954,21 @@ async function execGroupe1(b, PORT, erreurs) {
     log('suivi sans doublon ok');
   }
 
+  if (matchSeul('banc cases basses')) {
+    // Sur iPhone, « Déposer ici » passait sous le libellé : chaque case vide doublait de hauteur
+    // et les pièces du puzzle restaient cachées sous « Vérifier ».
+    const bc = await b.newContext({ ...devices['iPhone 13'], serviceWorkers: 'block' });
+    const bp = await bc.newPage();
+    await bp.goto(`${URLB}?test&matiere=admin&equipe=1`); await bp.waitForSelector('.tribune');
+    await bp.evaluate(() => { const ix = window.__app.ix; const r = window.__app.tirerRound(ix, 'puzzle', ix.zones.map((z) => z.id), [], Math.random, new Set()); window.__app.lancer({ type: 'express', titre: 'Puzzle', rounds: [r] }); });
+    await bp.waitForSelector('.ecran.puzzle .banc-composant');
+    const m = await bp.evaluate(() => ({ cases: [...document.querySelectorAll('.banc-case')].map((x) => x.getBoundingClientRect().height), reserve: document.querySelector('.banc-reserve').getBoundingClientRect().top, pied: document.querySelector('.ecran.puzzle .pied').getBoundingClientRect().top }));
+    assert(m.cases.every((hh) => hh <= 52), `case vide trop haute : ${m.cases.join(', ')}`);
+    assert(m.reserve + 60 < m.pied, 'les pièces commencent au-dessus de « Vérifier »');
+    await bc.close();
+    log('banc cases basses ok');
+  }
+
   if (matchSeul('production')) {
     const { indexer, composerDefi, composerBoss, estProduction, creerRng, tirerRound, melange, typesIntro } = await import('../app/js/engine.js');
     const read = (f) => JSON.parse(fs.readFileSync('docs/' + f));
