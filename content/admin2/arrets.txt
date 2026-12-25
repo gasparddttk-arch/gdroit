@@ -24,7 +24,7 @@ f: En application de la législation de 1901 et 1902 sur les congrégations, le 
 pr: Le juge des référés se déclare compétent. Le préfet élève le conflit, et le Tribunal des conflits est saisi.
 q: L'exécution forcée d'une décision administrative par l'administration elle-même relève-t-elle du juge judiciaire, gardien de la propriété ?
 s: Non. La fermeture et l'apposition des scellés sont des actes administratifs pris pour exécuter la loi : le conflit est confirmé, le juge administratif est compétent.
-po: Les conclusions de Romieu fixent les conditions de l'exécution forcée : un texte sans autre sanction, une résistance certaine, une mesure légale, et, hors de ces cas, l'urgence : « quand la maison brûle, on ne va pas demander au juge l'autorisation d'y envoyer les pompiers ».
+po: Les conclusions Romieu posent les conditions de l'exécution forcée : texte sans autre sanction, résistance certaine, mesure légale ; sinon l'urgence : « quand la maison brûle, on ne va pas demander au juge l'autorisation d'y envoyer les pompiers ».
 x: Le préfet peut-il fermer les écoles des congrégations sans loi qui l'y autorise ? || La loi de 1901 l'y autorise : la question posée est celle de l'exécution forcée et du juge compétent.
 x: L'administration peut-elle exécuter elle-même une décision sans aucune limite, dès lors qu'elle est légale ? || Romieu pose au contraire des conditions strictes : c'est la portée, pas la question du Tribunal.
 
@@ -95,7 +95,7 @@ x: Un permis de construire illégal peut-il être retiré à tout moment, sans d
 @passe-sanitaire | Passe sanitaire (M. B. et autres) | CE, réf., 26 juill. 2021 | CE | 2021 | 2 | 2
 h: Juillet 2021, le variant Delta progresse. La loi permet d'exiger le passe sanitaire pour les « grands rassemblements ». Un décret fixe le seuil à 50 personnes. Des requérants y voient une lecture bien trop large de la loi et demandent la suspension.
 ap: Les circonstances exceptionnelles permettent au Premier ministre d'aller au-delà d'un régime législatif prévu pour la crise
-f: En juillet 2021, avec le variant Delta, un décret abaisse à 50 personnes le seuil à partir duquel le passe sanitaire est exigé pour entrer dans certains lieux. La loi visait les « grands rassemblements ». Des requérants en demandent la suspension.
+f: En juillet 2021, face au variant Delta, un décret abaisse à 50 personnes le seuil d'exigence du passe sanitaire dans certains lieux. La loi visait les « grands rassemblements ». Des requérants en demandent la suspension.
 pr: Le juge des référés du Conseil d'État est saisi sur le fondement de l'article L. 521-1 du code de justice administrative.
 q: Le Premier ministre peut-il, en raison de la reprise de l'épidémie, étendre une mesure au-delà de ce que prévoit la loi qui organise la crise ?
 s: Oui. Il peut, par ses pouvoirs propres de police, prendre les mesures appropriées en cas de circonstances exceptionnelles, même quand un régime législatif existe. Aucun doute sérieux sur la légalité : la requête est rejetée.
@@ -107,7 +107,7 @@ ap: Le juge peut enjoindre à l'administration d'agir quand elle laisse méconna
 f: Des associations demandent au ministre de l'intérieur de faire respecter par les policiers et gendarmes le port visible de leur numéro d'identification, et de rendre ce numéro plus lisible. Le ministre ne répond pas.
 pr: Les associations demandent au Conseil d'État d'annuler le refus implicite et d'enjoindre au ministre d'agir.
 q: Le juge peut-il obliger l'administration à prendre des mesures pour faire cesser la méconnaissance d'une règle de droit ?
-s: Oui. L'absence très fréquente de port du matricule caractérise une carence de l'administration : le refus est annulé, et le ministre doit agir dans les douze mois. Mais le juge ne se substitue pas aux pouvoirs publics pour définir une politique publique.
+s: Oui. Le défaut très fréquent de port du matricule caractérise une carence de l'administration : le refus est annulé, et le ministre doit agir dans les douze mois. Le juge ne définit pas pour autant une politique publique.
 po: L'administration a l'obligation d'agir pour assurer le respect de la légalité. Le juge contrôle ses refus d'agir et peut lui enjoindre des mesures précises.
 x: Les policiers qui ne portent pas leur matricule commettent-ils une faute pénale ? || La question est celle de la carence du ministre, pas de la responsabilité pénale des agents.
 x: Le juge peut-il fixer lui-même la doctrine du maintien de l'ordre ? || Il le refuse expressément : il ne se substitue pas aux pouvoirs publics.
@@ -118,7 +118,7 @@ ap: Les circonstances exceptionnelles existent même sous l'état d'urgence, mai
 f: En mai 2024, en pleine émeute en Nouvelle-Calédonie, le Premier ministre interrompt l'accès à TikTok, utilisé pour inciter à la violence. L'état d'urgence est déclaré le lendemain. Des associations attaquent la décision.
 pr: Le Conseil d'État, en assemblée, est saisi de recours pour excès de pouvoir.
 q: Le Premier ministre peut-il, au titre des circonstances exceptionnelles, couper un réseau social, et à quelles conditions ?
-s: Il le peut, si aucune autre mesure, de l'état d'urgence ou du droit commun, ne suffit. Mais une interruption totale, pour une durée indéterminée, sans rechercher de mesure moins attentatoire, porte une atteinte disproportionnée à la liberté d'expression : la décision est annulée.
+s: Il le peut si aucune mesure de l'état d'urgence ou du droit commun ne suffit. Mais une coupure totale, sans terme ni recherche de mesure moins attentatoire, porte une atteinte disproportionnée à la liberté d'expression : la décision est annulée.
 po: Le Conseil d'État formule la théorie : circonstances d'une particulière gravité, impossibilité d'agir selon les normes en vigueur, mesures indispensables, sous l'entier contrôle du juge. L'état d'urgence ne l'efface pas.
 x: L'état d'urgence permet-il au ministre de couper tout service en ligne faisant l'apologie du terrorisme ? || L'arrêt écarte ce fondement : la coupure ne visait pas le terrorisme.
 x: Une plateforme étrangère peut-elle échapper au droit français ? || La question est celle des pouvoirs du Premier ministre en circonstances exceptionnelles.
@@ -126,10 +126,10 @@ x: Une plateforme étrangère peut-elle échapper au droit français ? || La que
 @forge-longuyon | Société La Forge de Longuyon | CE, 20 mai 2025 | CE | 2025 | 2 | 2
 h: Voies navigables de France attend toujours le paiement de taxes hydrauliques. Ses titres exécutoires ne servent à rien : en France, la société débitrice n'a plus de biens saisissables. Il reste ses biens en Belgique, et pour les saisir, il faut une décision de juge.
 ap: Le privilège du préalable a ses limites : la personne publique qui a émis un titre peut saisir le juge pour recouvrer à l'étranger
-f: Voies navigables de France réclame à une société des taxes et redevances hydrauliques impayées. Elle a déjà émis des titres exécutoires, mais la société a rendu ses biens en France insaisissables. VNF demande au juge une provision pour saisir ses biens en Belgique.
+f: Voies navigables de France réclame à une société des taxes et redevances hydrauliques impayées. Ses titres exécutoires restent vains, la société ayant rendu ses biens en France insaisissables. VNF demande au juge une provision pour saisir ses biens en Belgique.
 pr: Le tribunal administratif rejette la demande, la cour administrative d'appel l'accueille, et la société se pourvoit en cassation.
 q: Une personne publique qui peut émettre un titre exécutoire peut-elle demander au juge de condamner son débiteur ?
-s: En principe non : elle est irrecevable à demander au juge ce qu'elle peut faire elle-même. Par exception, elle le peut si ses titres sont restés vains en France et qu'une décision de justice lui est utile pour recouvrer à l'étranger.
+s: En principe non : elle ne peut demander au juge ce qu'elle peut faire elle-même. Par exception, elle le peut si ses titres sont restés vains en France et qu'un jugement lui est utile pour recouvrer à l'étranger.
 po: L'arrêt reprend la jurisprudence Préfet de l'Eure et en dessine les exceptions : une créance contractuelle, ou l'utilité d'un jugement pour agir hors de France.
 
 # 3. Les sources internes du droit administratif
@@ -204,7 +204,7 @@ x: Le juge national peut-il écarter une loi contraire au traité ? || C'est la 
 @levenez | Levenez | CE, 24 févr. 2006 | CE | 2006 | 2 | 4,5
 h: 1992. Une enfant naît avec un handicap que personne n'a décelé pendant la grossesse. Ses parents attaquent l'hôpital. En plein procès, une loi de 2002 exclut l'indemnisation des charges liées au handicap, et elle vaut pour les procès en cours.
 ap: Le juge écarte une loi qui s'applique aux instances en cours au mépris du droit au respect des biens de la Convention
-f: Une enfant naît en 1992 avec un handicap non décelé pendant la grossesse. Ses parents demandent réparation à l'hôpital. Pendant le procès, la loi du 4 mars 2002 exclut l'indemnisation des charges liées au handicap, et s'applique aux instances en cours.
+f: Une enfant naît en 1992 avec un handicap non décelé pendant la grossesse. Ses parents demandent réparation à l'hôpital. La loi du 4 mars 2002, applicable aux instances en cours, exclut alors l'indemnisation des charges liées au handicap.
 pr: La cour administrative d'appel de Nantes statue sans s'expliquer sur la loi nouvelle. Le Conseil d'État casse et règle l'affaire au fond.
 q: Une loi qui prive rétroactivement les parents de leur créance en réparation est-elle compatible avec l'article 1er du premier protocole additionnel ?
 s: Non. En s'appliquant aux instances en cours, la loi porte une atteinte disproportionnée aux créances que les parents pouvaient légitimement espérer : elle est écartée pour ce litige.
