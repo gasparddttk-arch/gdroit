@@ -7,7 +7,7 @@ h: L'annulation pour excès de pouvoir est rétroactive : l'acte est censé n'av
 f: Des arrêtés ministériels agréent les conventions qui organisent l'assurance chômage. Ils sont illégaux, mais des milliers de cotisations ont été perçues et d'allocations versées sur leur fondement.
 pr: Des associations de chômeurs et des syndicats demandent leur annulation au Conseil d'État, compétent en premier et dernier ressort.
 q: Le juge de l'excès de pouvoir peut-il déroger à l'effet rétroactif de l'annulation d'un acte illégal ?
-s: Oui, à titre exceptionnel : lorsque la rétroactivité aurait des conséquences manifestement excessives, eu égard aux intérêts publics et privés en présence, le juge peut décider que l'annulation ne vaudra que pour l'avenir, ou à une date qu'il fixe. Ici, il diffère en partie les effets de l'annulation.
+s: Oui, exceptionnellement : lorsque la rétroactivité aurait des conséquences manifestement excessives pour les intérêts publics et privés en présence, le juge peut limiter l'annulation à l'avenir ou à une date qu'il fixe. Il le fait ici en partie.
 po: Fin du tout ou rien rétroactif. Le juge pèse les conséquences de sa propre décision au nom de la sécurité juridique, sans renoncer à constater l'illégalité.
 x: Le juge peut-il refuser d'annuler un acte illégal parce que l'annulation gênerait l'administration ? || Non : il annule toujours l'acte illégal ; il ne fait qu'en aménager les effets dans le temps.
 x: L'annulation pour excès de pouvoir ne vaut-elle qu'entre les parties au procès ? || Non : elle vaut erga omnes, avec l'autorité absolue de la chose jugée.
@@ -120,7 +120,7 @@ h: Une décision individuelle qui ne mentionne pas les voies et délais de recou
 f: Un ancien brigadier de police se voit concéder une pension de retraite en 1991. La notification ne mentionne pas correctement les délais de recours. Il la conteste en 2014, plus de vingt ans après.
 pr: Le tribunal administratif rejette sa demande ; l'affaire vient en cassation devant le Conseil d'État.
 q: L'absence de mention des voies et délais de recours permet-elle de contester une décision individuelle sans aucune limite de temps ?
-s: Non : le principe de sécurité juridique fait obstacle à la contestation indéfinie d'une décision connue de son destinataire. Le recours doit être exercé dans un délai raisonnable, qui ne peut en principe excéder un an à compter de la notification ou de la connaissance de la décision.
+s: Non : la sécurité juridique interdit de contester indéfiniment une décision connue de son destinataire. Le recours doit être exercé dans un délai raisonnable, en principe un an au plus après la notification ou la connaissance de la décision.
 po: Le juge crée un délai que le texte ne prévoit pas. Critiqué comme une atteinte au droit au recours, il a été étendu à d'autres contentieux.
 x: Le délai de recours de droit commun est-il désormais d'un an ? || Non : il reste de deux mois. Le délai raisonnable ne joue que lorsque ce délai n'a pas couru.
 x: La décision devient-elle illégale faute de mention des voies et délais ? || Non : la publicité n'affecte pas la légalité, seulement le déclenchement du délai.
@@ -427,7 +427,7 @@ ap: La personne agréée qui dépose ses matières en station est usager du SPIC
 f: La métropole émet un titre exécutoire contre le vidangeur pour le coût des opérations de curage. Elle soutient que la convention, qui contient des clauses exorbitantes, est un contrat administratif.
 pr: Le juge judiciaire, puis le tribunal administratif, se déclarent incompétents ; le Tribunal des conflits est saisi.
 q: Celui qui dépose ses matières de vidange dans les stations d'un SPIC est-il un usager du service ou participe-t-il à son exécution ?
-s: Il est usager : il élimine les matières dont la loi lui confie la charge, sans exécuter le service public. Les litiges entre le SPIC et ses usagers relèvent du juge judiciaire, eu égard aux rapports de droit privé nés de leur contrat.
+s: Il est usager : il élimine les matières dont la loi lui confie la charge, sans exécuter le service public. Les litiges entre un SPIC et ses usagers, liés par un contrat de droit privé, relèvent du juge judiciaire.
 po: Le bloc Canasse neutralise les clauses exorbitantes. Au surplus, le juge administratif ne statue pas sur la responsabilité d'une personne privée envers une personne publique.
 x: La convention contenait-elle des clauses exorbitantes ? || Peut-être, mais face à un usager du SPIC, cela ne change rien.
 x: Un titre exécutoire est-il un acte administratif ? || Le Tribunal raisonne sur le rapport de droit en cause, non sur la forme de l'acte.
@@ -437,7 +437,7 @@ ap: Les actes généraux unilatéraux d'un EPIC qui régissent son personnel son
 f: La RATP, établissement public industriel et commercial, organise par une note interne le temps partiel thérapeutique de ses agents de droit privé.
 pr: La cour d'appel de Paris annule la note ; saisie d'un pourvoi, la Cour de cassation renvoie la question de compétence au Tribunal des conflits.
 q: Quel juge connaît de la légalité d'un acte général pris unilatéralement par un EPIC pour régir la situation de ses agents de droit privé ?
-s: Le juge administratif. Les litiges individuels des agents relèvent du juge judiciaire ; mais le statut et les actes généraux unilatéraux d'organisation sont administratifs. Seuls les accords collectifs, et les actes qui les complètent, relèvent du juge judiciaire. La note ne complète aucun accord.
+s: Le juge administratif. Le statut et les actes généraux unilatéraux d'organisation sont administratifs ; seuls les accords collectifs et les actes qui les complètent, comme les litiges individuels, relèvent du juge judiciaire. La note n'en complète aucun.
 po: Prolonge Barbier (1968) : l'organisation du service attire le juge administratif, quel que soit le statut des agents.
 x: Un agent de la RATP est-il un agent de droit public ? || Non, il est de droit privé ; mais c'est un acte général qui est attaqué, non sa situation individuelle.
 x: Le temps partiel thérapeutique est-il un droit ? || C'est le fond ; le Tribunal tranche la compétence.
@@ -448,7 +448,7 @@ f: Le préfet ordonne la fermeture d'un établissement congréganiste et fait ap
 pr: Le préfet élève le conflit ; le Tribunal des conflits est saisi.
 q: Le juge judiciaire peut-il empêcher l'exécution forcée d'une décision administrative ?
 s: Non. Il ne saurait appartenir à l'autorité judiciaire d'annuler les effets et d'empêcher l'exécution des actes administratifs. Le conflit est confirmé.
-po: Les conclusions Romieu fixent les cas de l'exécution forcée (texte, urgence, absence d'autre sanction) : « quand la maison brûle, on ne va pas demander au juge l'autorisation d'y envoyer les pompiers ». L'exécution forcée irrégulière est l'une des voies de fait.
+po: Les conclusions Romieu encadrent l'exécution forcée (texte, urgence, absence d'autre sanction) : « quand la maison brûle, on ne va pas demander au juge l'autorisation d'y envoyer les pompiers ». Irrégulière, elle est une voie de fait.
 x: Une congrégation peut-elle s'établir sans autorisation ? || C'est le fond ; le Tribunal juge la compétence.
 x: Le préfet peut-il toujours recourir à la force ? || Non, seulement dans les cas que fixent les conclusions Romieu.
 @action-francaise | Action française | TC, 8 avr. 1935 | TC | 1935 | 2 | 15
@@ -467,7 +467,7 @@ ap: Voie de fait : exécution forcée irrégulière ou décision insusceptible d
 f: Le poteau a été posé sans servitude régulière sur une propriété privée ; la propriétaire en demande le déplacement.
 pr: La Cour de cassation renvoie la question de compétence au Tribunal des conflits.
 q: L'implantation irrégulière d'un ouvrage sur une propriété privée est-elle une voie de fait relevant du juge judiciaire ?
-s: Non. Il n'y a voie de fait que si l'administration a porté atteinte à la liberté individuelle ou a abouti à l'extinction d'un droit de propriété. Le poteau, rattachable au pouvoir de la société d'implanter des ouvrages, n'éteint pas la propriété : le juge administratif est compétent.
+s: Non. La voie de fait suppose une atteinte à la liberté individuelle ou l'extinction d'un droit de propriété. Le poteau, rattachable au pouvoir de la société d'implanter des ouvrages, n'éteint pas la propriété : le juge administratif est compétent.
 po: Redéfinition restrictive : la simple atteinte à la propriété ne suffit plus, il faut son extinction. Le juge administratif dispose désormais du référé-liberté pour protéger les droits fondamentaux.
 x: ERDF devait-elle obtenir une servitude ? || Sans doute, mais la question est celle du juge compétent pour ordonner l'enlèvement.
 x: Toute atteinte à la propriété est-elle une voie de fait ? || C'est précisément ce que le Tribunal écarte depuis 2013.
