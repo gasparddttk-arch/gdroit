@@ -13,7 +13,7 @@ import { remplacerEtat, choisirAnnee, ajouterSemaine, gagnerAppel, erreursOuvert
   zonesOuvertes, zonesDuJour, ouvrirSuivante, ouvrirApres, evaluerTrophees, BOUTIQUE, THEMES, INSIGNES, DECORS, TROPHEES, TITRES_CARTE, fixerDecalage, rembourse,
   MATIERES, matiereDe, RANGS_GENERAL, PLAFOND_JOUR, PIECES_EPREUVE, PRIX_DUNK, gainsDuJour, crediter, sauverMaintenant
 } from './state.js';
-import { indexer, questionsDunk, composerDefi, composerBoss, composerRevision, tirerRound, jumeaux, melange, typesIntro, roundPlan, tirerAtelier, roundsArrets } from './engine.js';
+import { indexer, questionsDunk, composerDefi, composerBoss, composerRevision, tirerRound, jumeaux, melange, typesIntro, roundPlan, tirerAtelier, roundsArrets, vraiFauxOuverture } from './engine.js';
 import { JEUX, NOMS_MODES, NOMS_MODES_OBLIG, NOMS_MODES_INTRO, NOMS_MODES_CONSTIT, continuer, qcm } from './games.js';
 import { jouerPouvoirs, jouerNuancier, jouerPlume } from './jeux-constit.js';
 import { jouerAtelier } from './atelier.js';
@@ -936,21 +936,28 @@ function lancerDecouverte(rang = 0) {
   const zones = etat.matiere === 'constit' && mode === 'nuancier' ? [...new Set([...zonesDuJour(ix), 2])] : zonesDuJour(ix);
   lancer({ type: 'decouverte', mode, titre: rang ? 'Encore une minute' : 'Ta première séance', rounds: [tirerRound(ix, mode, zones, [], Math.random, new Set())] });
 }
+// Maquette : la séance s'ouvre sur un « Vrai ou faux ? » d'un seul geste, puis continue comme avant.
+// Sans arrêt utilisable (L1), rien ne change. En mode test, seulement avec ?vraifaux, pour ne pas déranger les autres tests.
+function avecOuverture(rounds, zones) {
+  if (modeTest() && !new URLSearchParams(location.search).has('vraifaux')) return rounds;
+  const vf = vraiFauxOuverture(ix, zones);
+  return vf ? [vf, ...rounds] : rounds;
+}
 function lancerRevisionJour() {
   const zones = zonesDuJour(ix);
   const dus = aRattraper(ix, zones);
   const rounds = composerRevision(ix, zones, dus);
-  lancer({ type: 'revision', titre: 'À revoir aujourd’hui', rounds });
+  lancer({ type: 'revision', titre: 'À revoir aujourd’hui', rounds: avecOuverture(rounds, zones) });
 }
 function lancerDefi() {
   const zones = zonesDuJour(ix);
-  lancer({ type: 'defi', titre: 'Défi du jour', rounds: composerDefi(ix, zones, aRevoir(ix, zones), Math.random, { debutant: (etat.stats?.seances || 0) < 3 }) });
+  lancer({ type: 'defi', titre: 'Défi du jour', rounds: avecOuverture(composerDefi(ix, zones, aRevoir(ix, zones), Math.random, { debutant: (etat.stats?.seances || 0) < 3 }), zones) });
 }
 function lancerExpress() {
   const zones = zonesDuJour(ix); const dus = aRevoir(ix, zones);
   const deja = new Set();
   const types = estConstit() ? ['pouvoirs', 'mot', 'nuancier'] : estIntro() ? ['tri', 'mot', 'memory'] : estOblig() ? ['qualif', 'remede', 'qualif'] : ['paires', 'puzzle', 'paires'];
-  lancer({ type: 'express', titre: 'Trois minutes', rounds: types.map((t) => tirerRound(ix, t, zones, dus, Math.random, deja)) });
+  lancer({ type: 'express', titre: 'Trois minutes', rounds: avecOuverture(types.map((t) => tirerRound(ix, t, zones, dus, Math.random, deja)), zones) });
 }
 // L'atelier : trois niveaux, comme les juridictions.
 const NIVEAUX_ATELIER = [[1, 'Première instance', 'Un problème, des faits complets'], [2, 'Appel', 'Deux problèmes enchaînés'], [3, 'Cassation', 'Plusieurs problèmes, des faits lacunaires'], [null, 'Au hasard', 'Un cas des chambres ouvertes']];

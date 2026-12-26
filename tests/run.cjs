@@ -2443,6 +2443,35 @@ async function execGroupe2(b, PORT, erreurs) {
     await l2e.close();
     log('L1 équipe 2 ok');
   }
+
+  // 27. Premier vrai/faux : la séance s'ouvre sur une affirmation à trancher d'un geste, puis continue.
+  if (matchSeul('premier-vrai-faux')) {
+    const vc = await b.newContext({ ...devices['iPhone 13'], serviceWorkers: 'block' });
+    const v = await vc.newPage(); v.on('pageerror', (x) => erreurs.push(x.message));
+    v.on('console', (m) => { if (m.type() === 'error' && !/favicon/.test(m.text())) erreurs.push(m.text()); });
+    await v.goto(URLB + '?test&vraifaux'); await v.waitForSelector('.tribune');
+    await v.evaluate(() => window.__app.lancerDefi()); await v.waitForSelector('.vf-ouverture');
+    const ouv = await v.evaluate(() => ({ r: window.__app.etat().enCours.rounds, opts: [...document.querySelectorAll('.vf-ouverture .option')].map((o) => o.textContent), jokers: !!document.querySelector('.vf-ouverture .jokers') }));
+    assert.equal(ouv.r[0].type, 'vraifaux', 'la séance commence par le vrai/faux');
+    assert.equal(ouv.r[1].type, 'paires', 'puis le défi habituel');
+    assert.deepEqual(ouv.opts, ['Vrai', 'Faux']); assert.ok(!ouv.jokers, 'pas de joker sur une question à deux réponses');
+    assert.match(ouv.r[0].t, /^(L’arrêt|La décision) «\s.+\s» date de \d{4}\.$/);
+    // L'affirmation porte l'année réelle si elle est vraie, celle d'un autre arrêt sinon.
+    const ix = await v.evaluate((id) => { const a = window.__app.ix.parId.get(id); return { an: a.an, nf: !!a.nf }; }, ouv.r[0].id);
+    assert.equal(ouv.r[0].t.includes(String(ix.an)), ouv.r[0].vrai, 'année cohérente avec la réponse'); assert.ok(!ix.nf);
+    await textePropre(v); await debordement(v, 'premier vrai/faux');
+    await v.locator('.vf-ouverture .option[data-ok="true"]').click();
+    await v.waitForSelector('.vf-ouverture .option.juste .option-w');
+    await v.locator('.scene .pied button').click();
+    await v.waitForSelector('.chip');
+    assert.equal(await v.evaluate(() => window.__app.etat().enCours.i), 1, 'la séance continue sur l’épreuve habituelle');
+    // Sans le paramètre, la séance démarre comme avant.
+    await v.goto(URLB + '?test'); await v.waitForSelector('.tribune');
+    await v.evaluate(() => window.__app.lancerDefi()); await v.waitForSelector('.chip');
+    assert.equal(await v.evaluate(() => window.__app.etat().enCours.rounds[0].type), 'paires');
+    await vc.close();
+    log('premier-vrai-faux ok');
+  }
 }
 
 // -----------------------------------------------------------------------------
