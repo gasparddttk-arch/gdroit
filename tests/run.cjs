@@ -2470,6 +2470,16 @@ async function execGroupe2(b, PORT, erreurs) {
     await v.evaluate(() => window.__app.lancerDefi()); await v.waitForSelector('.chip');
     assert.equal(await v.evaluate(() => window.__app.etat().enCours.rounds[0].type), 'paires');
     await vc.close();
+    // Un nom d'arrêt qui contient une année (« Revirement de 2021 ») ne doit jamais sortir : il soufflerait la réponse.
+    const { indexer: indexerVf, vraiFauxOuverture: vfo } = await import('../app/js/engine.js');
+    for (const [f, eq] of [['oblig.json', 2], ['oblig1.json', 1], ['content.json', 1], ['admin2.json', 2]]) {
+      const ixv = indexerVf(JSON.parse(fs.readFileSync('docs/' + f)), eq);
+      const zs = ixv.zones.map((z) => z.id);
+      for (let k = 0; k < 300; k++) {
+        const q = vfo(ixv, zs);
+        assert.ok(q && !/\d{4}/.test(q.t.replace(/date de \d{4}\.$/, '')), `année soufflée par le nom : ${q && q.t}`);
+      }
+    }
     log('premier-vrai-faux ok');
   }
 }

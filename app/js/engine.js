@@ -527,7 +527,8 @@ export function composerRevision(ix, zones, dus, rng = Math.random) {
 // Seules les matières à arrêts (L2) en ont une ; sinon null, et la séance démarre comme avant.
 export function vraiFauxOuverture(ix, zones, rng = Math.random) {
   if (estL1(ix)) return null;
-  const arrets = (ix.arrets || []).filter((a) => a.an && a.ref && String(a.ref).includes(String(a.an)) && !a.nf);
+  // Un nom qui contient déjà une année (« Revirement de 2021 ») soufflerait la réponse : écarté.
+  const arrets = (ix.arrets || []).filter((a) => a.an && a.ref && String(a.ref).includes(String(a.an)) && !a.nf && !/\d{4}/.test(a.court || ''));
   const dans = arrets.filter(dansZones(zones));
   const pool = dans.filter((a) => (a.imp || 0) >= 2).length ? dans.filter((a) => (a.imp || 0) >= 2) : dans;
   for (const a of melange(pool, rng)) {
