@@ -969,6 +969,43 @@ async function execGroupe1(b, PORT, erreurs) {
     log('banc cases basses ok');
   }
 
+  if (matchSeul('reserve defile')) {
+    // La réserve du puzzle déborde sur iPhone : au doigt, un geste vertical rapide la fait défiler,
+    // et une pièce tenue un court instant se glisse toujours jusqu'à sa case.
+    const rc = await b.newContext({ ...devices['iPhone 13'], serviceWorkers: 'block' });
+    const rp = await rc.newPage(); rp.on('pageerror', (x) => erreurs.push(x.message));
+    await rp.goto(`${URLB}?test&matiere=admin&equipe=1`); await rp.waitForSelector('.tribune');
+    let deborde = false;
+    for (let essai = 0; essai < 8 && !deborde; essai++) {
+      await rp.evaluate(() => { const ix = window.__app.ix; const r = window.__app.tirerRound(ix, 'puzzle', ix.zones.map((z) => z.id), [], Math.random, new Set()); window.__app.lancer({ type: 'express', titre: 'Puzzle', rounds: [r] }); });
+      await rp.waitForSelector('.ecran.puzzle .banc-composant');
+      await rp.waitForTimeout(150);
+      deborde = await rp.evaluate(() => document.querySelector('.banc-reserve').classList.contains('deborde'));
+    }
+    assert(deborde, 'la réserve devrait déborder sur iPhone 13');
+    const cdp = await rc.newCDPSession(rp);
+    const toucher = (type, x, y) => cdp.send('Input.dispatchTouchEvent', { type, touchPoints: type === 'touchEnd' ? [] : [{ x, y }] });
+    const zone = await rp.evaluate(() => { const r = document.querySelector('.banc-reserve').getBoundingClientRect(); const pc = document.querySelector('.banc-reserve .banc-piece').getBoundingClientRect(); return { x: pc.left + pc.width / 2, bas: r.bottom - 12, haut: r.top + 12 }; });
+    // Geste rapide vers le haut : la réserve défile, aucune case ne se remplit.
+    await toucher('touchStart', zone.x, zone.bas);
+    for (let i = 1; i <= 8; i++) await toucher('touchMove', zone.x, zone.bas - i * 12);
+    await toucher('touchEnd');
+    await rp.waitForTimeout(300);
+    const apres = await rp.evaluate(() => ({ haut: document.querySelector('.banc-reserve').scrollTop, pleines: document.querySelectorAll('.banc-case.pleine').length }));
+    assert(apres.haut > 20, `la réserve n'a pas défilé (scrollTop ${apres.haut})`);
+    assert.equal(apres.pleines, 0, 'le défilement ne pose aucune pièce');
+    // Pièce tenue puis glissée jusqu'à la première case : elle s'y pose.
+    const cible = await rp.evaluate(() => { const pc = [...document.querySelectorAll('.banc-reserve .banc-piece')].find((x) => { const r = x.getBoundingClientRect(); const rr = document.querySelector('.banc-reserve').getBoundingClientRect(); return r.top >= rr.top && r.bottom <= rr.bottom; }).getBoundingClientRect(); const c = document.querySelector('.banc-case').getBoundingClientRect(); return { px: pc.left + pc.width / 2, py: pc.top + pc.height / 2, cx: c.left + c.width / 2, cy: c.top + c.height / 2 }; });
+    await toucher('touchStart', cible.px, cible.py);
+    await rp.waitForTimeout(260);
+    for (let i = 1; i <= 10; i++) await toucher('touchMove', cible.px + (cible.cx - cible.px) * i / 10, cible.py + (cible.cy - cible.py) * i / 10);
+    await toucher('touchEnd');
+    await rp.waitForTimeout(200);
+    assert.equal(await rp.locator('.banc-case.pleine').count(), 1, 'la pièce tenue puis glissée est posée');
+    await rc.close();
+    log('reserve defile ok');
+  }
+
   if (matchSeul('production')) {
     const { indexer, composerDefi, composerBoss, estProduction, creerRng, tirerRound, melange, typesIntro } = await import('../app/js/engine.js');
     const read = (f) => JSON.parse(fs.readFileSync('docs/' + f));

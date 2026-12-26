@@ -125,6 +125,7 @@ export function banc({
   let avatar = null;
   let cibleSurvol = null;
   let dernierPointerUp = 0;
+  const TENUE_GLISSE = 180;
 
   const conteneur = h('div', { class: 'banc-composant' });
 
@@ -332,6 +333,34 @@ export function banc({
     }
   }
 
+  // Réserve trop longue pour l'écran : au doigt, un geste vertical rapide la fait défiler.
+  // Pour glisser une pièce, on la tient un court instant ou on part de côté ; toucher puis
+  // toucher une case marche toujours. La souris ne change pas.
+  function marquerDebordement(el) {
+    if (!el.isConnected) return;
+    el.classList.toggle('deborde', el.scrollHeight > el.clientHeight + 2);
+  }
+
+  function brancherDefilement(el) {
+    let debutToucher = 0;
+    let premierMouvement = true;
+    el.addEventListener('touchstart', () => {
+      debutToucher = Date.now();
+      premierMouvement = true;
+    }, { passive: true });
+    el.addEventListener('touchmove', (e) => {
+      if (!premierMouvement) {
+        if (glisse && e.cancelable) e.preventDefault();
+        return;
+      }
+      premierMouvement = false;
+      const tenu = Date.now() - debutToucher >= TENUE_GLISSE;
+      if (!el.classList.contains('deborde') || tenu) {
+        if (e.cancelable) e.preventDefault();
+      }
+    }, { passive: false });
+  }
+
   function rendre() {
     const complet = estComplet();
     if (!complet && reserve.length === 0 && ecartees.length > 0) {
@@ -416,7 +445,9 @@ export function banc({
 
     const casesDiv = h('div', { class: `banc-cases ${selection ? 'a-selection' : ''}` }, casesElements);
     const reserveDiv = h('div', { class: 'banc-reserve', onClick: onClicReserve }, ...piecesElements, ecartEl);
+    brancherDefilement(reserveDiv);
     conteneur.replaceChildren(casesDiv, reserveDiv);
+    requestAnimationFrame(() => marquerDebordement(reserveDiv));
 
     notifier();
   }

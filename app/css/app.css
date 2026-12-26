@@ -571,6 +571,7 @@ body:has(#onglets[hidden]) #app { padding-bottom: 0; }
   touch-action: none;
   transition: transform .12s, box-shadow .12s, opacity .12s;
 }
+.banc-reserve.deborde .banc-piece { touch-action: pan-y; }
 .banc-piece p { margin: 0; }
 .banc-piece:active { cursor: grabbing; }
 .banc-piece.selectionnee {
