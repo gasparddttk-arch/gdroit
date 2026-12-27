@@ -994,8 +994,16 @@ async function execGroupe1(b, PORT, erreurs) {
     const apres = await rp.evaluate(() => ({ haut: document.querySelector('.banc-reserve').scrollTop, pleines: document.querySelectorAll('.banc-case.pleine').length }));
     assert(apres.haut > 20, `la réserve n'a pas défilé (scrollTop ${apres.haut})`);
     assert.equal(apres.pleines, 0, 'le défilement ne pose aucune pièce');
-    // Pièce tenue puis glissée jusqu'à la première case : elle s'y pose.
-    const cible = await rp.evaluate(() => { const pc = [...document.querySelectorAll('.banc-reserve .banc-piece')].find((x) => { const r = x.getBoundingClientRect(); const rr = document.querySelector('.banc-reserve').getBoundingClientRect(); return r.top >= rr.top && r.bottom <= rr.bottom; }).getBoundingClientRect(); const c = document.querySelector('.banc-case').getBoundingClientRect(); return { px: pc.left + pc.width / 2, py: pc.top + pc.height / 2, cx: c.left + c.width / 2, cy: c.top + c.height / 2 }; });
+    // Pièce tenue puis glissée jusqu'à la première case : elle s'y pose. On prend la pièce la plus visible,
+    // touchée au milieu de sa partie visible (une pièce longue peut dépasser la hauteur de la réserve).
+    await rp.evaluate(() => { document.querySelector('.banc-reserve').scrollTop = 0; });
+    await rp.waitForTimeout(150);
+    const cible = await rp.evaluate(() => {
+      const rr = document.querySelector('.banc-reserve').getBoundingClientRect();
+      const vis = [...document.querySelectorAll('.banc-reserve .banc-piece')].map((x) => { const r = x.getBoundingClientRect(); const t = Math.max(r.top, rr.top), bo = Math.min(r.bottom, rr.bottom); return { r, t, bo, h: bo - t }; }).sort((u, v) => v.h - u.h)[0];
+      const c = document.querySelector('.banc-case').getBoundingClientRect();
+      return { px: vis.r.left + vis.r.width / 2, py: (vis.t + vis.bo) / 2, cx: c.left + c.width / 2, cy: c.top + c.height / 2 };
+    });
     await toucher('touchStart', cible.px, cible.py);
     await rp.waitForTimeout(260);
     for (let i = 1; i <= 10; i++) await toucher('touchMove', cible.px + (cible.cx - cible.px) * i / 10, cible.py + (cible.cy - cible.py) * i / 10);
