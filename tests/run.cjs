@@ -969,6 +969,51 @@ async function execGroupe1(b, PORT, erreurs) {
     log('banc cases basses ok');
   }
 
+  if (matchSeul('reserve defile')) {
+    // La réserve du puzzle déborde sur iPhone : au doigt, un geste vertical rapide la fait défiler,
+    // et une pièce tenue un court instant se glisse toujours jusqu'à sa case.
+    const rc = await b.newContext({ ...devices['iPhone 13'], serviceWorkers: 'block' });
+    const rp = await rc.newPage(); rp.on('pageerror', (x) => erreurs.push(x.message));
+    await rp.goto(`${URLB}?test&matiere=admin&equipe=1`); await rp.waitForSelector('.tribune');
+    let deborde = false;
+    for (let essai = 0; essai < 8 && !deborde; essai++) {
+      await rp.evaluate(() => { const ix = window.__app.ix; const r = window.__app.tirerRound(ix, 'puzzle', ix.zones.map((z) => z.id), [], Math.random, new Set()); window.__app.lancer({ type: 'express', titre: 'Puzzle', rounds: [r] }); });
+      await rp.waitForSelector('.ecran.puzzle .banc-composant');
+      await rp.waitForTimeout(150);
+      deborde = await rp.evaluate(() => document.querySelector('.banc-reserve').classList.contains('deborde'));
+    }
+    assert(deborde, 'la réserve devrait déborder sur iPhone 13');
+    const cdp = await rc.newCDPSession(rp);
+    const toucher = (type, x, y) => cdp.send('Input.dispatchTouchEvent', { type, touchPoints: type === 'touchEnd' ? [] : [{ x, y }] });
+    const zone = await rp.evaluate(() => { const r = document.querySelector('.banc-reserve').getBoundingClientRect(); const pc = document.querySelector('.banc-reserve .banc-piece').getBoundingClientRect(); return { x: pc.left + pc.width / 2, bas: r.bottom - 12, haut: r.top + 12 }; });
+    // Geste rapide vers le haut : la réserve défile, aucune case ne se remplit.
+    await toucher('touchStart', zone.x, zone.bas);
+    for (let i = 1; i <= 8; i++) await toucher('touchMove', zone.x, zone.bas - i * 12);
+    await toucher('touchEnd');
+    await rp.waitForTimeout(300);
+    const apres = await rp.evaluate(() => ({ haut: document.querySelector('.banc-reserve').scrollTop, pleines: document.querySelectorAll('.banc-case.pleine').length }));
+    assert(apres.haut > 20, `la réserve n'a pas défilé (scrollTop ${apres.haut})`);
+    assert.equal(apres.pleines, 0, 'le défilement ne pose aucune pièce');
+    // Pièce tenue puis glissée jusqu'à la première case : elle s'y pose. On prend la pièce la plus visible,
+    // touchée au milieu de sa partie visible (une pièce longue peut dépasser la hauteur de la réserve).
+    await rp.evaluate(() => { document.querySelector('.banc-reserve').scrollTop = 0; });
+    await rp.waitForTimeout(150);
+    const cible = await rp.evaluate(() => {
+      const rr = document.querySelector('.banc-reserve').getBoundingClientRect();
+      const vis = [...document.querySelectorAll('.banc-reserve .banc-piece')].map((x) => { const r = x.getBoundingClientRect(); const t = Math.max(r.top, rr.top), bo = Math.min(r.bottom, rr.bottom); return { r, t, bo, h: bo - t }; }).sort((u, v) => v.h - u.h)[0];
+      const c = document.querySelector('.banc-case').getBoundingClientRect();
+      return { px: vis.r.left + vis.r.width / 2, py: (vis.t + vis.bo) / 2, cx: c.left + c.width / 2, cy: c.top + c.height / 2 };
+    });
+    await toucher('touchStart', cible.px, cible.py);
+    await rp.waitForTimeout(260);
+    for (let i = 1; i <= 10; i++) await toucher('touchMove', cible.px + (cible.cx - cible.px) * i / 10, cible.py + (cible.cy - cible.py) * i / 10);
+    await toucher('touchEnd');
+    await rp.waitForTimeout(200);
+    assert.equal(await rp.locator('.banc-case.pleine').count(), 1, 'la pièce tenue puis glissée est posée');
+    await rc.close();
+    log('reserve defile ok');
+  }
+
   if (matchSeul('production')) {
     const { indexer, composerDefi, composerBoss, estProduction, creerRng, tirerRound, melange, typesIntro } = await import('../app/js/engine.js');
     const read = (f) => JSON.parse(fs.readFileSync('docs/' + f));
@@ -2442,6 +2487,45 @@ async function execGroupe2(b, PORT, erreurs) {
     }
     await l2e.close();
     log('L1 équipe 2 ok');
+  }
+
+  // 27. Premier vrai/faux : la séance s'ouvre sur une affirmation à trancher d'un geste, puis continue.
+  if (matchSeul('premier-vrai-faux')) {
+    const vc = await b.newContext({ ...devices['iPhone 13'], serviceWorkers: 'block' });
+    const v = await vc.newPage(); v.on('pageerror', (x) => erreurs.push(x.message));
+    v.on('console', (m) => { if (m.type() === 'error' && !/favicon/.test(m.text())) erreurs.push(m.text()); });
+    await v.goto(URLB + '?test&vraifaux'); await v.waitForSelector('.tribune');
+    await v.evaluate(() => window.__app.lancerDefi()); await v.waitForSelector('.vf-ouverture');
+    const ouv = await v.evaluate(() => ({ r: window.__app.etat().enCours.rounds, opts: [...document.querySelectorAll('.vf-ouverture .option')].map((o) => o.textContent), jokers: !!document.querySelector('.vf-ouverture .jokers') }));
+    assert.equal(ouv.r[0].type, 'vraifaux', 'la séance commence par le vrai/faux');
+    assert.equal(ouv.r[1].type, 'paires', 'puis le défi habituel');
+    assert.deepEqual(ouv.opts, ['Vrai', 'Faux']); assert.ok(!ouv.jokers, 'pas de joker sur une question à deux réponses');
+    assert.match(ouv.r[0].t, /^(L’arrêt|La décision) «\s.+\s» date de \d{4}\.$/);
+    // L'affirmation porte l'année réelle si elle est vraie, celle d'un autre arrêt sinon.
+    const ix = await v.evaluate((id) => { const a = window.__app.ix.parId.get(id); return { an: a.an, nf: !!a.nf }; }, ouv.r[0].id);
+    assert.equal(ouv.r[0].t.includes(String(ix.an)), ouv.r[0].vrai, 'année cohérente avec la réponse'); assert.ok(!ix.nf);
+    await textePropre(v); await debordement(v, 'premier vrai/faux');
+    await v.locator('.vf-ouverture .option[data-ok="true"]').click();
+    await v.waitForSelector('.vf-ouverture .option.juste .option-w');
+    await v.locator('.scene .pied button').click();
+    await v.waitForSelector('.chip');
+    assert.equal(await v.evaluate(() => window.__app.etat().enCours.i), 1, 'la séance continue sur l’épreuve habituelle');
+    // Sans le paramètre, la séance démarre comme avant.
+    await v.goto(URLB + '?test'); await v.waitForSelector('.tribune');
+    await v.evaluate(() => window.__app.lancerDefi()); await v.waitForSelector('.chip');
+    assert.equal(await v.evaluate(() => window.__app.etat().enCours.rounds[0].type), 'paires');
+    await vc.close();
+    // Un nom d'arrêt qui contient une année (« Revirement de 2021 ») ne doit jamais sortir : il soufflerait la réponse.
+    const { indexer: indexerVf, vraiFauxOuverture: vfo } = await import('../app/js/engine.js');
+    for (const [f, eq] of [['oblig.json', 2], ['oblig1.json', 1], ['content.json', 1], ['admin2.json', 2]]) {
+      const ixv = indexerVf(JSON.parse(fs.readFileSync('docs/' + f)), eq);
+      const zs = ixv.zones.map((z) => z.id);
+      for (let k = 0; k < 300; k++) {
+        const q = vfo(ixv, zs);
+        assert.ok(q && !/\d{4}/.test(q.t.replace(/date de \d{4}\.$/, '')), `année soufflée par le nom : ${q && q.t}`);
+      }
+    }
+    log('premier-vrai-faux ok');
   }
 }
 

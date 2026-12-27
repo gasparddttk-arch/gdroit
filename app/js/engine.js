@@ -522,6 +522,29 @@ export function composerRevision(ix, zones, dus, rng = Math.random) {
   return types.map((t) => tirerRound(ix, t, zones, dus, rng, deja));
 }
 
+// Ouverture de séance : un « Vrai ou faux ? » sur l'année d'un arrêt du cours.
+// Le faux reprend l'année réelle d'un autre arrêt de la même matière : même phrase, même longueur.
+// Seules les matières à arrêts (L2) en ont une ; sinon null, et la séance démarre comme avant.
+export function vraiFauxOuverture(ix, zones, rng = Math.random) {
+  if (estL1(ix)) return null;
+  // Un nom qui contient déjà une année (« Revirement de 2021 ») soufflerait la réponse : écarté.
+  const arrets = (ix.arrets || []).filter((a) => a.an && a.ref && String(a.ref).includes(String(a.an)) && !a.nf && !/\d{4}/.test(a.court || ''));
+  const dans = arrets.filter(dansZones(zones));
+  const pool = dans.filter((a) => (a.imp || 0) >= 2).length ? dans.filter((a) => (a.imp || 0) >= 2) : dans;
+  for (const a of melange(pool, rng)) {
+    // Pas d'année qu'un homonyme rendrait vraie, ni trop proche ni trop lointaine pour rester plausible.
+    const prises = new Set(arrets.filter((x) => x.court === a.court).map((x) => x.an));
+    const autres = [...new Set(arrets.map((x) => x.an))].filter((an) => !prises.has(an) && Math.abs(an - a.an) >= 2 && Math.abs(an - a.an) <= 40);
+    if (!autres.length) continue;
+    const vrai = rng() < 0.5;
+    const an = vrai ? a.an : choix(autres, rng);
+    const apport = a.ap?.[zones.find((z) => a.ap?.[z])] || Object.values(a.ap || {})[0] || '';
+    const pourquoi = apport ? `${apport.replace(/[.\s]+$/, '')} (${a.ref}).` : `${a.ref}.`;
+    return { type: 'vraifaux', id: a.id, vrai, t: `${a.juge === 'CC' ? 'La décision' : 'L’arrêt'} «\u00a0${a.court}\u00a0» date de ${an}.`, pourquoi };
+  }
+  return null;
+}
+
 // Audience solennelle : les cinq modes, plus une épreuve au hasard.
 export function composerBoss(ix, zone, rng = Math.random) {
   if (estL1(ix)) return composerBossIntro(ix, zone, rng);
