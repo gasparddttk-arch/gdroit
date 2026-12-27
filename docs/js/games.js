@@ -37,7 +37,7 @@ function barreJokers(ctx, { recuser, indice, prolonger }) {
 
 // Question à choix. Après la réponse, la bonne proposition et la tienne s'expliquent seules ;
 // les autres gardent leur explication, à déplier d'un geste.
-export function qcm(zone, ctx, { question, options, pourquoiBon, indice, surtitre, avant, classe = '', dossier = false, frappe = false, sousQuestion = null }) {
+export function qcm(zone, ctx, { question, options, pourquoiBon, indice, surtitre, avant, classe = '', dossier = false, frappe = false, sousQuestion = null, sansJokers = false }) {
   return new Promise((fini) => {
     let repondu = false;
     const ecran = h('div', { class: `ecran qcm ${classe}` });
@@ -83,7 +83,7 @@ export function qcm(zone, ctx, { question, options, pourquoiBon, indice, surtitr
         setTimeout(() => conclure(o), duree(300));
       } else conclure(o);
     }
-    const jokers = barreJokers(ctx, {
+    const jokers = sansJokers ? null : barreJokers(ctx, {
       recuser: () => {
         const faux = options.filter((o) => !o.ok && !o.el.classList.contains('retire'));
         if (faux.length > 1) { const f = faux[Math.floor(Math.random() * faux.length)]; f.el.classList.add('retire'); f.el.disabled = true; }
@@ -488,7 +488,15 @@ export async function jouerArchitecte(zone, ctx, round, ix) {
   ctx.fin({ score, parfait: ok });
 }
 
-export const JEUX = { paires: jouerPaires, puzzle: jouerPuzzle, juge: jouerJuge, plan: jouerPlan, architecte: jouerArchitecte, qualif: jouerPaires, formule: jouerFormule };
+// Ouverture de séance : une affirmation, deux gros boutons, la correction en une phrase.
+export async function jouerVraiFaux(zone, ctx, r) {
+  const res = await qcm(zone, ctx, { surtitre: 'Vrai ou faux ?', question: r.t, sansJokers: true,
+    options: [{ t: 'Vrai', ok: r.vrai }, { t: 'Faux', ok: !r.vrai }], pourquoiBon: r.pourquoi, classe: 'vf-ouverture' });
+  ctx.gain(res.ok ? 5 : 0);
+  ctx.fin({ score: res.ok ? 1 : 0, parfait: false });
+}
+
+export const JEUX = { vraifaux: jouerVraiFaux, paires: jouerPaires, puzzle: jouerPuzzle, juge: jouerJuge, plan: jouerPlan, architecte: jouerArchitecte, qualif: jouerPaires, formule: jouerFormule };
 export const NOMS_MODES = {
   formule: ['La formule', 'Lire la formule du juge, en déduire le squelette et le plan'],
   atelier: ['L’atelier du cas pratique', 'Construire sa copie : faits, problèmes, syllogismes, conseil'],

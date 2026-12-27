@@ -458,6 +458,14 @@ body:has(#onglets[hidden]) #app { padding-bottom: 0; }
 .option.faux.choisi .option-marque { background: var(--faux); color: #fff; box-shadow: none; }
 [data-theme='palais'] .option.faux.choisi .option-marque { color: #3A0A05; }
 .option.juste.choisi { animation: reussite .34s ease-out; }
+.vf-ouverture .question { font-size: 27px; line-height: 1.18; margin-top: 14px; }
+.vf-ouverture .options:not(.repondu) { grid-template-columns: 1fr 1fr; gap: 12px; }
+.vf-ouverture .options:not(.repondu) .option { grid-template-columns: 1fr; place-items: center; min-height: 128px; font-family: var(--ui); font-size: 26px; font-weight: 700; animation: vf-pose var(--t-moyen) var(--ressort) both; }
+.vf-ouverture .options:not(.repondu) .option + .option { animation-delay: 70ms; }
+.vf-ouverture .options:not(.repondu) .option-marque { display: none; }
+.vf-ouverture .options:not(.repondu) .option-t { grid-column: 1; }
+@keyframes vf-pose { from { opacity: 0; transform: translateY(18px) scale(.94); } }
+[data-effets='leger'] .vf-ouverture .option { animation: none; }
 @keyframes reussite { 40% { transform: scale(1.015); } }
 .option.retire { display: none; }
 .pied { position: sticky; bottom: 0; z-index: 6; margin: auto -16px 0; padding: 14px 16px calc(12px + var(--bas-sur)); display: grid; gap: 8px; background: linear-gradient(180deg, transparent, var(--fond-bas) 34%); }
@@ -571,6 +579,7 @@ body:has(#onglets[hidden]) #app { padding-bottom: 0; }
   touch-action: none;
   transition: transform .12s, box-shadow .12s, opacity .12s;
 }
+.banc-reserve.deborde .banc-piece { touch-action: pan-y; }
 .banc-piece p { margin: 0; }
 .banc-piece:active { cursor: grabbing; }
 .banc-piece.selectionnee {
