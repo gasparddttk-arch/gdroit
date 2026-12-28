@@ -153,6 +153,28 @@
 12 | 3 | L'acquéreur d'un immeuble qui garde le bien peut réclamer... || l'excès de prix || tout le prix payé || le prix et les frais d'acte réunis
 12 | 3 | Le dolus bonus vient du droit... || romain || canonique || allemand
 12 | 3 | L'erreur sur la valeur peut annuler le contrat si elle résulte... || d'un dol || d'une négligence || d'un simple oubli
+13 | 1 | La violence porte atteinte à... || la liberté du consentement || l'exactitude du consentement || la capacité de contracter
+13 | 1 | La violence d'un tiers est-elle une cause de nullité ? || Oui, comme celle du cocontractant || Non, seul le cocontractant compte || Seulement si le cocontractant savait
+13 | 1 | Selon l'article 1140, la crainte porte sur un mal... || considérable || quelconque || irréparable
+13 | 2 | Le délai de l'action pour violence court... || du jour où elle a cessé || du jour du contrat || du jour de la première menace
+13 | 2 | Menacer d'un procès est, en principe... || licite || une violence || un dol
+13 | 2 | La menace d'une voie de droit devient une violence si elle est... || détournée de son but || exercée par un avocat || formulée par écrit
+13 | 2 | L'abus de dépendance est prévu à l'article... || 1143 || 1141 || 1171
+13 | 3 | L'abus de dépendance suppose aussi un avantage... || manifestement excessif || simplement réel || de nature patrimoniale
+13 | 3 | Avant 2016, la contrainte économique se rattachait à... || la violence || la lésion || l'erreur
+13 | 3 | Selon Kannas, la dépendance économique, à elle seule... || ne suffit pas || suffit toujours || rend le contrat inexistant
+13 | 3 | La lésion est-elle une cause générale de nullité ? || Non, sauf texte contraire || Oui, au-delà des sept douzièmes || Oui, si elle dépasse la moitié
+14 | 1 | Les trois conditions de validité de l'article 1128 ? || Consentement, capacité, contenu || Consentement, objet, cause || Capacité, forme, publicité
+14 | 1 | Peut-on déroger à l'ordre public par une clause ? || Non || Oui, si les deux parties le veulent || Oui, entre professionnels
+14 | 1 | L'article 6 du Code civil vise l'ordre public et... || les bonnes mœurs || la bonne foi || l'équité
+14 | 2 | Un but illicite, ignoré d'une des parties, rend le contrat... || nul quand même || valable || nul pour la seule partie qui savait
+14 | 2 | La gestation pour autrui est interdite par l'article... || 16-7 || 16-3 || 1128
+14 | 2 | En 1991, la nullité de la maternité pour autrui est affirmée par... || l'Assemblée plénière || la 1re chambre civile || le Conseil d'État
+14 | 2 | Depuis 1999, la libéralité liée à une relation adultère est... || valable || nulle pour cause immorale || réductible de moitié
+14 | 2 | Le courtage matrimonial conclu par une personne mariée est... || valable || nul pour cause illicite || nul pour atteinte aux bonnes mœurs
+14 | 3 | Selon Our Body, l'ordre public s'applique à un contrat conclu... || avant le texte qui l'exprime || après la loi nouvelle seulement || dans un autre État membre
+14 | 3 | Selon Gleeden, qui peut faire sanctionner l'infidélité ? || Le conjoint seul || Toute association familiale || Le ministère public
+14 | 3 | Une clause de bail qui interdit d'héberger ses proches est... || sans effet || valable || réduite par le juge
 
 15 | 1 | En droit commun, la prestation doit être... || déterminée ou déterminable || fixée par le juge || payée d'avance
 15 | 1 | Dans la vente, le prix doit être... || déterminé ou déterminable dès la formation || fixé plus tard par le vendeur || laissé au juge

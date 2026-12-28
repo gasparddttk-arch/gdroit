@@ -159,6 +159,8 @@ function controlerObligations(ob, equipe) {
     for (const m of s.mauvais) if (!ob.defauts[m.code]) err2(`sujet ${s.id} : défaut ${m.code} inconnu`);
   }
   for (const q of ob.questions) if (q.faux.includes(q.bonne)) err2(`question en double : ${q.q}`);
+  // Chaque chambre du cours a ses questions rapides : sans elles, la séance ne tire que des dates d'arrêts.
+  for (const z of ob.zones) if (!z.travaux && ob.questions.filter((q) => q.zones.includes(z.id)).length < 5) err2(`chambre ${z.id} : moins de 5 questions rapides`);
   // Chaque question d'exercice doit pouvoir se résoudre sans se fier à la longueur des réponses.
   const statsO = (nom, opts, seuil) => {
     const places = opts.map((o) => [...o].sort((a, b) => b.t.length - a.t.length).findIndex((x) => x.ok));
