@@ -23,8 +23,15 @@ let file = [];
 try { file = JSON.parse(lire(CLE)) || []; } catch { file = []; }
 let minuteur = null; let envoi = false;
 
+// Un navigateur piloté (robot d'indexation, outil de test, capture d'écran) n'est pas un étudiant :
+// ses ouvertures faussaient le compte des visiteurs.
+export function automate() {
+  if (typeof navigator === 'undefined') return false;
+  return navigator.webdriver === true || /HeadlessChrome|Lighthouse|bot\b|crawler|spider|Googlebot|bingbot/i.test(navigator.userAgent || '');
+}
+
 export function noter(t, d = {}) {
-  if (modeTest()) return;
+  if (modeTest() || automate()) return;
   file.push({ t, d, q: new Date().toISOString() });
   if (file.length > 150) file = file.slice(-150);
   ecrire(CLE, JSON.stringify(file));
