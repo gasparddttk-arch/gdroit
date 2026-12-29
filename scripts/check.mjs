@@ -161,6 +161,9 @@ function controlerObligations(ob, equipe) {
   for (const q of ob.questions) if (q.faux.includes(q.bonne)) err2(`question en double : ${q.q}`);
   // Chaque chambre du cours a ses questions rapides : sans elles, la séance ne tire que des dates d'arrêts.
   for (const z of ob.zones) if (!z.travaux && ob.questions.filter((q) => q.zones.includes(z.id)).length < 5) err2(`chambre ${z.id} : moins de 5 questions rapides`);
+  // Chaque chambre du cours a au moins une fiche d'arrêt, sauf celles dont le cours n'appelle aucun arrêt sûr.
+  const sansArret = equipe === 1 ? [3, 6] : []; // Équipe 1 : le fondement du contrat et les classifications (relu le 29 décembre).
+  for (const z of ob.zones) if (!z.travaux && !sansArret.includes(z.id) && !ob.arrets.some((a) => a.zones.includes(z.id))) err2(`chambre ${z.id} : aucune fiche d'arrêt`);
   // Chaque question d'exercice doit pouvoir se résoudre sans se fier à la longueur des réponses.
   const statsO = (nom, opts, seuil) => {
     const places = opts.map((o) => [...o].sort((a, b) => b.t.length - a.t.length).findIndex((x) => x.ok));

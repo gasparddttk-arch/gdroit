@@ -326,6 +326,11 @@ f: Deux sociétés concluent un contrat d'adhésion. L'une invoque l'article 117
 q: Le droit commun des clauses abusives s'applique-t-il entre professionnels soumis au code de commerce ?
 s: Non. Éclairé par les travaux parlementaires de la loi de 2018, l'article 1171 ne vise que les contrats qui ne relèvent pas de l'article L. 442-6, I, 2°, du code de commerce.
 po: Le droit spécial écarte le droit commun. Solution réaffirmée en 2026 ; le juge doit même rechercher d'office si le droit commercial s'applique.
+# 18. La nullité
+=prixvil2016 | 18 | 3
+=hoguet2017 | 18 | 3
+=soustraitance2023 | 18 | 2
+
 @denaturation1872 | Contrôle de la dénaturation | Civ., 15 avr. 1872 | Cass. | 1872 | 2 | 19
 ap: Les juges du fond ne peuvent dénaturer les clauses claires et précises d'un contrat
 f: Une cour d'appel interprète une clause pourtant claire et en tire des obligations qu'elle ne contient pas.
