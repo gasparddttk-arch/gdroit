@@ -954,6 +954,31 @@ async function execGroupe1(b, PORT, erreurs) {
     log('suivi sans doublon ok');
   }
 
+  if (matchSeul('suivi sans robot')) {
+    // Les navigateurs pilotés (robots, outils de capture) comptaient comme de nouveaux visiteurs.
+    const rc = await b.newContext({ ...devices['iPhone 13'], serviceWorkers: 'block' });
+    const rp = await rc.newPage();
+    let envois = 0;
+    await rp.route(/supabase\.co/, (r) => { if (r.request().url().includes('noter_evenements')) envois++; return r.abort(); });
+    await rp.goto(URLB);
+    const essai = () => rp.evaluate(async () => { const m = await import('./js/suivi.js'); localStorage.setItem('gdroit-suivi', '[]'); m.noter('ouverture', { essai: 1 }); return JSON.parse(localStorage.getItem('gdroit-suivi') || '[]').length; });
+    assert.equal(await rp.evaluate(() => navigator.webdriver), true, 'Playwright se déclare piloté');
+    assert.equal(await essai(), 0, 'un navigateur piloté ne note rien');
+    await rp.waitForTimeout(4500);
+    assert.equal(envois, 0, 'aucun envoi depuis un navigateur piloté');
+    await rc.close();
+    // Un vrai téléphone, lui, note toujours ses étapes.
+    const hc = await b.newContext({ ...devices['iPhone 13'], serviceWorkers: 'block' });
+    await hc.addInitScript(() => { Object.defineProperty(Navigator.prototype, 'webdriver', { get: () => false }); });
+    const hp = await hc.newPage();
+    await hp.route(/supabase\.co/, (r) => r.abort());
+    await hp.goto(URLB);
+    const n = await hp.evaluate(async () => { const m = await import('./js/suivi.js'); localStorage.setItem('gdroit-suivi', '[]'); m.noter('ouverture', { essai: 1 }); return JSON.parse(localStorage.getItem('gdroit-suivi') || '[]').filter((e) => e.d && e.d.essai).length; });
+    assert.equal(n, 1, 'un téléphone ordinaire note son ouverture');
+    await hc.close();
+    log('suivi sans robot ok');
+  }
+
   if (matchSeul('banc cases basses')) {
     // Sur iPhone, « Déposer ici » passait sous le libellé : chaque case vide doublait de hauteur
     // et les pièces du puzzle restaient cachées sous « Vérifier ».
