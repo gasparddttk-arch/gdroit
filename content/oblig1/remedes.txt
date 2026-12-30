@@ -118,8 +118,8 @@ d: Demander l'interprétation favorable à l'assuré
 dx: Demander la nullité de toute la police || Une ambiguïté se résout par l'interprétation.
 dx: Accepter la lecture de l'assureur, rédacteur du texte || Il l'a proposé : le doute joue contre lui.
 r: Dans le doute, le contrat d'adhésion s'interprète contre celui qui l'a proposé.
-rx: Le doute profite toujours au créancier. || Il profite à l'adhérent, ici contre le proposant.
-rx: Le juge doit écarter toute clause ambiguë. || Il l'interprète.
+rx: Dans le doute, le contrat s'interprète toujours en faveur du créancier. || Il profite à l'adhérent, ici contre le proposant.
+rx: Le juge doit écarter toute clause ambiguë et la réputer non écrite, sans l'interpréter. || Il l'interprète.
 a: a1190, a1110
 
 =offre-retiree | 7
@@ -240,9 +240,9 @@ c: Un pompiste, lié à un pétrolier par un contrat d'approvisionnement exclusi
 d: Demander la nullité de la clause de restitution
 dx: Demander la résolution du contrat pour inexécution || Personne n'a manqué à ses obligations : c'est la clause elle-même qui pose problème.
 dx: Demander seulement un délai pour exécuter les travaux || Le délai laisse subsister une clause illicite.
-r: Disproportionnée à sa fonction, la clause freine la concurrence : elle est contraire à l'ordre public économique.
-rx: Une clause librement acceptée s'impose toujours. || La liberté contractuelle s'arrête à l'ordre public.
-rx: Seule l'Autorité de la concurrence peut écarter une clause. || Le juge civil prononce la nullité de la clause illicite.
+r: Disproportionnée, la clause entrave la concurrence et heurte l'ordre public économique.
+rx: Une clause librement acceptée par un commerçant s'impose toujours, même si elle lui coûte cher. || La liberté contractuelle s'arrête à l'ordre public.
+rx: Seule l'Autorité de la concurrence peut écarter une clause, le juge civil n'ayant aucun pouvoir. || Le juge civil prononce la nullité de la clause illicite.
 a: a1162, total1992
 
 =prix-abus | 15
@@ -254,8 +254,8 @@ d: Faire réputer non écrite la clause limitative
 dx: Demander la nullité de tout le contrat de transport || La sanction vise la clause, le contrat subsiste.
 dx: Accepter le remboursement du prix du transport || La clause vide l'obligation essentielle : elle tombe.
 r: La clause contredit la portée de l'obligation essentielle de livrer à temps.
-rx: Toute clause limitative est interdite. || Faurecia II : seule tombe celle qui vide l'obligation essentielle.
-rx: Le retard est un cas de force majeure. || Rien d'imprévisible ni d'irrésistible ici.
+rx: Toute clause limitative de responsabilité est interdite dans un contrat de transport. || Faurecia II : seule tombe celle qui vide l'obligation essentielle.
+rx: Le retard est un cas de force majeure, qui exonère le transporteur de toute indemnité. || Rien d'imprévisible ni d'irrésistible ici.
 a: a1170, chronopost, faurecia
 
 %clause-abusive | 17 | 1
@@ -263,9 +263,9 @@ c: Un consommateur découvre dans son contrat de téléphonie une clause qui int
 d: Faire réputer la clause non écrite
 dx: Demander la nullité de tout le contrat || Le contrat demeure, sans la clause.
 dx: Agir sur le fondement de l'article L. 442-1 du code de commerce || Ce texte vise les partenaires commerciaux.
-r: La clause crée, au détriment du consommateur, un déséquilibre significatif (art. L. 212-1 C. conso.).
-rx: La clause est valable puisqu'il l'a acceptée. || Le contrôle vise justement les clauses acceptées.
-rx: Seul le juge pénal peut écarter une clause. || Le juge civil la répute non écrite.
+r: La clause crée un déséquilibre significatif au détriment du consommateur.
+rx: La clause est valable puisqu'il l'a acceptée en signant le contrat de téléphonie. || Le contrôle vise justement les clauses acceptées.
+rx: Seul le juge pénal peut écarter une clause, et le consommateur doit d'abord porter plainte. || Le juge civil la répute non écrite.
 a: a212-1, a1171
 
 %restitutions | 18 | 1
@@ -273,7 +273,7 @@ c: Une vente de tableau est annulée pour dol de l'acheteur, qui a entre-temps a
 d: Obtenir la restitution du tableau, avec une indemnité pour sa dégradation
 dx: Garder le prix et laisser le tableau à l'acheteur || L'annulation impose les restitutions réciproques.
 dx: Demander des dommages et intérêts seulement, sans restitution || Le contrat annulé est censé n'avoir jamais existé : on remet les choses en l'état.
-r: Le contrat annulé est censé n'avoir jamais existé : chacun restitue ce qu'il a reçu, en tenant compte des dégradations.
-rx: La nullité ne vaut que pour l'avenir. || C'est la résiliation, pas la nullité.
-rx: L'acheteur fautif garde le tableau. || Sa mauvaise foi aggrave au contraire ses obligations de restitution.
+r: Le contrat annulé est effacé : chacun rend ce qu'il a reçu, dégradations comprises.
+rx: La nullité ne vaut que pour l'avenir : rien de ce qui a déjà été exécuté n'est restitué. || C'est la résiliation, pas la nullité.
+rx: L'acheteur fautif garde le tableau, et le vendeur doit se contenter du prix qu'il a reçu. || Sa mauvaise foi aggrave au contraire ses obligations de restitution.
 a: a1178, a1352
