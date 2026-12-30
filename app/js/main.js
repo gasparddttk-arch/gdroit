@@ -9,11 +9,11 @@ import { jouerHebdo, roundsHebdo, articleCourant, suiviHebdo, presentation as pr
 import { jouerEval, roundsEval, suiviEval, progressionEval, evalOuverte, QUESTIONS, THEMES as THEMES_EVAL, NIVEAUX_EVAL, GALOP_ADMIN, GALOP_DEBUT, GALOP_FIN } from './eval-oblig.js';
 import { son, reveillerAudio, surveillerAudio, appliquerSession, vibrer, rendreSon, NOMS_SONS } from './sons.js';
 import { remplacerEtat, choisirAnnee, ajouterSemaine, gagnerAppel, erreursOuvertes, carnetVisible, changerEquipe,
-  SCEAU_REUSSITE, SCEAU_FICHES, PRIME_MAITRISE, etat, M, charger, sauver, jour, lundi, rang, rangGeneral, verifierSerie, validerJour, relever, prixForclusion, noter, niveau, aRevoir, aRattraper,
+  SCEAU_REUSSITE, SCEAU_FICHES, PRIME_MAITRISE, etat, M, charger, sauver, jour, lundi, rang, rangGeneral, verifierSerie, validerJour, relever, prixForclusion, noter, niveau, aRevoir, aRattraper, chambresFragiles,
   zonesOuvertes, zonesDuJour, ouvrirSuivante, ouvrirApres, evaluerTrophees, BOUTIQUE, THEMES, INSIGNES, DECORS, TROPHEES, TITRES_CARTE, fixerDecalage, rembourse,
   MATIERES, matiereDe, RANGS_GENERAL, PLAFOND_JOUR, PIECES_EPREUVE, PRIX_DUNK, gainsDuJour, crediter, sauverMaintenant
 } from './state.js';
-import { indexer, questionsDunk, composerDefi, composerBoss, composerRevision, tirerRound, jumeaux, melange, typesIntro, roundPlan, tirerAtelier, roundsArrets, vraiFauxOuverture } from './engine.js';
+import { indexer, questionsDunk, composerDefi, composerBoss, composerRevision, tirerRound, jumeaux, melange, typesIntro, roundPlan, tirerAtelier, roundsArrets, vraiFauxOuverture, composerFragile, typesFragile } from './engine.js';
 import { JEUX, NOMS_MODES, NOMS_MODES_OBLIG, NOMS_MODES_INTRO, NOMS_MODES_CONSTIT, continuer, qcm } from './games.js';
 import { jouerPouvoirs, jouerNuancier, jouerPlume } from './jeux-constit.js';
 import { jouerAtelier } from './atelier.js';
@@ -894,9 +894,29 @@ function lancerExamen(i) {
   const tirer = (t) => (['flash', 'plaide', 'trous', 'express', 'syllogisme', 'casnu'].includes(t) ? roundExamen(ix, t, zones, dus, deja) || tirerRound(ix, estL1() ? 'memory' : estOblig() ? 'cas' : 'puzzle', zones, dus, Math.random, deja) : tirerBase(t));
   lancer({ type: n.partiel ? 'partiel' : 'examen', long: i >= 2, titre: `Vers l’examen : ${n.nom.toLowerCase()}`, rounds: types.map(tirer) });
 }
+// Chambres fragiles : les chambres où l'étudiant se trompe le plus, d'après ses fiches (L2 seulement).
+const nomChambre = (z) => ix.zones.find((x) => x.id === z)?.titre || `Chambre ${z}`;
+const mesFragiles = () => (estL1() ? [] : chambresFragiles(ix, zonesCours()).filter((c) => typesFragile(ix, c.zone).length));
+function lancerFragile(z) {
+  const ratees = chambresFragiles(ix, [z], { min: 0, seuil: 2 })[0]?.ids || [];
+  const dus = [...ratees, ...aRevoir(ix, [z]).filter((id) => !ratees.includes(id))];
+  const rounds = composerFragile(ix, z, dus);
+  if (!rounds) { toast('Rien à revoir dans cette chambre pour l’instant.'); return; }
+  lancer({ type: 'examen', titre: `Chambre fragile : ${nomChambre(z)}`, rounds });
+}
+function blocFragiles() {
+  const liste = mesFragiles();
+  if (!liste.length) return null;
+  return h('section', { class: 'fragiles' }, h('h2', {}, 'Mes chambres fragiles'),
+    h('p', { class: 'page-sous' }, 'Là où tu te trompes le plus. Quatre épreuves dans la chambre, tes fiches ratées d’abord.'),
+    h('ul', { class: 'cmt-arrets' }, liste.map((c) => h('li', {}, h('button', { class: 'cmt-arret', 'data-fragile': c.zone, onClick: () => lancerFragile(c.zone) },
+      h('span', { class: 'cmt-arret-txt' }, h('b', {}, nomChambre(c.zone)), h('small', {}, `${c.ok} sur ${c.ok + c.ko} réussies`)),
+      h('span', { class: 'fragile-taux' }, `${Math.round(c.taux * 100)} %`))))));
+}
 function ecranExamen() {
   montrer(barreHaut(), retourPalais(), h('section', { class: 'role' }, h('h1', {}, 'Vers l’examen'),
     h('p', { class: 'page-sous' }, 'Quand tu as envie de te tester. Plus le niveau monte, plus ça se corse.'),
+    blocFragiles(),
     NIVEAUX_EXAMEN.map((n, i) => ligneEntree(`niveau-${i + 1}`, 'balance', n.nom, (estL1() && n.txtIntro) || n.txt, () => lancerExamen(i), i * 2.2))));
 }
 
@@ -1197,7 +1217,9 @@ function bilanPartiel(S) {
     lignes.length ? h('ul', {}, lignes.map(([z, c]) => {
       const p = Math.round((c.ok / (c.ok + c.ko || 1)) * 100);
       const nom = ix.zones.find((x) => x.id === z)?.titre || `Chambre ${z}`;
-      return h('li', { class: p >= 70 ? 'solide' : p >= 40 ? 'moyen' : 'fragile' }, h('span', {}, nom), h('b', {}, `${p} %`), h('i', { style: `--p:${p}%` }));
+      const revoir = p < 70 && !estL1() && typesFragile(ix, z).length
+        ? h('button', { class: 'bouton-lien', 'data-revoir-chambre': z, onClick: () => lancerFragile(z) }, 'Revoir cette chambre') : null;
+      return h('li', { class: p >= 70 ? 'solide' : p >= 40 ? 'moyen' : 'fragile' }, h('span', {}, nom), h('b', {}, `${p} %`), h('i', { style: `--p:${p}%` }), revoir);
     })) : h('p', { class: 'res-texte' }, 'Pas assez de réponses pour un bilan.'),
     h('p', { class: 'res-texte discret' }, 'Un repère pour savoir où travailler, pas une note.'));
 }
@@ -2991,7 +3013,7 @@ async function demarrer() {
   else matieres();
   if (rembourse) toast(`Anciennes tenues retirées : ${fmt(rembourse)} jetons remboursés.`);
   if (evenement?.type === 'sursis') toast(`${pluriel(evenement.n, 'sursis', 'sursis')} utilisé${evenement.n > 1 ? 's' : ''} : ta série est sauve.`);
-  if (modeTest()) window.__app = { etat: () => etat, chouette, TENUES, reagir, resultats, get ix() { return ix; }, aller, ouvrirMatiere, matieres, lancerDefi, releverDefi, sauver, rendreSon, NOMS_SONS, appliquerTheme, guideInstallation, lancer, tirerRound, aRattraper, lancerRevisionJour, composerRevision, monClassement, cartePodium, lundi, jour, accueil, ficheCompte, coucou };
+  if (modeTest()) window.__app = { etat: () => etat, chouette, TENUES, reagir, resultats, get ix() { return ix; }, aller, ouvrirMatiere, matieres, lancerDefi, releverDefi, sauver, rendreSon, NOMS_SONS, appliquerTheme, guideInstallation, lancer, tirerRound, aRattraper, lancerRevisionJour, composerRevision, lancerFragile, monClassement, cartePodium, lundi, jour, accueil, ficheCompte, coucou };
   setTimeout(surveillerFluidite, 1200);
   precharger();
 
