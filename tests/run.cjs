@@ -2004,6 +2004,7 @@ async function execGroupe1(b, PORT, erreurs) {
     await p.tap('[data-fragile="2"]'); await p.waitForSelector('.quitter');
     const n = await p.evaluate(() => window.__app.etat().oblig.enCours.rounds.length);
     assert.equal(n, 4, 'séance de quatre épreuves');
+    assert.equal(await p.evaluate(() => window.__app.etat().oblig.enCours.fragile), true, 'la séance est marquée fragile pour le suivi');
     assert.deepEqual(await dansChambre(2), [true, true, true, true], 'toutes les épreuves dans la chambre fragile');
     await p.waitForSelector('.palais-portes', { state: 'detached' });
     await jouer(p, { auHasard: true }); await p.waitForSelector('.resultats');

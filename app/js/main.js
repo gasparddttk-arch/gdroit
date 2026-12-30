@@ -902,7 +902,7 @@ function lancerFragile(z) {
   const dus = [...ratees, ...aRevoir(ix, [z]).filter((id) => !ratees.includes(id))];
   const rounds = composerFragile(ix, z, dus);
   if (!rounds) { toast('Rien à revoir dans cette chambre pour l’instant.'); return; }
-  lancer({ type: 'examen', titre: `Chambre fragile : ${nomChambre(z)}`, rounds });
+  lancer({ type: 'examen', fragile: true, titre: `Chambre fragile : ${nomChambre(z)}`, rounds });
 }
 function blocFragiles() {
   const liste = mesFragiles();
@@ -1024,16 +1024,16 @@ function lancerMode(m, genre = null) {
 
 // SÉANCE ------------------------------------------------------------------------
 const DUREE_PARTIEL = 20 * 60000;
-function lancer({ rounds, titre, type, zone, reprise, mode, genre = null, long = false, defiAmi = null }) {
+function lancer({ rounds, titre, type, zone, reprise, mode, genre = null, long = false, defiAmi = null, fragile = false }) {
   if (document.querySelector('.palais-portes')) return;
   rappelMasque = false;
   const vis = estVisiteur();
   const S = reprise
     ? { ...reprise, rounds: JSON.parse(JSON.stringify(reprise.rounds)), touches: new Map(reprise.touches), nettoyer: [], visiteur: reprise.visiteur ?? vis }
-    : { rounds, titre, type, zone, mode, genre, long, defiAmi, i: 0, xp: 0, jetons: 0, combo: 0, comboMax: 0, vies: type === 'boss' ? 3 : null, scores: [], touches: new Map(), nettoyer: [], parfaites: 0, visiteur: vis };
+    : { rounds, titre, type, zone, mode, genre, long, defiAmi, ...(fragile ? { fragile: true } : {}), i: 0, xp: 0, jetons: 0, combo: 0, comboMax: 0, vies: type === 'boss' ? 3 : null, scores: [], touches: new Map(), nettoyer: [], parfaites: 0, visiteur: vis };
   ({ type, titre, zone } = S);
   if (!reprise) S.partsAvant = partsZones();
-  if (!reprise) { S.debut = Date.now(); suivre('seance_debut', { seance: type, mode: mode || null, n: S.rounds.length, matiere: etat.matiere, premiere: !etat.stats.seances, ...(vis ? { visiteur: true } : {}) }); }
+  if (!reprise) { S.debut = Date.now(); suivre('seance_debut', { seance: type, mode: mode || null, n: S.rounds.length, matiere: etat.matiere, premiere: !etat.stats.seances, ...(S.fragile ? { fragile: true } : {}), ...(vis ? { visiteur: true } : {}) }); }
   // Copie intacte des épreuves : c'est elle qui sert à reprendre après une coupure.
   const copie = JSON.stringify(S.rounds);
   function memoriser() {
@@ -1070,7 +1070,7 @@ function lancer({ rounds, titre, type, zone, reprise, mode, genre = null, long =
       h('p', {}, 'Quitter maintenant ? Cette séance ne comptera pas pour ta série.'),
       h('div', { class: 'boite-actions' },
         h('button', { class: 'bouton-lien sombre', onClick: () => voile.remove() }, 'Continuer la séance'),
-        h('button', { class: 'bouton-or', onClick: () => { voile.remove(); suivre('seance_quitte', { seance: S.type, i: S.i + 1, epreuve: S.rounds[S.i]?.type, matiere: etat.matiere, duree: S.debut ? Math.round((Date.now() - S.debut) / 1000) : null }); S.nettoyer.forEach((f) => f()); M().enCours = null; sauver(); animerPalais = true; fixerSens('arriere'); if (estVisiteur()) matieres(); else aller('palais'); } }, 'Quitter'))));
+        h('button', { class: 'bouton-or', onClick: () => { voile.remove(); suivre('seance_quitte', { seance: S.type, ...(S.fragile ? { fragile: true } : {}), i: S.i + 1, epreuve: S.rounds[S.i]?.type, matiere: etat.matiere, duree: S.debut ? Math.round((Date.now() - S.debut) / 1000) : null }); S.nettoyer.forEach((f) => f()); M().enCours = null; sauver(); animerPalais = true; fixerSens('arriere'); if (estVisiteur()) matieres(); else aller('palais'); } }, 'Quitter'))));
     document.body.append(voile);
   }
 
@@ -1271,7 +1271,7 @@ function resultats(S, reussi) {
   if (S.type === 'decouverte') M().decouverte = (M().decouverte || 0) + 1;
   const vis = Boolean(S.visiteur);
   if (vis) { etat.decouverteFaite = true; }
-  suivre('seance_fin', { seance: S.type, matiere: etat.matiere, score: Math.round(moyenne * 100) / 100, n: S.rounds.length, duree: S.debut ? Math.round((Date.now() - S.debut) / 1000) : null, premiere: !etat.stats.seances });
+  suivre('seance_fin', { seance: S.type, ...(S.fragile ? { fragile: true } : {}), matiere: etat.matiere, score: Math.round(moyenne * 100) / 100, n: S.rounds.length, duree: S.debut ? Math.round((Date.now() - S.debut) / 1000) : null, premiere: !etat.stats.seances });
   etat.stats.seances++;
   etat.chouette.seance = jour();
   etat.stats.comboMax = Math.max(etat.stats.comboMax, S.comboMax);
