@@ -6,7 +6,7 @@
 1 | 1 | Comment appelle-t-on l'obligation vue du côté du débiteur ? || La dette || La créance || La sûreté
 1 | 1 | Le droit de créance est un droit... || personnel || réel || extrapatrimonial
 1 | 2 | L'obligation de résultat engage le débiteur... || si le résultat promis n'est pas atteint || seulement en cas de faute prouvée || jamais sans mise en demeure
-1 | 2 | L'obligation de moyens oblige à... || tout mettre en œuvre pour atteindre le but || atteindre le but promis, quoi qu'il arrive || garantir le résultat, sauf force majeure
+1 | 2 | L'obligation de moyens oblige à... || tout mettre en œuvre pour atteindre le but || atteindre le but promis, quoi qu'il arrive || garantir le résultat promis, sauf force majeure
 1 | 2 | Qui a dit : « qui dit contractuel dit juste » ? || Alfred Fouillée || Henri Lacordaire || Jean Carbonnier
 1 | 2 | Les trois principes de l'autonomie de la volonté ? || Liberté, force obligatoire, effet relatif || Égalité, liberté, sécurité juridique || Offre, acceptation, cause du contrat
 1 | 3 | Le prêt à intérêt, formé par la remise des fonds, est... || unilatéral et à titre onéreux || synallagmatique et à titre gratuit || réel et à titre gratuit
@@ -14,14 +14,14 @@
 1 | 2 | La donation avec charge reste un contrat... || à titre gratuit || à titre onéreux || à titre aléatoire
 2 | 1 | Par principe, la rupture des pourparlers est... || libre || interdite || toujours fautive
 2 | 1 | Quelle responsabilité joue pour une faute dans les pourparlers ? || Extracontractuelle || Contractuelle || Pénale
-2 | 2 | Le devoir d'information est-il d'ordre public ? || Oui, on ne peut ni le limiter ni l'exclure || Non, une clause peut toujours l'écarter || Seulement entre deux professionnels
+2 | 2 | Le devoir d'information est-il d'ordre public ? || Oui, on ne peut ni le limiter ni l'exclure || Non, une clause du contrat peut toujours l'écarter || Seulement entre deux professionnels
 2 | 2 | Qui prouve qu'une information était due ? || Celui qui s'en prévaut || Celui qui devait la donner || Le notaire
 2 | 2 | La violation d'une clause de confidentialité engage une responsabilité... || contractuelle || délictuelle || pénale uniquement
 2 | 3 | Le lien direct avec le contrat et le caractère déterminant sont... || cumulatifs || alternatifs || indifférents
 2 | 3 | Qu'exclut l'article 1112 al. 2 de la réparation ? || Les avantages attendus et la perte de chance || Les frais engagés pour la négociation || Le coût des études préalables réalisées
 3 | 1 | Les deux caractères de l'offre ? || Précise et ferme || Écrite et datée || Motivée et notariée
 3 | 1 | Le contrat est conclu quand... || l'acceptation parvient à l'offrant || l'acceptation est envoyée par son auteur || le prix a été entièrement payé
-3 | 1 | Le code emploie-t-il encore le mot pollicitation ? || Non, il parle d'offre || Oui, à l'article 1114 || Oui, pour le public
+3 | 1 | Le code emploie-t-il encore le mot pollicitation ? || Non, il parle d'offre || Oui, à l'article 1114 || Oui, pour l'offre au public
 3 | 2 | Quelle théorie retient le code pour la formation du contrat ? || La réception || L'émission || La déclaration
 3 | 2 | Une offre à personne indéterminée est-elle une offre ? || Oui, si elle est précise et ferme || Non, elle n'est qu'une publicité || Seulement si elle est écrite et datée
 3 | 2 | Une annonce pour trouver une nounou est plutôt... || une invitation à négocier || une offre ferme, car elle est précise || une promesse unilatérale d'embauche
@@ -58,25 +58,25 @@
 7 | 1 | Le contenu du contrat doit être... || licite et certain || juste et équilibré || écrit et daté
 7 | 2 | Une prestation peut-elle être future ? || Oui || Non, jamais || Seulement pour les immeubles
 7 | 2 | La chose future est-elle toujours admise ? || Non, le pacte sur succession future est interdit || Oui, sans aucune exception dans le code || Non, elle est interdite dans tous les contrats
-7 | 2 | L'ordre public économique peut-il imposer des choses ? || Oui, pas seulement interdire || Non, il ne fait qu'interdire || Il n'existe plus
+7 | 2 | L'ordre public économique peut-il imposer des choses ? || Oui, pas seulement interdire || Non, il se borne toujours à interdire || Il n'existe plus
 7 | 2 | L'impossibilité qui annule la prestation est... || objective : personne ne peut la faire || subjective : le débiteur seul ne peut pas || future et incertaine
-7 | 3 | Les bonnes mœurs figurent-elles à l'article 1162 ? || Non, le texte vise l'ordre public || Oui, à côté de l'ordre public || Oui, à l'alinéa 2 du texte
+7 | 3 | Les bonnes mœurs figurent-elles à l'article 1162 ? || Non, le texte vise l'ordre public || Oui, juste à côté de l'ordre public || Oui, à l'alinéa 2 du texte
 7 | 3 | La détermination de l'objet concerne-t-elle sa qualité ? || Non, l'article 1166 règle la qualité || Oui, à peine de nullité du contrat || Seulement pour les ventes d'immeubles
 7 | 3 | Le prix unilatéral du contrat-cadre doit être... || prévu par le contrat || accepté à chaque commande || validé par le juge
 8 | 1 | La sanction qui fait disparaître le contrat pour inexécution ? || La résolution || La nullité || La caducité
-8 | 1 | Refuser d'exécuter parce que l'autre n'exécute pas s'appelle... || l'exception d'inexécution || la résolution unilatérale || la compensation légale
+8 | 1 | Refuser d'exécuter parce que l'autre n'exécute pas s'appelle... || l'exception d'inexécution || la résolution par notification || la compensation légale
 8 | 2 | La force majeure suppose un événement... || imprévisible et irrésistible || simplement difficile à surmonter || prévu par une clause du contrat
-8 | 2 | La clause pénale peut-elle être révisée ? || Oui, si elle est manifestement excessive ou dérisoire || Non, jamais : elle tient lieu de loi aux parties || Seulement à la baisse, si elle est excessive
+8 | 2 | La clause pénale peut-elle être révisée ? || Oui, si elle est manifestement excessive ou dérisoire || Non, jamais : elle tient lieu de loi aux parties || Seulement à la baisse, si elle est manifestement excessive
 8 | 2 | Le débiteur répond en principe... || des dommages prévisibles || de tous les dommages || des seuls dommages corporels
 8 | 3 | Quelle faute écarte la limite du dommage prévisible ? || La faute lourde ou dolosive || La faute légère || La faute inexcusable de la victime
 8 | 3 | L'exécution forcée est écartée si... || elle est impossible ou manifestement disproportionnée || elle coûte cher au débiteur, même sans disproportion || le créancier a déjà mis le débiteur en demeure
 8 | 3 | Quel arrêt a longtemps interdit au juge de réviser le contrat ? || Canal de Craponne || Chronopost || Tocqueville
-9 | 1 | Les trois conditions de la responsabilité ? || Un fait générateur, un dommage, un lien de causalité || Une faute, un contrat et une décision du juge || Un dommage, une assurance et une plainte déposée
+9 | 1 | Les trois conditions de la responsabilité ? || Un fait générateur, un dommage, un lien de causalité || Une faute, un contrat et une décision du juge || Un dommage, une assurance et une plainte pénale déposée
 9 | 1 | Quel texte pose la responsabilité pour faute ? || L'article 1240 || L'article 1103 || L'article 1231-1
 9 | 2 | Le gardien est celui qui a... || l'usage, la direction et le contrôle || la propriété de la chose, même sans la détenir || l'assurance qui couvre la chose
 9 | 2 | Quelle responsabilité pour un dommage né d'un contrat ? || Contractuelle || Extracontractuelle || Pénale
-9 | 2 | Les parents s'exonèrent par... || la force majeure ou la faute de la victime || la preuve d'une bonne éducation || l'absence de faute de l'enfant
-9 | 2 | Le préposé dans sa mission est-il responsable envers le tiers ? || Non, sauf infraction intentionnelle || Oui, comme tout auteur d'une faute || Oui, solidairement avec l'employeur
+9 | 2 | Les parents s'exonèrent par... || la force majeure ou la faute de la victime || la preuve qu'ils ont bien surveillé l'enfant || l'absence de faute de l'enfant
+9 | 2 | Le préposé dans sa mission est-il responsable envers le tiers ? || Non, sauf infraction intentionnelle || Oui, comme tout auteur d'une faute || Oui, toujours, solidairement avec l'employeur
 9 | 3 | Quel arrêt a ouvert la responsabilité du fait d'autrui hors des cas du code ? || Blieck || Teffaine || Franck
 9 | 3 | Qui répond du produit défectueux ? || Le producteur || Le seul vendeur final || L'assureur de la victime
 9 | 3 | Quelle ancienne numérotation correspond à l'article 1240 ? || L'article 1382 || L'article 1134 || L'article 1147
@@ -84,14 +84,14 @@
 10 | 1 | La nullité qui protège l'intérêt général est... || absolue || relative || partielle
 10 | 1 | Le contrat annulé est censé... || n'avoir jamais existé || prendre fin pour l'avenir || être suspendu
 10 | 1 | La nullité relative peut être demandée par... || la seule partie protégée || toute personne intéressée || le ministère public seul
-10 | 2 | La confirmation peut couvrir... || la nullité relative || la nullité absolue || toutes les nullités
+10 | 2 | La confirmation peut couvrir... || la nullité relative || la nullité absolue || toutes les nullités, sans distinction
 10 | 2 | Depuis 2016, le régime de la nullité dépend... || de l'intérêt protégé par la règle || de l'élément manquant du contrat || du choix du juge
 10 | 2 | La vente à prix vil est frappée d'une nullité... || relative || absolue || de plein droit
 10 | 2 | L'exécution des travaux suffit-elle à confirmer le contrat nul ? || Non, il faut connaître le vice || Oui, toujours || Oui, si le contrat est écrit
 10 | 3 | Les formalités du mandat de l'agent immobilier sont sanctionnées par une nullité... || relative || absolue || partielle
 10 | 3 | L'exception de nullité est perpétuelle si le contrat... || n'a reçu aucune exécution || a été signé devant notaire || est à durée indéterminée
 10 | 3 | Le délai de l'action interrogatoire est de... || six mois || cinq ans || un mois
-11 | 1 | La caducité frappe un contrat... || valablement formé || nul dès l'origine || jamais exécuté
+11 | 1 | La caducité frappe un contrat... || valablement formé || nul dès sa conclusion || jamais exécuté
 11 | 1 | Un contrat devient caduc si disparaît... || l'un de ses éléments essentiels || l'intérêt d'une partie || son écrit
 11 | 2 | La caducité met fin au contrat et peut donner lieu à... || restitution || dommages et intérêts automatiques || nullité
 11 | 2 | La nullité sanctionne un vice... || de formation || d'exécution || de prescription
@@ -107,5 +107,5 @@
 12 | 2 | Le juge doit vérifier que la clause résolutoire a été mise en œuvre... || de bonne foi || par écrit recommandé || dans un délai d'un an
 12 | 2 | L'article 1195 ouvre d'abord... || une renégociation || une révision par le juge || une résolution de plein droit
 12 | 3 | Le juge peut réduire des honoraires d'avocat payés après service rendu ? || Non || Oui, toujours || Oui, s'ils dépassent 10 %
-12 | 3 | Selon Les Maréchaux, la bonne foi ne permet pas d'atteindre... || la substance des droits et obligations || l'usage d'une prérogative || la clause résolutoire
+12 | 3 | Selon Les Maréchaux, la bonne foi ne permet pas d'atteindre... || la substance des droits et obligations || l'usage déloyal d'une prérogative contractuelle || la clause résolutoire
 12 | 3 | Josserand décrit en 1933... || le contrat dirigé || le contrat d'adhésion || le contrat-cadre
