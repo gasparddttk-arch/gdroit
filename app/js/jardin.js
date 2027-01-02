@@ -152,20 +152,23 @@ export function carteDuSol(liste = poses()) {
 // --- Le motif de chaque case de terrain ---------------------------------------------------------------------------------
 // Une case sur deux porte un motif, l'autre respire (herbes, galets, rides). Le motif dépend de la place : deux voisines
 // ne se ressemblent jamais, et une case entourée de son propre biome peut cacher une surprise (7 et 8).
+const COTES4 = [[1, 0], [0, 1], [-1, 0], [0, -1]];
 const mod = (a, n) => ((a % n) + n) % n;
 export function motif(x, y, biome, sol) {
-  const g = SOLS.indexOf(biome) + 1; const u = Math.floor((x + y) / 2); const v = Math.floor((x - y) / 2);
-  if ((mod(x + y, 2) === 0) === (hasard(x, y, 20 + g) < .14)) return 'abc'[mod(u + 2 * v + g, 3)];
-  const entouree = [[1, 0], [-1, 0], [0, 1], [0, -1]].every(([a, b]) => sol.get(`${x + a},${y + b}`)?.biome === biome);
-  if (entouree && hasard(x, y, 40 + g) < .42) return hasard(x, y, 60 + g) < .5 ? 7 : 8;
-  return 1 + mod(u + 2 * v + g + 3 * mod(x + y, 2), 6);
+  const g = SOLS.indexOf(biome) + 1; const rang = (a, b) => Math.floor((a + b) / 2) + 2 * Math.floor((a - b) / 2) + g;
+  const impaire = mod(x + y, 2) === 1;
+  // Une case calme sur huit reçoit quand même un motif, différent de ses quatre voisins.
+  if (impaire && hasard(x, y, 20 + g) > .12) return 'abc'[mod(rang(x, y), 3)];
+  const pris = impaire ? COTES4.map(([a, b]) => 1 + mod(rang(x + a, y + b), 6)) : [];
+  if (!impaire && COTES4.every(([a, b]) => sol.get(`${x + a},${y + b}`)?.biome === biome) && hasard(x, y, 40 + g) < .22) return hasard(x, y, 60 + g) < .5 ? 7 : 8;
+  let m = 1 + mod(rang(x, y), 6); while (pris.includes(m)) m = 1 + (m % 6);
+  return m;
 }
 // --- Ce qui se raccorde ----------------------------------------------------------------------------------------------------
-const VOISINS = [[1, 0], [0, 1], [-1, 0], [0, -1]];
 const typeEn = (liste, x, y) => liste.find((q) => !q.sol && !q.plan && x >= q.x && x < q.x + q.n && y >= q.y && y < q.y + q.n);
 // Le pont enjambe le ruisseau : il suit l'autre axe.
 export function sensDuPont(o, liste) {
-  const a = (i) => typeEn(liste, o.x + VOISINS[i][0], o.y + VOISINS[i][1])?.type;
+  const a = (i) => typeEn(liste, o.x + COTES4[i][0], o.y + COTES4[i][1])?.type;
   if (a(1) === 'ruisseau' || a(3) === 'ruisseau') return 'x';
   if (a(0) === 'ruisseau' || a(2) === 'ruisseau') return 'y';
   return a(1) === 'allee' || a(3) === 'allee' ? 'y' : 'x';
@@ -174,7 +177,7 @@ export function sensDuPont(o, liste) {
 export function raccord(o, liste, sol = null) {
   if (o.type === 'pont') return `pont-${sensDuPont(o, liste)}`;
   let m = 0;
-  VOISINS.forEach(([dx, dy], i) => {
+  COTES4.forEach(([dx, dy], i) => {
     const q = typeEn(liste, o.x + dx, o.y + dy); const axe = i % 2 ? 'y' : 'x';
     const relie = q?.type === o.type || (q?.type === 'pont' && (o.type === 'allee' ? sensDuPont(q, liste) === axe : o.type === 'ruisseau' && sensDuPont(q, liste) !== axe)) || (o.type === 'ruisseau' && !q && sol?.get(`${o.x + dx},${o.y + dy}`)?.biome === 'mer') || (o.type === 'ruisseau' && q?.type === 'mare');
     if (relie) m |= 1 << i;

@@ -488,6 +488,10 @@ async function execGroupe1(b, PORT, erreurs) {
     await m.evaluate(() => window.__app.aller('role')); await m.tap('.role-ligne[data-mode="express"]'); await jouer(m); await m.tap('text=Retour au Palais');
     const avantMaj = await etat(m);
     assert.equal(avantMaj.serie.n, 1, 'une séance jouée avant la mise à jour');
+    // Une image du jardin vue une fois reste sur le téléphone, même après une mise à jour.
+    await m.reload(); await m.waitForSelector('.tribune'); await m.evaluate(() => fetch('img/jardin/tilleul.webp').then((r) => r.blob())); await m.waitForTimeout(300);
+    const gardee = () => m.evaluate(async () => { const c = (await caches.keys()).filter((k) => k.startsWith('jardin-')); return c.length === 1 && Boolean(await (await caches.open(c[0])).match('img/jardin/tilleul.webp')); });
+    assert(await gardee(), 'image du jardin gardée');
     const fsw = path.join(copie, 'sw.js');
     fs.writeFileSync(fsw, fs.readFileSync(fsw, 'utf8').replace(/const VERSION = '[^']+'/, "const VERSION = 'nouvelle'"));
     const fc = path.join(copie, 'content.json'); const neuf = JSON.parse(fs.readFileSync(fc, 'utf8')); neuf.version = 'version-neuve';
@@ -499,6 +503,7 @@ async function execGroupe1(b, PORT, erreurs) {
     assert.match(await m.textContent('.version'), /version-neuve/, 'le contenu neuf est servi');
     const apresMaj = await etat(m);
     assert.deepEqual([apresMaj.serie, apresMaj.xp, apresMaj.jetons], [avantMaj.serie, avantMaj.xp, avantMaj.jetons], 'progression intacte');
+    assert(await gardee(), 'image du jardin gardée après la mise à jour');
     await maj.close(); s2.close(); fs.rmSync(copie, { recursive: true, force: true });
     log('mise à jour ok');
   }
@@ -2137,7 +2142,7 @@ async function execGroupe1(b, PORT, erreurs) {
     assert.deepEqual(calcul.biomes, Array(8).fill(6), 'un objet par biome chaque jour'); assert.deepEqual(calcul.promos, Array(8).fill(1), 'une promotion par jour'); assert.deepEqual(calcul.permanents, ['terrain', 'ruisseau', 'allee', 'pont', 'cloture', 'haie', 'muret']);
     assert.equal(calcul.manquants, 0, 'chaque biome montre tous ses objets en une semaine'); assert(calcul.familles.every((n) => n >= 4)); assert(calcul.memeJour, 'la même boutique toute la journée'); assert(calcul.dimanche >= 1, 'moitié prix le dimanche');
     assert.deepEqual(calcul.relu.sort(), [['allee', -32, 31, 'rivage', false], ['mare', 20, -31, 'prairie', false], ['paravent', -3, 1, 'neige', true], ['terrain', 0, 0, 'mer', false], ['terrain', 1, 0, 'mer', false], ['terrain', 2, 0, 'garrigue', false]], 'le jardin d’un ami se relit à l’identique');
-    assert.equal(calcul.pareils, 0, 'pas deux cases voisines pareilles'); assert(calcul.rares >= 8 && calcul.rares <= 45, `surprises : ${calcul.rares}`); assert.equal(calcul.sansImage, 0, 'chaque motif, raccord et objet a son image');
+    assert.equal(calcul.pareils, 0, 'pas deux cases voisines pareilles'); assert(calcul.rares >= 5 && calcul.rares <= 30, `surprises : ${calcul.rares}`); assert.equal(calcul.sansImage, 0, 'chaque motif, raccord et objet a son image');
     assert.deepEqual(calcul.raccords, ['pont-x', 'ruisseau-2', 'ruisseau-10', 'allee-1', 'allee-4']);
     assert.deepEqual(calcul.regles, { bateauEau: true, bateauHerbe: false, bateauVide: true, ruisseauMer: false, ruisseauHerbe: true, dessus: false, terrainDouble: false, terrainSousObjet: true, voisin: 'mer', seul: 'garrigue' });
     assert(calcul.longueurs.every((n) => n <= 60) && calcul.taille < 1500, `résumé trop long : ${calcul.longueurs}`);

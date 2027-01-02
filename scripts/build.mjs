@@ -44,8 +44,9 @@ const empreinte = createHash('sha256');
 for (const f of [...fichiers, 'sw.js']) empreinte.update(f).update(readFileSync(join(SORTIE, f)));
 const version = empreinte.digest('hex').slice(0, 12);
 // Les planches animées de Lexou ne sont pas mises en cache à l'installation : elles se chargent à la demande.
-const liste = ['./', ...fichiers.filter((f) => f !== 'index.html' && !f.startsWith('img/lexou/') && !f.startsWith('img/tour/'))];
-const sw = readFileSync(join(SORTIE, 'sw.js'), 'utf8').replace('__VERSION__', version).replace('__FICHIERS__', JSON.stringify(liste));
+const liste = ['./', ...fichiers.filter((f) => f !== 'index.html' && !f.startsWith('img/lexou/') && !f.startsWith('img/tour/') && !f.startsWith('img/jardin/'))];
+const jardin = createHash('sha256'); for (const f of fichiers.filter((x) => x.startsWith('img/jardin/'))) jardin.update(f).update(readFileSync(join(SORTIE, f)));
+const sw = readFileSync(join(SORTIE, 'sw.js'), 'utf8').replace('__VERSION__', version).replace('__JARDIN__', jardin.digest('hex').slice(0, 10)).replace('__FICHIERS__', JSON.stringify(liste));
 writeFileSync(join(SORTIE, 'sw.js'), sw);
 writeFileSync(join(SORTIE, '.nojekyll'), '');
 // L'adresse du site : GitHub Pages sert docs/ sur gdroit.eu (et renvoie l'ancienne adresse github.io vers elle).

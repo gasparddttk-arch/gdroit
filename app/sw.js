@@ -2,6 +2,8 @@
 const VERSION = '__VERSION__';
 const FICHIERS = __FICHIERS__;
 const CACHE = `arrets-${VERSION}`;
+// Les images du jardin ont leur propre cache, rempli à la demande : il survit aux mises à jour tant qu'elles ne changent pas.
+const CACHE_JARDIN = 'jardin-__JARDIN__';
 
 self.addEventListener('install', (e) => {
   // GitHub Pages garde ses fichiers dix minutes en cache : on exige les versions fraîches.
@@ -10,7 +12,7 @@ self.addEventListener('install', (e) => {
 
 self.addEventListener('activate', (e) => {
   e.waitUntil((async () => {
-    for (const k of await caches.keys()) if (k !== CACHE) await caches.delete(k);
+    for (const k of await caches.keys()) if (k !== CACHE && k !== CACHE_JARDIN) await caches.delete(k);
     await self.clients.claim();
   })());
 });
@@ -25,6 +27,13 @@ self.addEventListener('fetch', (e) => {
   if (url.pathname.includes('/img/lexou/')) return;
   // Les pièces de la tour aussi : chargées à la demande, étage par étage.
   if (url.pathname.includes('/img/tour/')) return;
+  if (url.pathname.includes('/img/jardin/')) {
+    e.respondWith((async () => {
+      const cache = await caches.open(CACHE_JARDIN); const trouve = await cache.match(e.request); if (trouve) return trouve;
+      const r = await fetch(new Request(e.request.url, { cache: 'no-cache' })); if (r.ok) cache.put(e.request, r.clone()).catch(() => {}); return r;
+    })().catch(() => Response.error()));
+    return;
+  }
   e.respondWith((async () => {
     const cache = await caches.open(CACHE);
     // Une navigation vers l'appli sert la page d'accueil en cache ; les autres pages (partager, mentions…) gardent la leur.

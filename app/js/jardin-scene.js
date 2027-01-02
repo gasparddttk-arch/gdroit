@@ -195,7 +195,8 @@ export function creerScene(canvas, options) {
     if (tombe) { const v = (x, y) => { const q = versEcran(x, y); return [q[0], q[1] - tombe.h]; }; tracerSol(ctx, v, cam.z, new Map([[`${tombe.x},${tombe.y}`, { biome: tombe.biome }]]), { fixe: false }); }
     for (const o of objets) if (o.id === choisi) losange(o.x, o.y, o.n, 'rgba(242, 197, 92, .45)', '#F2C55C');
     for (const o of objets) if (OBJETS[o.type]?.plat) sprite(raccord(o, objets, sol), o.x + .5, o.y + .5);
-    const aDessiner = [...motifs(cases, sol), ...objets.filter((o) => !o.sol && !OBJETS[o.type]?.plat).map((o) => ({ p: o.x - o.y, o }))];
+    const la = options.lexou && !fantome ? options.lexou : null; // rien ne pousse sous les pattes de Lexou
+    const aDessiner = [...motifs(la ? cases.filter((c) => c.x !== la.x || c.y !== la.y) : cases, sol), ...objets.filter((o) => !o.sol && !OBJETS[o.type]?.plat).map((o) => ({ p: o.x - o.y, o }))];
     if (options.lexou && !fantome) { const l = options.lexou; aDessiner.push({ p: l.x - l.y + .1, lexou: l }); }
     aDessiner.sort((a, b) => a.p - b.p).forEach((a) => { if (a.nom) sprite(a.nom, a.x, a.y); else if (a.lexou) dessinerLexou(a.lexou); else if (OBJETS[a.o.type]?.raccord) sprite(raccord(a.o, objets, sol), a.o.x + .5, a.o.y + .5); else poserObjet(a.o); });
     if (fantome) dessinerFantome();
