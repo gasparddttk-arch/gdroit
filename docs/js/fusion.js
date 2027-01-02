@@ -7,10 +7,10 @@
 // Compteurs : chaque côté ajoute (ou retire) sa part. Les jetons dépensés sur un téléphone restent dépensés.
 const ADDITIFS = [
   /^xp$/, /^jetons$/, /^(oblig|intro|constit)\.xp$/,
-  /^stats\.[a-zA-Z]+$/, /^inv\.[a-zA-Z]+$/, /^dunk\.(parties|paniers)$/,
+  /^stats\.[a-zA-Z]+$/, /^inv\.[a-zA-Z]+$/, /^dunk\.(parties|paniers)$/, /^jardin\.inv\.\w+$/,
 ];
 // Records : le plus haut des deux.
-const MAXIMUMS = [/^serie\.record$/, /^dunk\.record$/];
+const MAXIMUMS = [/^serie\.record$/, /^dunk\.record$/, /^((oblig|intro|constit)\.)?revues\.\d+$/, /^jardin\.gagnes\./, /^jardin\.(vu|ouvert)$/];
 // Collections : la réunion des deux.
 const ENSEMBLES = [
   /^(themes|insignes|decors)$/, /^chouette\.(tenues|skins)$/,

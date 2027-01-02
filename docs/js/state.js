@@ -159,6 +159,8 @@ function etatInitial() {
     modifie: 0,
     semaine: { debut: 0, xp: 0 },
     cadeaux: [],
+    partiels: { dates: {}, sans: {} },
+    jardin: { inv: {}, pose: {}, gagnes: {}, achats: { jour: 0, types: [] }, recus: { jour: 0, n: 0 } },
     chouette: { tenues: [], skins: [], skin: null, porte: { tete: null, visage: null, buste: null, robe: null }, reveil: null, retour: null, seance: null, tapes: 0 },
   };
 }
@@ -167,7 +169,7 @@ function fusion(base, x) {
   const o = { ...base, ...x };
   // Les sauvegardes d'avant l'équipe 2 d'administratif ont progressé sur le cours de l'équipe 1.
   if (x.adminEquipe === undefined) o.adminEquipe = 1;
-  for (const k of ['serie', 'zones', 'inv', 'stats', 'reglages', 'defi', 'compte', 'semaine', 'gains', 'dunk', 'chouette']) o[k] = { ...base[k], ...(x[k] || {}) };
+  for (const k of ['serie', 'zones', 'inv', 'stats', 'reglages', 'defi', 'compte', 'semaine', 'gains', 'dunk', 'chouette', 'partiels', 'jardin']) o[k] = { ...base[k], ...(x[k] || {}) };
   const ob = x.oblig || {};
   o.oblig = { ...base.oblig, ...ob, gains: { ...base.oblig.gains, ...(ob.gains || {}) }, zones: { ...base.oblig.zones, ...(ob.zones || {}) } };
   const il = x.intro || {};

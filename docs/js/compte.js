@@ -1,6 +1,7 @@
 // Le compte : connexion obligatoire (Google ou code par email), profil et copie en ligne de la progression.
 // Tout passe par l'API de Supabase, sans bibliothèque : la session est gardée sur le téléphone.
 import { SUPABASE_URL, SUPABASE_CLE } from './config.js';
+import { coderJardin } from './jardin.js';
 import { etat, sauver, remplacerEtat, jour, lundi, rangGeneral, M } from './state.js';
 import { fusionner3 } from './fusion.js';
 
@@ -138,6 +139,8 @@ export function resume() {
     xp: (etat.xp || 0) + (etat.oblig?.xp || 0) + (etat.intro?.xp || 0) + (etat.constit?.xp || 0), xpAdmin: etat.xp || 0, xpOblig: etat.oblig?.xp || 0, xpIntro: etat.intro?.xp || 0, xpConstit: etat.constit?.xp || 0,
     semaine: lundi(), xpSemaine: etat.semaine?.debut === lundi() ? etat.semaine.xp : 0,
     maitrises, annee: etat.annee || null, equipe: etat.annee === 'L1' ? etat.equipeL1 : etat.equipe || null, seances: etat.stats?.seances || 0, revoir: ficheARevoir(), insigne: etat.insigne || 'aucun',
+    // Le jardin, en quelques chaînes courtes : ce qui est posé et où, rien d'autre.
+    ...coderJardin(),
   };
 }
 const poids = (e) => (e?.xp || 0) + (e?.oblig?.xp || 0) + (e?.intro?.xp || 0) + (e?.constit?.xp || 0) + (e?.stats?.seances || 0);

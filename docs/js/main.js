@@ -17,6 +17,7 @@ import { indexer, questionsDunk, composerDefi, composerBoss, composerRevision, t
 import { JEUX, NOMS_MODES, NOMS_MODES_OBLIG, NOMS_MODES_INTRO, NOMS_MODES_CONSTIT, continuer, qcm } from './games.js';
 import { jouerPouvoirs, jouerNuancier, jouerPlume } from './jeux-constit.js';
 import { jouerAtelier } from './atelier.js';
+import { periodeOuverte, datePartiel, joursAvant, fixerDate, sansPartiel, suiviPartiels, noterRevue, programme, faiteAujourdhui, suivanteDuProgramme, enIso, PERIODE } from './partiels.js';
 import { jouerTri, jouerMot, jouerRangement, jouerQuiADit, jouerScanner, jouerMemory } from './jeux-l1.js';
 import { preparerLexique, souligner } from './lexique.js';
 import { roundExamen, jouerFlash, jouerPlaide, jouerTrous, jouerExpress, jouerSyllogisme, jouerCasNu } from './examen.js';
@@ -28,6 +29,8 @@ import { connecte, retourConnexion, completerUtilisateur, synchroniser, envoyerP
 import { images, chargerImages, preparerImage, enregistrerImage, retirerImage } from './images.js';
 import { noter as suivre, contexte } from './suivi.js';
 import { jouerFormule } from './formule.js';
+import { creerEcranJardin } from './ecran-jardin.js';
+import { recolter, gagnerCase, cleChambre, jardin as etatJardin } from './jardin.js';
 
 const TOUS_JEUX = { ...JEUX, commentaire: jouerCommentaire, evaltd: jouerEval, galop: GALOP_ADMIN.jouer, hebdo: jouerHebdo, formule: jouerFormule, atelier: jouerAtelier, pouvoirs: jouerPouvoirs, nuancier: jouerNuancier, plume: jouerPlume, cas: jouerCas, remede: jouerRemede, frise: jouerFrise, appel: jouerAppel, flash: jouerFlash, plaide: jouerPlaide, trous: jouerTrous, express: jouerExpress, syllogisme: jouerSyllogisme, casnu: jouerCasNu,
   tri: jouerTri, mot: jouerMot, rangement: jouerRangement, quiadit: jouerQuiADit, scanner: jouerScanner, memory: jouerMemory };
@@ -154,6 +157,7 @@ function fixerSens(s, dir = 1) {
 function montrer(...enfants) {
   const sensCourant = sens;
   sens = 'neutre';
+  ecransJardin.partir();
   const mode = modeAnimation();
 
   if (mode === 'non' || !racine.hasChildNodes()) {
@@ -170,6 +174,9 @@ function montrer(...enfants) {
   for (const c of racine.children) {
     clone.appendChild(c.cloneNode(true));
   }
+  // Un canvas copié est vide : on y recopie le dessin, sinon l'écran qui part clignote.
+  const dessins = racine.querySelectorAll('canvas');
+  clone.querySelectorAll('canvas').forEach((c, i) => { try { c.getContext('2d').drawImage(dessins[i], 0, 0); } catch { /* canvas vide */ } });
   clone.style.position = 'fixed';
   clone.style.left = `${rect.left}px`;
   clone.style.top = `${rect.top}px`;
@@ -418,7 +425,7 @@ let dernierPastilleW = null;
 function afficherOnglets(vis) {
   onglets.hidden = !vis;
   if (!vis) return;
-  const defs = [['palais', 'Palais'], ['carte', 'Chambres'], ['arrets', estL1() ? 'Notions' : 'Arrêts'], ['boutique', 'Boutique'], ['profil', 'Profil']];
+  const defs = [['palais', 'Palais'], ['carte', 'Chambres'], ['arrets', estL1() ? 'Notions' : 'Arrêts'], ['jardin', 'Jardin'], ['profil', 'Profil']];
 
   if (!pastilleOnglet || !onglets.contains(pastilleOnglet)) {
     pastilleOnglet = h('span', { class: 'onglet-pastille', 'aria-hidden': 'true' });
@@ -456,6 +463,9 @@ function afficherOnglets(vis) {
     });
   }
 
+  // Un point sur l'onglet quand la boutique du jardin a changé depuis la dernière visite.
+  onglets.querySelector('[data-onglet="jardin"]')?.classList.toggle('neuf', etatJardin().vu !== jour());
+
   const btnActif = onglets.querySelector('.onglet.actif');
   if (btnActif) {
     const majPastille = () => {
@@ -482,12 +492,13 @@ function afficherOnglets(vis) {
   }
 }
 
-const ONGLETS_ORDRE = ['palais', 'carte', 'arrets', 'boutique', 'profil'];
+const ONGLETS_ORDRE = ['palais', 'carte', 'arrets', 'jardin', 'profil'];
 
 function aller(id, p) {
-  const nouvelOnglet = id === 'role' || id === 'examen' || id === 'amis' ? 'palais'
+  const nouvelOnglet = id === 'role' || id === 'examen' || id === 'amis' || id === 'partiels' ? 'palais'
     : id === 'admin' || id === 'progression' ? 'profil'
     : id === 'carnet' || id === 'lexique' ? 'arrets'
+    : id === 'boutique' || id === 'boutique-jardin' ? 'jardin'
     : id;
   const idxAncien = ONGLETS_ORDRE.indexOf(ongletCourant);
   const idxNouveau = ONGLETS_ORDRE.indexOf(nouvelOnglet);
@@ -501,8 +512,25 @@ function aller(id, p) {
   }
   ongletCourant = nouvelOnglet;
   afficherOnglets(true);
-  ({ palais: accueil, carte, arrets: collection, boutique, profil, role: ecranRole, examen: ecranExamen, admin: ecranAdmin, amis: ecranAmis, progression: ecranProgression, carnet: ecranCarnet, lexique: ecranLexique }[id])(p);
+  ({ palais: accueil, carte, arrets: collection, boutique, jardin: ecransJardin.ouvrir, 'boutique-jardin': ecransJardin.boutique, profil, role: ecranRole, examen: ecranExamen, partiels: ecranPartiels, admin: ecranAdmin, amis: ecranAmis, progression: ecranProgression, carnet: ecranCarnet, lexique: ecranLexique }[id])(p);
 }
+
+// JARDIN -----------------------------------------------------------------------
+// Le jardin vit dans ecran-jardin.js ; voici ce qu'il demande à l'appli.
+const matiereComplete = (m) => { const c = CONTENUS[m]; const l = c?.zones?.filter((z) => !z.travaux && !z.bonus && c.cartes.some((a) => a.zones.includes(z.id))) || []; return l.length > 0 && l.every((z) => M(m).zones.gagnees.includes(z.id)); };
+let depuisJardin = 'jardin';
+const ecransJardin = creerEcranJardin({
+  montrer, barreHaut, monnaie, adjuge, connecte, mesAmis, fixerSens,
+  aller: (id, p) => { if (p?.ami) depuisJardin = p.depuis || 'jardin'; aller(id, p); },
+  retourAmi: () => { fixerSens('arriere'); aller(depuisJardin); },
+  envoyer: () => { if (connecte()) setTimeout(envoyerProgression, 1000); },
+  completes: matiereComplete,
+  chambreEnCours: () => { const z = chambreEnCours(); return z ? { cle: cleChambre(etat.matiere, z.id), zone: z.id, titre: z.titre, part: progressionZone(z.id).part } : null; },
+  // La chambre ou l'arrêt d'un monument, s'il appartient au cours que l'étudiant suit en ce moment.
+  chambre: (cle) => { const [m, , z] = cle.split('.'); return cleChambre(m, z) === cle ? CONTENUS[m]?.zones?.find((x) => String(x.id) === z) || null : null; },
+  fiche: (cle, id) => { const [m, , z] = cle.split('.'); return cleChambre(m, z) === cle && matieresAnnee().some((x) => x.id === m) && CONTENUS[m]?.parId?.get(id) ? () => { changerMatiereSilencieux(m); fiche(id); } : null; },
+  ouvrirChambre: (z) => { ongletCourant = 'carte'; afficherOnglets(true); chambre(z); },
+});
 
 // PALAIS -----------------------------------------------------------------------
 function semaine() {
@@ -707,6 +735,7 @@ function accueil() {
         h('button', { class: 'bouton-lien', onClick: () => { M().enCours = null; sauver(); accueil(); } }, 'Abandonner cette séance')) : null,
       defisEnAttente.length ? h('div', { class: 'defis-attente' }, defisEnAttente.slice(0, 2).map((d) => h('button', { class: 'bouton-or defi-attente', onClick: () => releverDefi(d.id) },
         `${d.pseudo || 'Un ami'} te défie : bats ses ${pct(d.score_auteur)}`))) : null,
+      cartePartiel(),
       blocRevision,
       decouverteDue() ? h('button', { class: 'cta brille', 'data-decouverte': '', onClick: () => lancerDecouverte(0) },
         h('span', { class: 'cta-txt' }, h('b', {}, 'Ta première séance'), h('small', { class: 'cta-sous' }, 'Un seul exercice, une minute')),
@@ -910,12 +939,12 @@ function lancerExamen(i) {
 // Chambres fragiles : les chambres où l'étudiant se trompe le plus, d'après ses fiches (L2 seulement).
 const nomChambre = (z) => ix.zones.find((x) => x.id === z)?.titre || `Chambre ${z}`;
 const mesFragiles = () => (estL1() ? [] : chambresFragiles(ix, zonesCours()).filter((c) => typesFragile(ix, c.zone).length));
-function lancerFragile(z) {
+function lancerFragile(z, duProgramme = false) {
   const ratees = chambresFragiles(ix, [z], { min: 0, seuil: 2 })[0]?.ids || [];
   const dus = [...ratees, ...aRevoir(ix, [z]).filter((id) => !ratees.includes(id))];
   const rounds = composerFragile(ix, z, dus);
   if (!rounds) { toast('Rien à revoir dans cette chambre pour l’instant.'); return; }
-  lancer({ type: 'examen', fragile: true, titre: `Chambre fragile : ${nomChambre(z)}`, rounds });
+  lancer({ type: 'examen', fragile: true, revue: z, duProgramme, titre: `Chambre fragile : ${nomChambre(z)}`, rounds });
 }
 function blocFragiles() {
   const liste = mesFragiles();
@@ -926,6 +955,82 @@ function blocFragiles() {
       h('span', { class: 'cmt-arret-txt' }, h('b', {}, nomChambre(c.zone)), h('small', {}, `${c.ok} sur ${c.ok + c.ko} réussies`)),
       h('span', { class: 'fragile-taux' }, `${Math.round(c.taux * 100)} %`))))));
 }
+// LES PARTIELS ---------------------------------------------------------------------
+// Une convocation de papier sur l'accueil : la date, et ce qu'il y a à revoir aujourd'hui.
+const dateLongue = (iso) => new Date(`${iso}T12:00:00Z`).toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long', timeZone: 'UTC' });
+const delaiPartiel = (n) => (n === 0 ? 'C’est aujourd’hui' : n === 1 ? 'C’est demain' : `Dans ${n} jours`);
+// Un partiel porte sur tout le cours : le programme prend aussi les chambres pas encore ouvertes.
+const zonesPartiel = () => ix.zones.filter((z) => !z.travaux && !z.bonus && ix.cartes.some((a) => a.zones.includes(z.id))).map((z) => z.id);
+const fragilesPartiel = () => (estL1() ? [] : chambresFragiles(ix, zonesPartiel(), { max: 99 }).filter((c) => typesFragile(ix, c.zone).length));
+const programmeDuJour = () => programme({ zones: zonesPartiel(), part: (z) => progressionZone(z).part, fragiles: fragilesPartiel().map((c) => c.zone) });
+function lancerDuProgramme(z) {
+  if (fragilesPartiel().some((c) => c.zone === z)) lancerFragile(z, true); else reviserZone(z, true);
+}
+const feuilletDate = (iso) => h('span', { class: 'feuillet', 'aria-hidden': 'true' },
+  h('small', {}, new Date(`${iso}T12:00:00Z`).toLocaleDateString('fr-FR', { weekday: 'short', timeZone: 'UTC' })),
+  h('b', {}, String(+iso.slice(8))),
+  h('small', {}, new Date(`${iso}T12:00:00Z`).toLocaleDateString('fr-FR', { month: 'short', timeZone: 'UTC' })));
+function cartePartiel() {
+  const m = etat.matiere; const s = suiviPartiels(); const iso = datePartiel(m); const n = joursAvant(m);
+  if (iso && n >= 0) {
+    const zones = programmeDuJour(); const faites = zones.filter(faiteAujourdhui).length;
+    const sous = n === 0 ? 'Trois minutes pour te mettre en route, puis bon courage.'
+      : faites === zones.length ? 'Programme du jour terminé. Repose-toi.'
+        : `${pluriel(zones.length, 'chambre')} à revoir aujourd’hui${faites ? `, ${faites} déjà ${faites > 1 ? 'faites' : 'faite'}` : ''}`;
+    return h('button', { class: 'convocation', 'data-partiel': '', onClick: () => aller('partiels') },
+      feuilletDate(iso), h('span', { class: 'convocation-txt' }, h('small', {}, `Partiel de ${matiereDe(m).nom.replace(/^D/, 'd').replace(/^I/, 'i')}`), h('b', {}, delaiPartiel(n)), h('span', {}, sous)),
+      h('span', { class: 'convocation-va', 'aria-hidden': 'true' }, icone('chevron', 22)));
+  }
+  if (!periodeOuverte() || s.sans[m] || (iso && n < 0)) return null;
+  return h('div', { class: 'convocation convocation-vide', 'data-partiel-date': '' },
+    h('span', { class: 'convocation-txt' }, h('b', {}, `Ton partiel de ${matiereDe(m).nom.replace(/^D/, 'd').replace(/^I/, 'i')}, c’est quand ?`), h('span', {}, 'Donne la date : Gdroit répartit les chambres sur les jours qui restent.')),
+    h('div', { class: 'convocation-actions' },
+      h('button', { class: 'bouton-or', onClick: () => choisirDates() }, 'Donner ma date'),
+      h('button', { class: 'bouton-lien', onClick: () => { sansPartiel(m); accueil(); } }, 'Je n’en ai pas')));
+}
+function choisirDates() {
+  const champs = matieresAnnee().map((m) => {
+    const champ = h('input', { type: 'date', class: 'code', id: `partiel-${m.id}`, min: enIso(jour()), max: enIso(jour() + 180), value: datePartiel(m.id) || '' });
+    return { m, champ, ligne: h('div', { class: 'date-partiel' }, h('label', { for: `partiel-${m.id}` }, m.nom), champ) };
+  });
+  const voile = h('div', { class: 'voile', onClick: (e) => { if (e.target === voile) voile.remove(); } }, h('div', { class: 'boite', role: 'dialog', 'aria-label': 'Dates des partiels' },
+    h('h2', {}, 'Tes partiels'), h('p', { class: 'aide-claire' }, 'Laisse vide une matière sans partiel. Tu peux changer quand tu veux.'),
+    champs.map((c) => c.ligne),
+    h('div', { class: 'boite-actions' },
+      h('button', { class: 'bouton-or', onClick: () => {
+        const passe = champs.find((c) => c.champ.value && c.champ.value < enIso(jour()));
+        if (passe) return toast(`${passe.m.nom} : cette date est déjà passée.`);
+        for (const c of champs) if ((c.champ.value || null) !== datePartiel(c.m.id)) fixerDate(c.m.id, c.champ.value || null);
+        voile.remove(); son('valide'); suivre('partiels_date', { n: champs.filter((c) => c.champ.value).length });
+        if (datePartiel()) aller('partiels'); else aller('palais');
+      } }, 'Enregistrer'),
+      h('button', { class: 'bouton-lien', onClick: () => voile.remove() }, 'Annuler'))));
+  document.body.append(voile);
+}
+function ecranPartiels() {
+  const iso = datePartiel(); const n = joursAvant();
+  if (!iso || n < 0) { aller('palais'); return; }
+  const zones = programmeDuJour(); const prochaine = zones.find((z) => !faiteAujourdhui(z));
+  const autres = matieresAnnee().filter((m) => m.id !== etat.matiere && datePartiel(m.id) && joursAvant(m.id) >= 0);
+  const ligne = (z) => {
+    const faite = faiteAujourdhui(z); const c = fragilesPartiel().find((x) => x.zone === z);
+    return h('li', {}, h('button', { class: `cmt-arret chambre-jour${faite ? ' faite' : ''}`, 'data-programme': z, onClick: () => lancerDuProgramme(z) },
+      h('span', { class: 'cmt-arret-txt' }, h('b', {}, nomChambre(z)), h('small', {}, faite ? 'Revue aujourd’hui' : c ? `Chambre fragile, ${Math.round(c.taux * 100)} % de réussite` : `${Math.round(progressionZone(z).part * 100)} % acquis`)),
+      h('span', { class: 'chambre-jour-etat' }, faite ? icone('juste', 20) : icone('reprendre', 18))));
+  };
+  montrer(barreHaut(), retourPalais(), h('section', { class: 'role page-partiels' },
+    h('div', { class: 'convocation convocation-tete' }, feuilletDate(iso), h('span', { class: 'convocation-txt' }, h('small', {}, matiereDe(etat.matiere).nom), h('b', {}, delaiPartiel(n)), h('span', {}, `Le ${dateLongue(iso)}`))),
+    n === 0 ? [h('h1', {}, 'Le jour J'), h('p', { class: 'page-sous' }, 'Rien de neuf à apprendre aujourd’hui. Trois épreuves courtes, pour arriver en ayant déjà répondu à quelque chose.'),
+      h('button', { class: 'bouton-or', onClick: lancerExpress }, 'Trois minutes')]
+      : [h('h1', {}, 'Aujourd’hui'),
+        h('p', { class: 'page-sous' }, prochaine === undefined ? 'C’est fait pour aujourd’hui. La suite demain.' : zones.length > 1 ? `${zones.length} chambres, quelques minutes chacune. Les plus fragiles d’abord.` : 'Une chambre, quelques minutes.'),
+        prochaine === undefined ? null : h('button', { class: 'bouton-or', 'data-programme-suite': '', onClick: () => lancerDuProgramme(prochaine) }, zones.some(faiteAujourdhui) ? 'Continuer' : 'Commencer'),
+        h('ul', { class: 'cmt-arrets' }, zones.map(ligne))],
+    n > 1 ? ligneEntree('partiel-blanc', 'balance', 'Partiel blanc', '20 minutes, puis un bilan par chambre', () => lancerExamen(3), 0) : null,
+    autres.length ? h('p', { class: 'page-sous autres-partiels' }, autres.map((m) => `${m.nom} : ${delaiPartiel(joursAvant(m.id)).replace(/^D/, 'd').replace(/^C/, 'c')}.`).join(' ')) : null,
+    h('button', { class: 'bouton-lien', onClick: choisirDates }, 'Changer mes dates')));
+}
+
 function ecranExamen() {
   montrer(barreHaut(), retourPalais(), h('section', { class: 'role' }, h('h1', {}, 'Vers l’examen'),
     h('p', { class: 'page-sous' }, 'Quand tu as envie de te tester. Plus le niveau monte, plus ça se corse.'),
@@ -1037,16 +1142,16 @@ function lancerMode(m, genre = null) {
 
 // SÉANCE ------------------------------------------------------------------------
 const DUREE_PARTIEL = 20 * 60000;
-function lancer({ rounds, titre, type, zone, reprise, mode, genre = null, long = false, defiAmi = null, fragile = false }) {
+function lancer({ rounds, titre, type, zone, reprise, mode, genre = null, long = false, defiAmi = null, fragile = false, revue = null, duProgramme = false }) {
   if (document.querySelector('.palais-portes')) return;
   rappelMasque = false;
   const vis = estVisiteur();
   const S = reprise
     ? { ...reprise, rounds: JSON.parse(JSON.stringify(reprise.rounds)), touches: new Map(reprise.touches), nettoyer: [], visiteur: reprise.visiteur ?? vis }
-    : { rounds, titre, type, zone, mode, genre, long, defiAmi, ...(fragile ? { fragile: true } : {}), i: 0, xp: 0, jetons: 0, combo: 0, comboMax: 0, vies: type === 'boss' ? 3 : null, scores: [], touches: new Map(), nettoyer: [], parfaites: 0, visiteur: vis };
+    : { rounds, titre, type, zone, mode, genre, long, defiAmi, ...(fragile ? { fragile: true } : {}), ...(revue ? { revue } : {}), ...(duProgramme ? { duProgramme: true } : {}), i: 0, xp: 0, jetons: 0, combo: 0, comboMax: 0, vies: type === 'boss' ? 3 : null, scores: [], touches: new Map(), nettoyer: [], parfaites: 0, visiteur: vis };
   ({ type, titre, zone } = S);
   if (!reprise) S.partsAvant = partsZones();
-  if (!reprise) { S.debut = Date.now(); suivre('seance_debut', { seance: type, mode: mode || null, n: S.rounds.length, matiere: etat.matiere, premiere: !etat.stats.seances, ...(S.fragile ? { fragile: true } : {}), ...(vis ? { visiteur: true } : {}) }); }
+  if (!reprise) { S.debut = Date.now(); suivre('seance_debut', { seance: type, mode: mode || null, n: S.rounds.length, matiere: etat.matiere, premiere: !etat.stats.seances, ...(S.fragile ? { fragile: true } : {}), ...(S.duProgramme ? { programme: true } : {}), ...(vis ? { visiteur: true } : {}) }); }
   // Copie intacte des épreuves : c'est elle qui sert à reprendre après une coupure.
   const copie = JSON.stringify(S.rounds);
   function memoriser() {
@@ -1083,7 +1188,7 @@ function lancer({ rounds, titre, type, zone, reprise, mode, genre = null, long =
       h('p', {}, 'Quitter maintenant ? Cette séance ne comptera pas pour ta série.'),
       h('div', { class: 'boite-actions' },
         h('button', { class: 'bouton-lien sombre', onClick: () => voile.remove() }, 'Continuer la séance'),
-        h('button', { class: 'bouton-or', onClick: () => { voile.remove(); suivre('seance_quitte', { seance: S.type, ...(S.fragile ? { fragile: true } : {}), i: S.i + 1, epreuve: S.rounds[S.i]?.type, matiere: etat.matiere, duree: S.debut ? Math.round((Date.now() - S.debut) / 1000) : null }); S.nettoyer.forEach((f) => f()); M().enCours = null; sauver(); animerPalais = true; fixerSens('arriere'); if (estVisiteur()) matieres(); else aller('palais'); } }, 'Quitter'))));
+        h('button', { class: 'bouton-or', onClick: () => { voile.remove(); suivre('seance_quitte', { seance: S.type, ...(S.fragile ? { fragile: true } : {}), ...(S.duProgramme ? { programme: true } : {}), i: S.i + 1, epreuve: S.rounds[S.i]?.type, matiere: etat.matiere, duree: S.debut ? Math.round((Date.now() - S.debut) / 1000) : null }); S.nettoyer.forEach((f) => f()); M().enCours = null; sauver(); animerPalais = true; fixerSens('arriere'); if (estVisiteur()) matieres(); else aller('palais'); } }, 'Quitter'))));
     document.body.append(voile);
   }
 
@@ -1284,7 +1389,8 @@ function resultats(S, reussi) {
   if (S.type === 'decouverte') M().decouverte = (M().decouverte || 0) + 1;
   const vis = Boolean(S.visiteur);
   if (vis) { etat.decouverteFaite = true; }
-  suivre('seance_fin', { seance: S.type, ...(S.fragile ? { fragile: true } : {}), matiere: etat.matiere, score: Math.round(moyenne * 100) / 100, n: S.rounds.length, duree: S.debut ? Math.round((Date.now() - S.debut) / 1000) : null, premiere: !etat.stats.seances });
+  suivre('seance_fin', { seance: S.type, ...(S.fragile ? { fragile: true } : {}), ...(S.duProgramme ? { programme: true } : {}), matiere: etat.matiere, score: Math.round(moyenne * 100) / 100, n: S.rounds.length, duree: S.debut ? Math.round((Date.now() - S.debut) / 1000) : null, premiere: !etat.stats.seances });
+  noterRevue(S.revue || (S.type === 'zone' ? S.zone : null));
   etat.stats.seances++;
   etat.chouette.seance = jour();
   etat.stats.comboMax = Math.max(etat.stats.comboMax, S.comboMax);
@@ -1310,6 +1416,10 @@ function resultats(S, reussi) {
       textBoss = premier ? `Audience gagnée. La chambre suivante s’ouvre, et ${monnaie(BONUS_AUDIENCE)} te reviennent.` : 'Audience gagnée une nouvelle fois.';
     } else textBoss = 'Audience perdue. Révise cette chambre, puis réessaie.';
   }
+  // L'audience gagnée dresse un monument ; la dernière de la matière en donne un second.
+  const monuments = S.type === 'boss' && reussi ? recolter(matiereComplete).filter((cle) => [cleChambre(etat.matiere, S.zone), cleChambre(etat.matiere, 'fin')].includes(cle)) : [];
+  // Chaque séance finie offre une case de terrain, trois par jour au plus.
+  const caseOfferte = !vis && (S.type !== 'boss' || reussi) && gagnerCase();
   const merite = S.type === 'boss' ? reussi : (S.type === 'revision' || moyenne >= SCEAU_REUSSITE || (S.montees || 0) >= SCEAU_FICHES);
   const sceauManque = !merite && S.type !== 'boss' && etat.serie.dernier !== jour();
   const v = merite ? validerJour() : { nouveau: false, n: etat.serie.n };
@@ -1385,6 +1495,7 @@ function resultats(S, reussi) {
       etat.decor === 'buren' ? h('span', { class: 'colonnes-buren', 'aria-hidden': 'true' }, [70, 40, 100, 55, 85].map((v, i) => h('i', { style: `height:${v}%;--i:${i}` }))) : null),
     titreEl,
     textBoss ? h('p', { class: 'res-texte' }, textBoss) : null,
+    monuments.length ? ecransJardin.gagne(monuments) : caseOfferte ? ecransJardin.offerte() : null,
     ligneChambres,
     ligneAmi,
     h('dl', { class: 'res-chiffres' }, caseReussite, caseXp, caseJetons),
@@ -1417,11 +1528,12 @@ function resultats(S, reussi) {
       h('button', { class: 'bouton-fantome', onClick: () => { suivre('decouverte_suite', { choix: 'defi', rang: M().decouverte }); lancerDefi(); } }, 'Faire le Défi du jour'),
       h('button', { class: 'bouton-lien', onClick: () => { suivre('decouverte_suite', { choix: 'palais', rang: M().decouverte }); animerPalais = true; fixerSens('arriere'); aller('palais'); } }, 'Retour au Palais')) :
     h('div', { class: 'pied' },
+      S.duProgramme && suivanteDuProgramme() !== null ? h('button', { class: 'bouton-or', 'data-programme-suite': '', onClick: () => lancerDuProgramme(suivanteDuProgramme()) }, `Chambre suivante : ${nomChambre(suivanteDuProgramme())}`) : null,
       // Après un jeu lancé seul : le rejouer, ou passer au Défi du jour s'il n'est pas fait.
       S.type === 'mode' && S.mode && S.mode !== 'atelier' ? h('button', { class: 'bouton-or', 'data-encore-mode': '', onClick: () => { lancerMode(S.mode, S.genre || null); } }, 'Encore une') : null,
       S.type === 'mode' && S.mode && S.mode !== 'atelier' && M().defiLe !== jour() ? h('button', { class: 'bouton-fantome', 'data-vers-defi': '', onClick: () => { lancerDefi(); } }, 'Passer au Défi du jour') : null,
-      S.type !== 'appel' && S.type !== 'revision' && aRevoirListe.length ? h('button', { class: 'bouton-or', 'data-appel': '', onClick: () => faireAppel(aRevoirListe.map((a) => a.id)) }, 'Faire appel') : null,
-      S.type === 'mode' && S.mode && S.mode !== 'atelier'
+      S.type !== 'appel' && S.type !== 'revision' && aRevoirListe.length ? h('button', { class: S.duProgramme && suivanteDuProgramme() !== null ? 'bouton-fantome' : 'bouton-or', 'data-appel': '', onClick: () => faireAppel(aRevoirListe.map((a) => a.id)) }, 'Faire appel') : null,
+      (S.type === 'mode' && S.mode && S.mode !== 'atelier') || (S.duProgramme && suivanteDuProgramme() !== null)
         ? h('button', { class: 'bouton-lien', onClick: () => { animerPalais = true; fixerSens('arriere'); aller('palais'); } }, 'Retour au Palais')
         : continuer('Retour au Palais', () => { animerPalais = true; fixerSens('arriere'); aller('palais'); }),
       S.type === 'boss' && !reussi ? h('button', { class: 'bouton-lien', onClick: () => lancerBoss(S.zone) }, 'Retenter l’audience') : null,
@@ -1699,19 +1811,21 @@ function reviserArrets(z) {
   lancer({ type: 'zone', titre: 'Les arrêts de la chambre', zone: z, rounds });
 }
 function lancerBoss(z) { lancer({ type: 'boss', titre: 'Audience solennelle', zone: z, rounds: composerBoss(ix, z) }); }
-function reviserZone(z) {
+function roundsChambre(z) {
   const dus = aRevoir(ix, [z]);
   const deja = new Set();
   if (estL1()) {
     const dispo = melange(typesIntro(ix, [z]).filter((t) => t !== 'memory' && t !== 'plume'), Math.random);
-    lancer({ type: 'zone', titre: 'Révision', zone: z, rounds: ['memory', dispo[0], dispo[1] || 'mot'].map((t) => tirerRound(ix, t, [z], dus, Math.random, deja)) });
-    return;
+    return ['memory', dispo[0], dispo[1] || 'mot'].map((t) => tirerRound(ix, t, [z], dus, Math.random, deja));
   }
   const base = estOblig() ? 'qualif' : 'paires';
   const pool = estOblig() ? ['cas', 'remede', 'frise'] : ['puzzle', 'juge', 'plan'];
   if ((ix.formules || []).some((f) => f.zones.includes(z))) pool.push('formule');
   const types = melange(pool, Math.random);
-  lancer({ type: 'zone', titre: estOblig() ? 'Cas pratiques et exercices' : 'Révision', zone: z, rounds: [base, types[0], base].map((t) => tirerRound(ix, t, [z], dus, Math.random, deja)) });
+  return [base, types[0], base].map((t) => tirerRound(ix, t, [z], dus, Math.random, deja));
+}
+function reviserZone(z, duProgramme = false) {
+  lancer({ type: 'zone', titre: estOblig() ? 'Cas pratiques et exercices' : 'Révision', zone: z, duProgramme, rounds: roundsChambre(z) });
 }
 
 // Arrêts par date, articles par numéro.
@@ -2021,7 +2135,7 @@ function boutique() {
   const RAYONS = [['skins', 'Skins'], ['garde-robe', 'Garde-robe'], ['tenues', 'Tenues'], ['decors', 'Décors'], ['insignes', 'Insignes'], ['aides', 'Aides']];
   const segments = h('nav', { class: 'segments', 'aria-label': 'Rayons de la boutique' }, RAYONS.map(([id, nom], i) => h('button', { class: i === 0 ? 'actif' : '', 'data-rayon': id, onClick: () => { son('tap'); document.getElementById(`rayon-${id}`)?.scrollIntoView({ behavior: effets() ? 'smooth' : 'auto', block: 'start' }); } }, nom)));
   const rayon = (id, titre, ...contenu) => h('section', { class: 'rayon', id: `rayon-${id}` }, h('h2', {}, titre), contenu);
-  montrer(barreHaut(), h('section', { class: 'page page-boutique' }, h('h1', {}, 'La boutique'),
+  montrer(barreHaut(), ecransJardin.sousOnglets('boutique'), h('section', { class: 'page page-boutique' }, h('h1', {}, 'La boutique'),
     h('p', { class: 'page-sous' }, estRose() ? 'Tes canettes de Ratio se gagnent en finissant des épreuves.' : 'Tes jetons de présence se gagnent en finissant des épreuves.'),
     segments,
     rayon('skins', 'Skins de Lexou', skinsDuHibou()),
@@ -2325,7 +2439,7 @@ function reglagesAmis(moi) {
     } }));
   const prefs = (cle) => (v) => { n[cle] = v; return reglerProfil({ notifs: n }); };
   return h('div', { class: 'reglages' },
-    bouton('Montrer ma progression à mes amis', !moi.masquer, (v) => reglerProfil({ masquer: !v })),
+    bouton('Montrer ma progression et mon jardin à mes amis', !moi.masquer, (v) => reglerProfil({ masquer: !v })),
     bouton('Notifier les demandes d’ami', n.demandes, prefs('demandes')),
     bouton('Notifier les défis reçus et leurs résultats', n.defis, prefs('defis')),
     bouton('Notifier quand un ami finit son défi du jour', n.revisions, prefs('revisions')),
@@ -2383,6 +2497,7 @@ function ficheAmi(a) {
       ligne('Fiches maîtrisées', fmt(moi.maitrises), fmt(r.maitrises)),
       ligne('Séances', fmt(moi.seances), fmt(r.seances))))
       : h('p', { class: 'aide-claire' }, a.masque ? 'Cet ami garde sa progression pour lui.' : 'Pas encore de progression à comparer.'),
+    r?.j1 ? h('button', { class: 'bouton-fantome', 'data-visiter-jardin': '', onClick: () => { voile.remove(); son('carte'); aller('jardin', { ami: a, depuis: 'amis' }); } }, icone('jardin', 20), 'Visiter son jardin') : null,
     h('h3', {}, 'Lancer un défi'),
     h('p', { class: 'aide-claire' }, `Tu joues d’abord cinq épreuves. À la fin, ${a.pseudo || 'ton ami'} reçoit les mêmes questions et doit battre ton score. Si tu quittes avant la fin, rien n’est envoyé.`),
     blocDefis,
@@ -3026,7 +3141,7 @@ async function demarrer() {
   else matieres();
   if (rembourse) toast(`Anciennes tenues retirées : ${fmt(rembourse)} jetons remboursés.`);
   if (evenement?.type === 'sursis') toast(`${pluriel(evenement.n, 'sursis', 'sursis')} utilisé${evenement.n > 1 ? 's' : ''} : ta série est sauve.`);
-  if (modeTest()) window.__app = { etat: () => etat, chouette, TENUES, reagir, resultats, get ix() { return ix; }, aller, ouvrirMatiere, matieres, lancerDefi, releverDefi, sauver, rendreSon, NOMS_SONS, appliquerTheme, guideInstallation, lancer, tirerRound, aRattraper, lancerRevisionJour, composerRevision, lancerFragile, monClassement, cartePodium, lundi, jour, accueil, ficheCompte, coucou };
+  if (modeTest()) window.__app = { etat: () => etat, chouette, TENUES, reagir, resultats, get ix() { return ix; }, aller, ouvrirMatiere, matieres, lancerDefi, releverDefi, sauver, rendreSon, NOMS_SONS, appliquerTheme, guideInstallation, lancer, tirerRound, aRattraper, lancerRevisionJour, composerRevision, lancerFragile, zonesPartiel, roundsChambre, monClassement, cartePodium, lundi, jour, accueil, ficheCompte, coucou };
   setTimeout(surveillerFluidite, 1200);
   precharger();
 
