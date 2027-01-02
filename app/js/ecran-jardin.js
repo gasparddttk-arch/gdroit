@@ -23,7 +23,9 @@ export function creerEcranJardin(o) {
   // Un objet sur son morceau de terrain ; le sol, le ruisseau et l'allée montrent ce qu'ils donnent une fois assemblés.
   function apercu(type, l, ht, { biome = null, or = false } = {}) {
     if (type === 'terrain') return portrait(Object.keys(BIOMES).map((b, i) => ({ type, x: i % 3, y: 1 - Math.floor(i / 3), biome: b })), l, ht);
-    if (OBJETS[type]?.raccord) return portrait([[0, 0], [1, 0], [1, 1], [2, 1]].map(([x, y]) => ({ type, x, y, biome: 'prairie' })).concat([[0, 1], [2, 0]].map(([x, y]) => ({ type: 'terrain', x, y, biome: 'prairie' }))), l, ht);
+    const sol = (l2) => l2.map(([x, y]) => ({ type: 'terrain', x, y, biome: 'prairie' }));
+    if (type === 'pont') return portrait([{ type, x: 1, y: 1 }, { type: 'ruisseau', x: 1, y: 0 }, { type: 'ruisseau', x: 1, y: 2 }, { type: 'allee', x: 0, y: 1 }, { type: 'allee', x: 2, y: 1 }].map((q) => ({ ...q, biome: 'prairie' })).concat(sol([[0, 0], [2, 0], [0, 2], [2, 2]])), l, ht, { nu: true });
+    if (OBJETS[type]?.raccord) return portrait([[0, 0], [1, 0], [1, 1], [2, 1]].map(([x, y]) => ({ type, x, y, biome: 'prairie' })).concat(sol([[0, 1], [2, 0]])), l, ht, { nu: true });
     return portrait([{ type, x: 0, y: 0, biome: biome || biomeNatif(type), or }], l, ht);
   }
   const nomObjet = (q) => (estMonument(q.type) ? ficheMonument(q.cle || q.id).nom : OBJETS[q.type].nom);
@@ -107,7 +109,7 @@ export function creerEcranJardin(o) {
           h('span', { class: 'jd-vignette bleu' }, imageObjet(nomImage(bleu))),
           h('span', { class: 'jd-txt' }, h('b', {}, 'À gagner'), h('small', {}, `${Math.round(bleu.part * 100)} % acquis`), h('span', { class: 'jauge', 'aria-hidden': 'true' }, h('i', { style: `transform:scaleX(${bleu.part.toFixed(3)})` })))) : null));
     }
-    const nuancier = (actuel, choisir) => h('div', { class: 'jd-biomes', role: 'group', 'aria-label': 'Choisir le sol' }, Object.entries(BIOMES).map(([id, nom]) => h('button', { class: id === actuel ? 'actif' : '', 'data-biome': id, 'aria-pressed': String(id === actuel), onClick: () => { son('tap'); choisir(id); } }, h('img', { src: adresse(`s-${id}1`), alt: '', draggable: 'false' }), h('span', {}, nom))));
+    const nuancier = (actuel, choisir) => h('div', { class: 'jd-biomes', role: 'group', 'aria-label': 'Choisir le sol' }, Object.entries(BIOMES).map(([id, nom]) => h('button', { class: id === actuel ? 'actif' : '', 'data-biome': id, 'aria-pressed': String(id === actuel), onClick: () => { son('tap'); choisir(id); } }, h('img', { src: adresse(`sol-${id}`), alt: '', draggable: 'false' }), h('span', {}, nom))));
     const barre = (titre, aide, ...reste) => h('div', { class: 'jd-carte jd-tenir', role: 'group', 'aria-label': titre }, h('p', {}, h('b', {}, titre), h('small', {}, aide)), ...reste);
     const REPOS = ami ? 10 : 4;
     function entrer() { document.body.classList.add('jd-pose'); bas.className = 'jd-bas pose'; scene.decaler(-70, 260); }
@@ -258,7 +260,7 @@ export function creerEcranJardin(o) {
     await attendre(duree(500)); if (!document.querySelector('.page-jardin')) return;
     feuille('Ton jardin', (fermer) => [
       h('p', {}, gagnes.length ? `${gagnes.length > 1 ? `Tes ${gagnes.length} audiences gagnées ont` : 'Ta première audience gagnée a'} déjà dressé ${gagnes.length > 1 ? 'leurs monuments' : 'son monument'}. Chaque nouvelle chambre en ajoutera un.` : 'Chaque audience gagnée y dresse un monument tiré d’un arrêt du cours.'),
-      h('p', {}, 'Le terrain s’agrandit case par case, et tu choisis le biome de chacune : prairie, neige, garrigue, mer. Chaque séance finie en offre une.'),
+      h('p', {}, 'Le terrain s’agrandit case par case, et tu choisis le biome de chacune. Entoure une case de son propre biome : il peut y arriver quelque chose. Chaque séance finie en offre une.'),
       h('div', { class: 'jd-actions' }, h('button', { class: 'bouton-or', 'data-jardin-commencer': '', onClick: () => { fermer(); son('tap'); etaler('terrain', 'sousbois'); } }, 'Poser mes six premières cases')),
     ], { classe: 'jd-fiche' });
   }
@@ -281,11 +283,12 @@ export function creerEcranJardin(o) {
       h('h2', { class: 'jd-rayon' }, 'Agrandir le terrain'),
       h('article', { class: 'jd-terrain' },
         h('span', { class: 'jd-scene' }, apercu('terrain', 340, 190)),
-        h('p', {}, 'Une case, le biome de ton choix. Tu peux en changer quand tu veux.'),
+        h('p', {}, 'Une case, le biome de ton choix, et tu peux en changer. Au cœur d’un grand biome, il arrive des surprises.'),
         h('div', { class: 'jd-vedette-actions' },
           h('button', { class: 'prix', 'data-jardin-achat': 'terrain', disabled: etat.jetons < terrain.prix, onClick: acheter(terrain), 'aria-label': `Acheter une case pour ${o.monnaie(terrain.prix)}` }, '1 case', h('i', { class: 'jeton' }), terrain.prix),
           h('button', { class: 'prix', 'data-jardin-lot': '', disabled: etat.jetons < LOT.prix, onClick: acheter(terrain, LOT.n), 'aria-label': `Acheter ${LOT.n} cases pour ${o.monnaie(LOT.prix)}` }, `${LOT.n} cases`, h('i', { class: 'jeton' }), LOT.prix),
           placer(terrain))),
+      h('h2', { class: 'jd-rayon' }, 'Relier les cases'),
       h('ul', { class: 'jd-etal' }, chemins.map(article)),
       h('h2', { class: 'jd-rayon' }, 'Aujourd’hui seulement'),
       h('ul', { class: 'jd-etal' }, r.autres.map(article))));

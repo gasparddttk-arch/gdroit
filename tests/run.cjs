@@ -2117,16 +2117,28 @@ async function execGroupe1(b, PORT, erreurs) {
       // Les règles de pose : ce qui flotte veut de l'eau, un ruisseau ne traverse pas la mer, deux objets ne se chevauchent pas.
       e.jardin = vide({ a: ['terrain', 0, 0, 'mer'], b: ['terrain', 1, 0, 'prairie'], c: ['mare', 4, 4, 'prairie'] });
       const regles = { bateauEau: J.peutPoser('voilier', 0, 0), bateauHerbe: J.peutPoser('voilier', 1, 0), bateauVide: J.peutPoser('voilier', 9, 9), ruisseauMer: J.peutPoser('ruisseau', 0, 0), ruisseauHerbe: J.peutPoser('ruisseau', 1, 0), dessus: J.peutPoser('buis', 5, 5), terrainDouble: J.peutPoser('terrain', 1, 0), terrainSousObjet: J.peutPoser('terrain', 5, 5), voisin: J.biomeConseille('buis', -1, 0), seul: J.biomeConseille('lavande', -9, 9) };
+      // Les motifs : deux cases voisines ne se ressemblent jamais, chaque motif a son image ; les surprises n'arrivent qu'au cœur d'un biome.
+      const R = (await import('./js/jardin-reperes.js')).REPERES; const sol = new Map(); for (let x = 0; x < 14; x++) for (let y = 0; y < 14; y++) sol.set(`${x},${y}`, { biome: 'prairie' });
+      const mo = (x, y) => J.motif(x, y, 'prairie', sol); let pareils = 0; let rares = 0; let sansImage = 0; const coin = mo(0, 0);
+      for (let x = 0; x < 14; x++) for (let y = 0; y < 14; y++) { const a = mo(x, y); if (x < 13 && a === mo(x + 1, y)) pareils++; if (y < 13 && a === mo(x, y + 1)) pareils++; if (a > 6) { rares++; if (!x || !y || x === 13 || y === 13) pareils += 100; } }
+      for (const b of Object.keys(J.BIOMES)) { for (const k of '12345678abc') if (!R[`${b}-${k}`]) sansImage++; if (!R[`sol-${b}`]) sansImage++; }
+      for (const k of Object.keys(J.OBJETS)) if (!J.OBJETS[k].suite && !R[k]) sansImage++; for (const k of Object.keys(J.MONUMENTS)) for (const f of ['', '-or', '-plan']) if (!R[k + f]) sansImage++;
+      for (const t of ['ruisseau', 'allee', 'cloture', 'haie', 'muret']) for (let k = 0; k < 16; k++) if (!R[`${t}-${k}`]) sansImage++;
+      // Les raccords : l'allée passe sur le pont, le ruisseau dessous, et il se jette dans la mer.
+      const po = [['pont', 1, 1], ['ruisseau', 1, 0], ['ruisseau', 1, 2], ['allee', 0, 1], ['allee', 2, 1], ['terrain', 1, 3, 'mer']].map(([type, x, y, biome], i) => ({ id: `z${i}`, type, x, y, n: 1, biome: biome || 'prairie', sol: type === 'terrain' })); const carte = J.carteDuSol(po);
+      const raccords = po.slice(0, 5).map((q) => J.raccord(q, po, carte));
       e.jardin = JSON.parse(garde);
       const base = { jetons: 100, jardin: { inv: { banc: 1 }, pose: { a: ['buis', 0, 0], b: ['banc', 1, 1] }, gagnes: { 'admin.1.1': 1 } }, modifie: 1 };
       const t1 = { ...base, jetons: 82, jardin: { inv: { banc: 2 }, pose: { a: ['buis', 5, 5] }, gagnes: { 'admin.1.1': 2 } }, modifie: 2 };
       const t2 = { ...base, jetons: 88, jardin: { inv: { banc: 1, rosiers: 1 }, pose: { a: ['buis', 0, 0], b: ['banc', 1, 1], c: ['pin', 3, 3] }, gagnes: { 'admin.1.1': 1, 'admin.1.2': 1 } }, modifie: 3 };
       const types = new Set(); for (const [m, n] of [['admin.1', 15], ['oblig.1', 19]]) for (let z = 1; z <= n; z++) types.add(J.typeDe(`${m}.${z}`));
-      return { ...o, code, relu, regles, longueurs: Object.values(plein).map((x) => x.length), taille: JSON.stringify(plein).length, fusion: F.fusionner3(base, t1, t2), types: types.size };
+      return { ...o, code, relu, regles, pareils, rares, sansImage, coin, raccords, longueurs: Object.values(plein).map((x) => x.length), taille: JSON.stringify(plein).length, fusion: F.fusionner3(base, t1, t2), types: types.size };
     });
-    assert.deepEqual(calcul.biomes, Array(8).fill(6), 'un objet par biome chaque jour'); assert.deepEqual(calcul.promos, Array(8).fill(1), 'une promotion par jour'); assert.deepEqual(calcul.permanents, ['terrain', 'ruisseau', 'allee']);
+    assert.deepEqual(calcul.biomes, Array(8).fill(6), 'un objet par biome chaque jour'); assert.deepEqual(calcul.promos, Array(8).fill(1), 'une promotion par jour'); assert.deepEqual(calcul.permanents, ['terrain', 'ruisseau', 'allee', 'pont', 'cloture', 'haie', 'muret']);
     assert.equal(calcul.manquants, 0, 'chaque biome montre tous ses objets en une semaine'); assert(calcul.familles.every((n) => n >= 4)); assert(calcul.memeJour, 'la même boutique toute la journée'); assert(calcul.dimanche >= 1, 'moitié prix le dimanche');
     assert.deepEqual(calcul.relu.sort(), [['allee', -32, 31, 'rivage', false], ['mare', 20, -31, 'prairie', false], ['paravent', -3, 1, 'neige', true], ['terrain', 0, 0, 'mer', false], ['terrain', 1, 0, 'mer', false], ['terrain', 2, 0, 'garrigue', false]], 'le jardin d’un ami se relit à l’identique');
+    assert.equal(calcul.pareils, 0, 'pas deux cases voisines pareilles'); assert(calcul.rares >= 8 && calcul.rares <= 45, `surprises : ${calcul.rares}`); assert.equal(calcul.sansImage, 0, 'chaque motif, raccord et objet a son image');
+    assert.deepEqual(calcul.raccords, ['pont-x', 'ruisseau-2', 'ruisseau-10', 'allee-1', 'allee-4']);
     assert.deepEqual(calcul.regles, { bateauEau: true, bateauHerbe: false, bateauVide: true, ruisseauMer: false, ruisseauHerbe: true, dessus: false, terrainDouble: false, terrainSousObjet: true, voisin: 'mer', seul: 'garrigue' });
     assert(calcul.longueurs.every((n) => n <= 60) && calcul.taille < 1500, `résumé trop long : ${calcul.longueurs}`);
     assert.equal(calcul.fusion.jetons, 70, 'les achats des deux téléphones sont payés'); assert.deepEqual(calcul.fusion.jardin.inv, { banc: 2, rosiers: 1 });

@@ -43,43 +43,49 @@ const PARTICULIERS = {
 };
 
 // Les biomes : le sol de chaque case, au choix de l'étudiant.
+// L'ordre des biomes sert au codage des jardins pour les amis : il ne change pas.
 export const BIOMES = { prairie: 'Prairie', sousbois: 'Sous-bois', neige: 'Neige', garrigue: 'Garrigue', rivage: 'Rivage', mer: 'Mer' };
+const SOLS = Object.keys(BIOMES);
 // Les objets de la boutique. n : côté en cases ; biome : le sol qu'ils apportent si on les pose dans le vide.
 // Les prix sont en jetons, une journée en rapporte trente au plus par matière.
 export const OBJETS = {
   // Toujours en vente, et posés à la suite : on touche les cases l'une après l'autre.
   terrain: { nom: 'Case de terrain', prix: 3, n: 1, biome: 'prairie', suite: true, txt: 'Tu choisis son biome en la posant, et tu peux en changer.' },
-  ruisseau: { nom: 'Ruisseau', prix: 5, n: 1, biome: 'prairie', suite: true, raccord: 'r', txt: 'Les cases voisines se raccordent toutes seules.' },
-  allee: { nom: 'Allée', prix: 4, n: 1, biome: 'prairie', suite: true, raccord: 'a', txt: 'Des dalles qui se suivent, dans tous les biomes.' },
-  rosiers: { nom: 'Les rosiers', prix: 12, n: 1, biome: 'prairie', txt: 'Trois rosiers dans un bac de pierre.' },
-  buis: { nom: 'Le buis taillé', prix: 15, n: 1, biome: 'prairie', txt: 'Dans sa caisse bleue.' },
-  banc: { nom: 'Le banc du lecteur', prix: 18, n: 1, biome: 'prairie', txt: 'Quelqu’un y a oublié ses codes.' },
-  tilleul: { nom: 'Le tilleul', prix: 22, n: 1, biome: 'prairie', txt: 'Un peu d’ombre pour réviser.' },
+  ruisseau: { nom: 'Ruisseau', prix: 5, n: 1, biome: 'prairie', suite: true, raccord: true, plat: true, txt: 'Il tourne, se divise et se jette dans la mer tout seul.' },
+  allee: { nom: 'Allée', prix: 4, n: 1, biome: 'prairie', suite: true, raccord: true, plat: true, txt: 'Des dalles qui se suivent, dans tous les biomes.' },
+  pont: { nom: 'Pont', prix: 12, n: 1, biome: 'prairie', suite: true, raccord: true, txt: 'À poser là où l’allée croise le ruisseau.' },
+  cloture: { nom: 'Clôture', prix: 4, n: 1, biome: 'prairie', suite: true, raccord: true, txt: 'Deux lisses de bois et un poteau par case.' },
+  haie: { nom: 'Haie', prix: 5, n: 1, biome: 'prairie', suite: true, raccord: true, txt: 'Taillée au cordeau, avec quelques fleurs.' },
+  muret: { nom: 'Muret', prix: 5, n: 1, biome: 'garrigue', suite: true, raccord: true, txt: 'En pierres sèches, comme dans le Midi.' },
+  rosiers: { nom: 'Les rosiers', prix: 12, n: 1, biome: 'prairie', txt: 'Trois rosiers sur tige dans un bac de pierre.' },
+  buis: { nom: 'Le buis taillé', prix: 15, n: 1, biome: 'prairie', txt: 'En spirale, dans sa caisse bleue de château.' },
+  banc: { nom: 'Le banc du lecteur', prix: 18, n: 1, biome: 'prairie', txt: 'Quelqu’un y a oublié ses codes et son chapeau.' },
+  tilleul: { nom: 'Le tilleul', prix: 22, n: 1, biome: 'prairie', txt: 'Une banquette fait le tour du tronc, à l’ombre.' },
   niche: { nom: 'La niche de Thérond', prix: 40, n: 1, biome: 'prairie', ref: 'CE, 4 mars 1910, Thérond', txt: 'Montpellier confie à M. Thérond la capture des chiens errants. C’est un service public.' },
-  mare: { nom: 'La mare aux nénuphars', prix: 90, n: 2, biome: 'prairie', txt: 'Quatre cases d’eau, et une grenouille.' },
-  chene: { nom: 'Le chêne de Saint Louis', prix: 100, n: 2, biome: 'prairie', txt: 'Joinville raconte que le roi rendait la justice sous un chêne, à Vincennes.' },
-  fontaine: { nom: 'La fontaine du Palais', prix: 120, n: 2, biome: 'prairie', txt: 'La pièce maîtresse. Il faut économiser.' },
-  pin: { nom: 'Le grand sapin', prix: 16, n: 1, biome: 'sousbois', txt: 'Il tient toute l’année.' },
-  champignons: { nom: 'Les champignons', prix: 18, n: 1, biome: 'sousbois', txt: 'À ne pas cueillir.' },
+  mare: { nom: 'La mare aux nénuphars', prix: 90, n: 2, biome: 'prairie', txt: 'Un ponton, une barque et une grenouille.' },
+  chene: { nom: 'Le chêne de Saint Louis', prix: 100, n: 2, biome: 'prairie', txt: 'Joinville raconte que le roi rendait la justice sous un chêne, à Vincennes. Son siège est resté au pied.' },
+  fontaine: { nom: 'La fontaine du Palais', prix: 120, n: 2, biome: 'prairie', txt: 'Deux vasques, et des pièces au fond.' },
+  pin: { nom: 'Le grand sapin', prix: 16, n: 1, biome: 'sousbois', txt: 'Avec une mangeoire pour les mésanges.' },
+  champignons: { nom: 'Les champignons', prix: 18, n: 1, biome: 'sousbois', txt: 'Le plus grand a une porte et une fenêtre.' },
   sapins: { nom: 'Les trois sapins', prix: 24, n: 1, biome: 'sousbois', txt: 'De quoi faire une vraie forêt en quelques cases.' },
   vipere: { nom: 'La vipère de Terrier', prix: 45, n: 1, biome: 'sousbois', ref: 'CE, 6 févr. 1903, Terrier', txt: 'Le département promet une prime par vipère tuée, puis refuse de payer.' },
   cabane: { nom: 'La cabane en rondins', prix: 110, n: 2, biome: 'sousbois', txt: 'Le poêle est allumé.' },
   sapinsneige: { nom: 'Les sapins enneigés', prix: 24, n: 1, biome: 'neige', txt: 'Trois sapins sous la neige.' },
   reverbere: { nom: 'Le réverbère de Bordeaux', prix: 30, n: 1, biome: 'neige', ref: 'CE, 30 mars 1916, Compagnie générale d’éclairage de Bordeaux', txt: 'Le prix du charbon s’envole pendant la guerre. La compagnie doit continuer, et la ville l’indemnise : c’est l’imprévision.' },
-  bonhomme: { nom: 'Le bonhomme en robe', prix: 35, n: 1, biome: 'neige', txt: 'Avocat au barreau des neiges.' },
-  igloo: { nom: 'L’igloo', prix: 110, n: 2, biome: 'neige', txt: 'Au calme pour réviser.' },
+  bonhomme: { nom: 'Le bonhomme en robe', prix: 35, n: 1, biome: 'neige', txt: 'Avocat au barreau des neiges, dossier sous le bras.' },
+  igloo: { nom: 'L’igloo', prix: 110, n: 2, biome: 'neige', txt: 'Le feu est allumé, les skis sont plantés devant.' },
   lavande: { nom: 'La lavande', prix: 14, n: 1, biome: 'garrigue', txt: 'Trois rangs bien droits.' },
-  cypres: { nom: 'Les cyprès', prix: 20, n: 1, biome: 'garrigue', txt: 'Deux cyprès, un grand et un petit.' },
-  olivier: { nom: 'L’olivier', prix: 24, n: 1, biome: 'garrigue', txt: 'Il était là avant tout le monde.' },
+  cypres: { nom: 'Les cyprès', prix: 20, n: 1, biome: 'garrigue', txt: 'Deux cyprès et une jarre.' },
+  olivier: { nom: 'L’olivier', prix: 24, n: 1, biome: 'garrigue', txt: 'Le filet est déjà tendu pour la récolte.' },
   morris: { nom: 'La colonne de Benjamin', prix: 38, n: 1, biome: 'garrigue', ref: 'CE, 19 mai 1933, Benjamin', txt: 'Le maire de Nevers interdit une conférence littéraire. L’interdiction allait trop loin : elle est annulée.' },
   moulin: { nom: 'Le moulin de Sans-Souci', prix: 120, n: 2, biome: 'garrigue', txt: 'Selon la légende, un meunier tient tête au roi de Prusse, qui veut son moulin : « Il y a des juges à Berlin. »' },
-  barque: { nom: 'La barque', prix: 20, n: 1, biome: 'rivage', txt: 'Échouée là depuis l’été.' },
+  barque: { nom: 'La barque', prix: 20, n: 1, biome: 'rivage', txt: 'Échouée là depuis l’été, rames comprises.' },
   palmier: { nom: 'Le palmier', prix: 24, n: 1, biome: 'rivage', txt: 'Il penche du côté du soleil.' },
-  parasol: { nom: 'Le parasol', prix: 26, n: 1, biome: 'rivage', txt: 'Un drap, un livre, et le code dans le sac.' },
+  parasol: { nom: 'Le parasol', prix: 26, n: 1, biome: 'rivage', txt: 'Un transat, une limonade, et le code dans le sac.' },
   dirigeable: { nom: 'Le ballon de Clément-Bayard', prix: 60, n: 1, biome: 'rivage', ref: 'Cass. req., 3 août 1915, Clément-Bayard', txt: 'Un voisin dresse des piques pour crever les dirigeables. C’est un abus de droit.' },
   phare: { nom: 'Le phare', prix: 120, n: 2, biome: 'rivage', txt: 'L’ordonnance de la Marine de 1681 disait déjà où finit le rivage de la mer.' },
-  rocher: { nom: 'Les rochers', prix: 14, n: 1, biome: 'mer', marin: true, txt: 'Pour que la mer ne soit pas vide.' },
-  bouee: { nom: 'La bouée', prix: 22, n: 1, biome: 'mer', marin: true, txt: 'Elle marque l’entrée du port.' },
+  rocher: { nom: 'Les rochers', prix: 14, n: 1, biome: 'mer', marin: true, txt: 'Couverts de moules.' },
+  bouee: { nom: 'La bouée', prix: 22, n: 1, biome: 'mer', marin: true, txt: 'Elle éclaire l’entrée du port.' },
   voilier: { nom: 'Le voilier', prix: 45, n: 1, biome: 'mer', marin: true, txt: 'Vent dans les voiles.' },
   ile: { nom: 'L’île au coffre', prix: 110, n: 2, biome: 'mer', marin: true, txt: 'Celui qui découvre par hasard un trésor chez autrui en garde la moitié (Code civil, art. 716).' },
 };
@@ -143,13 +149,45 @@ export function carteDuSol(liste = poses()) {
   for (const o of liste) if (o.sol) { const k = `${o.x},${o.y}`; c.set(k, { biome: o.biome, dessus: c.has(k), id: o.id }); }
   return c;
 }
+// --- Le motif de chaque case de terrain ---------------------------------------------------------------------------------
+// Une case sur deux porte un motif, l'autre respire (herbes, galets, rides). Le motif dépend de la place : deux voisines
+// ne se ressemblent jamais, et une case entourée de son propre biome peut cacher une surprise (7 et 8).
+const mod = (a, n) => ((a % n) + n) % n;
+export function motif(x, y, biome, sol) {
+  const g = SOLS.indexOf(biome) + 1; const u = Math.floor((x + y) / 2); const v = Math.floor((x - y) / 2);
+  if ((mod(x + y, 2) === 0) === (hasard(x, y, 20 + g) < .14)) return 'abc'[mod(u + 2 * v + g, 3)];
+  const entouree = [[1, 0], [-1, 0], [0, 1], [0, -1]].every(([a, b]) => sol.get(`${x + a},${y + b}`)?.biome === biome);
+  if (entouree && hasard(x, y, 40 + g) < .42) return hasard(x, y, 60 + g) < .5 ? 7 : 8;
+  return 1 + mod(u + 2 * v + g + 3 * mod(x + y, 2), 6);
+}
+// --- Ce qui se raccorde ----------------------------------------------------------------------------------------------------
+const VOISINS = [[1, 0], [0, 1], [-1, 0], [0, -1]];
+const typeEn = (liste, x, y) => liste.find((q) => !q.sol && !q.plan && x >= q.x && x < q.x + q.n && y >= q.y && y < q.y + q.n);
+// Le pont enjambe le ruisseau : il suit l'autre axe.
+export function sensDuPont(o, liste) {
+  const a = (i) => typeEn(liste, o.x + VOISINS[i][0], o.y + VOISINS[i][1])?.type;
+  if (a(1) === 'ruisseau' || a(3) === 'ruisseau') return 'x';
+  if (a(0) === 'ruisseau' || a(2) === 'ruisseau') return 'y';
+  return a(1) === 'allee' || a(3) === 'allee' ? 'y' : 'x';
+}
+// Le numéro du raccord : 1 vers x+, 2 vers y+, 4 vers x-, 8 vers y-.
+export function raccord(o, liste, sol = null) {
+  if (o.type === 'pont') return `pont-${sensDuPont(o, liste)}`;
+  let m = 0;
+  VOISINS.forEach(([dx, dy], i) => {
+    const q = typeEn(liste, o.x + dx, o.y + dy); const axe = i % 2 ? 'y' : 'x';
+    const relie = q?.type === o.type || (q?.type === 'pont' && (o.type === 'allee' ? sensDuPont(q, liste) === axe : o.type === 'ruisseau' && sensDuPont(q, liste) !== axe)) || (o.type === 'ruisseau' && !q && sol?.get(`${o.x + dx},${o.y + dy}`)?.biome === 'mer') || (o.type === 'ruisseau' && q?.type === 'mare');
+    if (relie) m |= 1 << i;
+  });
+  return `${o.type}-${m}`;
+}
 export const surTerrain = (type, x, y, liste = poses()) => { const n = cotes(type); const sols = liste.filter((o) => o.sol); for (let i = 0; i < n; i++) for (let k = 0; k < n; k++) if (!sols.some((o) => o.x === x + i && o.y === y + k)) return false; return true; };
 export function peutPoser(type, x, y, sauf = null, liste = poses()) {
   const n = cotes(type); const sol = estSol(type);
   if (x < -BORD || y < -BORD || x + n > BORD || y + n > BORD) return false;
   // Un bateau ou un rocher ne se pose que sur l'eau, ou dans le vide.
   if (OBJETS[type]?.marin && liste.some((o) => o.sol && o.biome !== 'mer' && recouvre({ x, y, n }, o))) return false;
-  // Un ruisseau ou une allée ne traverse pas la mer.
+  // Ni ruisseau, ni allée, ni clôture au milieu de la mer.
   if (OBJETS[type]?.raccord && liste.some((o) => o.sol && o.biome === 'mer' && recouvre({ x, y, n }, o))) return false;
   return !liste.some((o) => o.id !== sauf && !o.plan && o.sol === sol && recouvre({ x, y, n }, o));
 }
@@ -253,8 +291,7 @@ const A64 = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_';
 // L'ordre ne doit jamais changer : on ajoute seulement à la fin.
 const CODES = ['ruisseau', 'allee', 'rosiers', 'lavande', 'buis', 'banc', 'pin', 'tilleul', 'parasol', 'reverbere', 'bonhomme', 'morris', 'niche', 'vipere', 'dirigeable', 'mare', 'chene', 'fontaine',
   'wagonnet', 'paravent', 'avion', 'kiosque', 'voiture', 'barbier', 'bac', 'portail', 'canal', 'pioche', 'cheval', 'photo', 'chevalet', 'pompe', 'lettres', 'code', 'liberte', 'urne', 'justice', 'arche', 'colonne', 'horloge', 'stele',
-  'champignons', 'sapins', 'cabane', 'sapinsneige', 'igloo', 'cypres', 'olivier', 'moulin', 'barque', 'palmier', 'phare', 'rocher', 'bouee', 'voilier', 'ile'];
-const SOLS = Object.keys(BIOMES); // même règle : l'ordre ne change pas
+  'champignons', 'sapins', 'cabane', 'sapinsneige', 'igloo', 'cypres', 'olivier', 'moulin', 'barque', 'palmier', 'phare', 'rocher', 'bouee', 'voilier', 'ile', 'pont', 'cloture', 'haie', 'muret'];
 const PAR_CHAINE = 15; const CHAINES = 9;
 const enChaines = (l, lettre) => { const o = {}; for (let k = 0; k * PAR_CHAINE < l.length && k < CHAINES; k++) o[`${lettre}${k + 1}`] = l.slice(k * PAR_CHAINE, (k + 1) * PAR_CHAINE).join(''); return o; };
 export function coderJardin() {

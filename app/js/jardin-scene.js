@@ -1,16 +1,22 @@
 // Le dessin du jardin : un quadrillage vide vu de trois quarts, sur un seul canvas, qu'on fait glisser et qu'on agrandit.
-// Chaque case est un bloc : ses côtés et son contour sont tracés ici, son dessus et les objets sont des images.
+// Le sol est tracé ici, d'une couleur continue : les lisières ondulent d'une case à l'autre, l'eau borde la terre d'écume.
+// Les motifs, les raccords et les objets sont des images posées dessus.
 // Rien ne tourne en boucle : on redessine seulement quand quelque chose bouge.
 import { REPERES } from './jardin-reperes.js';
-import { hasard, peutPoser, carteDuSol, cotes, BORD, OBJETS } from './jardin.js';
+import { hasard, peutPoser, carteDuSol, motif, raccord, cotes, BORD, OBJETS } from './jardin.js';
 
 const S = 80; // pixels par unité de case au zoom 1 ; les images sont faites pour 160
 const R2 = Math.SQRT2;
 const ZOOM = [.42, 1.5];
 const EPAISSEUR = .2; // hauteur des blocs, en unités de case
 const DOSSIER = 'img/jardin/';
-// Les deux côtés visibles d'un bloc : face à gauche, face à droite.
-const COTES = { prairie: ['#7FA650', '#5F8540'], sousbois: ['#5B8450', '#42683C'], neige: ['#BFCBE0', '#98A7C6'], garrigue: ['#B9A05E', '#927B45'], rivage: ['#D3BA80', '#AE9562'], mer: ['#4AA3BC', '#327F98'] };
+// Les couleurs d'un biome : le dessus, ses taches claires et foncées, puis les deux côtés visibles du bloc.
+const TEINTES = {
+  prairie: ['#B4DD84', '#C4E799', '#A4D272', '#7FA650', '#5F8540'], sousbois: ['#7DB36F', '#8EC17D', '#6DA361', '#5B8450', '#42683C'], neige: ['#EDF2FC', '#FFFFFF', '#DCE7F7', '#BFCBE0', '#98A7C6'],
+  garrigue: ['#F4D795', '#FAE3AC', '#E9C87F', '#B9A05E', '#927B45'], rivage: ['#FCEBB6', '#FFF5D2', '#F2DEA0', '#D3BA80', '#AE9562'], mer: ['#79CDEB', '#90D9F2', '#63C0E2', '#4AA3BC', '#327F98'],
+};
+// Qui déborde sur qui : chaque biome mord un peu sur ceux qui le précèdent.
+const ORDRE = ['mer', 'rivage', 'garrigue', 'prairie', 'sousbois', 'neige'];
 
 const images = new Map();
 export function image(nom, pret) {
@@ -33,7 +39,7 @@ function masque(nom) {
   masques.set(nom, m); return m;
 }
 
-export const nomImage = (o) => (o.sol || o.type === 'terrain' ? `s-${o.biome || 'prairie'}1` : OBJETS[o.type]?.raccord ? `${OBJETS[o.type].raccord}-5` : `${o.type}${o.plan ? '-plan' : o.or ? '-or' : ''}`);
+export const nomImage = (o) => (o.sol || o.type === 'terrain' ? `sol-${o.biome || 'prairie'}` : o.type === 'pont' ? 'pont-x' : OBJETS[o.type]?.raccord ? `${o.type}-5` : `${o.type}${o.plan ? '-plan' : o.or ? '-or' : ''}`);
 
 // Une image posée sur la grille. vers : passage de la grille à l'écran, z : le zoom.
 function coller(ctx, vers, z, nom, x, y, pret, { alpha = 1, leve = 0, echelle = 1, cadre = null } = {}) {
@@ -45,44 +51,89 @@ function coller(ctx, vers, z, nom, x, y, pret, { alpha = 1, leve = 0, echelle = 
 }
 function quad(ctx, pts, couleur) { ctx.beginPath(); pts.forEach(([a, b], i) => (i ? ctx.lineTo(a, b) : ctx.moveTo(a, b))); ctx.closePath(); ctx.fillStyle = couleur; ctx.fill(); }
 const hauteurBloc = (z) => EPAISSEUR * S * z * .866;
-// Le sol : les côtés visibles, les dessus du fond vers l'avant, puis le contour de l'ensemble, du même brun que les objets.
-function tracerSol(ctx, vers, z, sol, pret, { garder = () => true, leve = () => 0, cadre = null } = {}) {
+// --- Le sol ------------------------------------------------------------------------------------------------------------
+// Un bruit doux, continu d'une case à l'autre : il fait onduler les lisières.
+function onde(x, y) {
+  const X = Math.floor(x); const Y = Math.floor(y); const d = (t) => t * t * (3 - 2 * t); const a = d(x - X); const b = d(y - Y);
+  return (hasard(X, Y, 9) * (1 - a) + hasard(X + 1, Y, 9) * a) * (1 - b) + (hasard(X, Y + 1, 9) * (1 - a) + hasard(X + 1, Y + 1, 9) * a) * b;
+}
+const debord = (x, y) => .05 + .1 * onde(x * 2.3 + 7, y * 2.3 - 3);
+function rond(chemin, x, y, a, b = a) { chemin.moveTo(x + a, y); chemin.ellipse(x, y, a, b, 0, 0, Math.PI * 2); }
+// Les bandes par lesquelles les cases d'un biome débordent sur leurs voisines choisies par sur(biome).
+function lisieres(chemin, cases, sol, sur, plus = 0) {
+  let n = 0; const vu = new Set();
+  for (const [x, y] of cases) for (const [dx, dy] of [[1, 0], [0, 1], [-1, 0], [0, -1]]) {
+    const v = sol.get(`${x + dx},${y + dy}`); if (!v || !sur(v.biome)) continue; n++;
+    const pts = []; for (let i = 0; i <= 8; i++) { const t = i / 8; const px = dx ? x + (dx > 0 ? 1 : 0) : x + t; const py = dx ? y + t : y + (dy > 0 ? 1 : 0); const e = debord(px, py) + plus; pts.push([px + dx * e, py + dy * e]); }
+    const a = dx ? [x + (dx > 0 ? .98 : .02), y + 1] : [x + 1, y + (dy > 0 ? .98 : .02)]; const b = dx ? [a[0], y] : [x, a[1]]; const tout = [...pts, a, b];
+    // Toutes les bandes tournent dans le même sens, pour s'ajouter au lieu de se trouer.
+    let aire = 0; tout.forEach((p, i) => { const q = tout[(i + 1) % tout.length]; aire += p[0] * q[1] - q[0] * p[1]; }); if (aire < 0) tout.reverse();
+    tout.forEach((p, i) => (i ? chemin.lineTo(...p) : chemin.moveTo(...p))); chemin.closePath();
+    for (const t of [0, 1]) { const px = dx ? x + (dx > 0 ? 1 : 0) : x + t; const py = dx ? y + t : y + (dy > 0 ? 1 : 0); const k = `${px},${py}`; if (!vu.has(k)) { vu.add(k); rond(chemin, px, py, debord(px, py) + plus); } }
+  }
+  return n;
+}
+// Les tracés du sol, en coordonnées de grille : on ne les recalcule que si le terrain change.
+let dernierSol = { cle: null, traces: null };
+function tracesDuSol(sol, garder = true) {
+  const cle = [...sol].map(([k, v]) => k + v.biome[0] + v.biome[1]).join(';'); if (garder && dernierSol.cle === cle) return dernierSol.traces;
+  const par = Object.fromEntries(ORDRE.map((b) => [b, []])); const tout = new Path2D();
+  for (const [k, v] of sol) { const [x, y] = k.split(',').map(Number); par[v.biome].push([x, y]); tout.rect(x - .004, y - .004, 1.008, 1.008); }
+  const couches = [];
+  ORDRE.forEach((b, rang) => {
+    const cases = par[b]; if (!cases.length) return;
+    const avant = ORDRE.slice(0, rang); const aire = new Path2D(); const [dessus, clair, fonce, cote] = TEINTES[b];
+    // Au bord de l'eau : une eau plus claire, l'écume, puis le sable mouillé.
+    if (b !== 'mer') for (const [plus, couleur] of [[.17, '#A4E1F5'], [.085, '#FFFFFF'], ...(b === 'rivage' ? [[.03, '#EBCF8E']] : b === 'neige' ? [[.03, '#C6DDF4']] : [[.045, '#F0DA9C']])]) { const c = new Path2D(); if (lisieres(c, cases, sol, (v) => v === 'mer', plus)) couches.push([c, couleur]); }
+    const ombre = new Path2D(); if (lisieres(ombre, cases, sol, (v) => v !== 'mer' && avant.includes(v), .022)) couches.push([ombre, cote, .45]);
+    for (const [x, y] of cases) aire.rect(x - .004, y - .004, 1.008, 1.008);
+    lisieres(aire, cases, sol, (v) => avant.includes(v)); couches.push([aire, dessus]);
+    const taches = [new Path2D(), new Path2D()];
+    for (const [x, y] of cases) for (let i = 0; i < 2; i++) if (hasard(x, y, 70 + i) < .72) { const t = .14 + .3 * hasard(x, y, 80 + i); rond(taches[hasard(x, y, 90 + i) < .55 ? 0 : 1], x + hasard(x, y, 71 + i * 2), y + hasard(x, y, 75 + i * 2), t, t * .74); }
+    couches.push([taches[1], fonce, .55, aire], [taches[0], clair, .7, aire]);
+  });
+  const traces = { tout, couches }; if (garder) dernierSol = { cle, traces }; return traces;
+}
+// Les côtés d'un bloc, du fond vers l'avant, avec leur contour : une case plus proche les recouvre ensuite.
+function tracerSol(ctx, vers, z, sol, { garder = () => true, fixe = true } = {}) {
   const ep = hauteurBloc(z); const la = (x, y) => sol.has(`${x},${y}`);
-  const cases = [...sol].map(([k, v]) => { const [x, y] = k.split(',').map(Number); return { x, y, ...v, l: leve(v) }; }).filter((c) => garder(c.x, c.y)).sort((a, b) => (a.x - a.y) - (b.x - b.y));
+  const cases = [...sol].map(([k, v]) => { const [x, y] = k.split(',').map(Number); return { x, y, ...v }; }).filter((c) => garder(c.x, c.y)).sort((a, b) => (a.x - a.y) - (b.x - b.y));
   ctx.strokeStyle = 'rgba(70, 42, 34, .55)'; ctx.lineWidth = Math.max(.8, 1.3 * z); ctx.lineJoin = 'round';
   const ligne = (p, q, h = 0) => { ctx.moveTo(p[0], p[1] + h); ctx.lineTo(q[0], q[1] + h); }; const montant = (p) => { ctx.moveTo(...p); ctx.lineTo(p[0], p[1] + ep); };
-  // Les côtés d'abord, avec leur contour : une case plus proche les recouvre ensuite.
   for (const c of cases) {
-    const a = vers(c.x, c.y); const b = vers(c.x + 1, c.y); const d = vers(c.x + 1, c.y + 1); const [g, dr] = COTES[c.biome]; const h = .5 + c.l;
-    const devant = !la(c.x, c.y - 1); const droite = !la(c.x + 1, c.y);
-    if (devant) quad(ctx, [[a[0], a[1] - h], [b[0] + .3, b[1] - h], [b[0] + .3, b[1] + ep - c.l], [a[0], a[1] + ep - c.l]], g);
-    if (droite) quad(ctx, [[b[0] - .3, b[1] - h], [d[0], d[1] - h], [d[0], d[1] + ep - c.l], [b[0] - .3, b[1] + ep - c.l]], dr);
-    if (c.l || !(devant || droite)) continue;
+    const devant = !la(c.x, c.y - 1); const droite = !la(c.x + 1, c.y); if (!devant && !droite) continue;
+    const a = vers(c.x, c.y); const b = vers(c.x + 1, c.y); const d = vers(c.x + 1, c.y + 1); const t = TEINTES[c.biome];
+    if (devant) quad(ctx, [[a[0], a[1] - .5], [b[0] + .3, b[1] - .5], [b[0] + .3, b[1] + ep], [a[0], a[1] + ep]], t[3]);
+    if (droite) quad(ctx, [[b[0] - .3, b[1] - .5], [d[0], d[1] - .5], [d[0], d[1] + ep], [b[0] - .3, b[1] + ep]], t[4]);
     ctx.beginPath();
     if (devant) { ligne(a, b, ep); if (!la(c.x - 1, c.y) && !la(c.x - 1, c.y - 1)) montant(a); }
     if (droite) { ligne(b, d, ep); if (!la(c.x, c.y + 1) && !la(c.x + 1, c.y + 1)) montant(d); }
     if (devant && droite) montant(b);
     ctx.stroke();
   }
-  for (const c of cases) coller(ctx, vers, z, `s-${c.biome}${c.dessus ? 0 : 1 + Math.floor(hasard(c.x, c.y, 4) * 3)}`, c.x + .5, c.y + .5, pret, { echelle: 1.008, leve: c.l, cadre });
-  ctx.beginPath();
-  for (const c of cases) {
-    if (c.l) continue; const e = vers(c.x, c.y + 1);
-    if (!la(c.x - 1, c.y)) ligne(vers(c.x, c.y), e);
-    if (!la(c.x, c.y + 1)) ligne(e, vers(c.x + 1, c.y + 1));
-  }
+  // Le dessus : la grille est une transformation droite de l'écran, on peint donc directement en coordonnées de grille.
+  const { tout, couches } = tracesDuSol(sol, fixe); const k = S * z / R2; const [tx, ty] = vers(0, 0);
+  ctx.save(); ctx.transform(k, k / 2, k, -k / 2, tx, ty); ctx.save(); ctx.clip(tout);
+  for (const [chemin, couleur, alpha = 1, dans = null] of couches) { ctx.globalAlpha = alpha; ctx.fillStyle = couleur; if (dans) { ctx.save(); ctx.clip(dans); ctx.fill(chemin); ctx.restore(); } else ctx.fill(chemin); }
+  ctx.restore(); ctx.restore(); ctx.globalAlpha = 1;
+  // Un liseré clair sur les arêtes de devant, un trait brun sur celles du fond.
+  ctx.strokeStyle = 'rgba(255, 255, 255, .5)'; ctx.lineWidth = Math.max(.8, 1.5 * z); ctx.beginPath();
+  for (const c of cases) { const b = vers(c.x + 1, c.y); if (!la(c.x, c.y - 1)) ligne(vers(c.x, c.y), b); if (!la(c.x + 1, c.y)) ligne(b, vers(c.x + 1, c.y + 1)); }
+  ctx.stroke(); ctx.strokeStyle = 'rgba(70, 42, 34, .55)'; ctx.lineWidth = Math.max(.8, 1.3 * z); ctx.beginPath();
+  for (const c of cases) { const e = vers(c.x, c.y + 1); if (!la(c.x - 1, c.y)) ligne(vers(c.x, c.y), e); if (!la(c.x, c.y + 1)) ligne(e, vers(c.x + 1, c.y + 1)); }
   ctx.stroke();
+  return cases;
 }
-// Le numéro du raccord : 1 vers x+, 2 vers y+, 4 vers x-, 8 vers y-.
-const raccord = (o, liste) => { const la = (x, y) => liste.some((q) => q.type === o.type && q.x === x && q.y === y); return `${OBJETS[o.type].raccord}-${(la(o.x + 1, o.y) ? 1 : 0) | (la(o.x, o.y + 1) ? 2 : 0) | (la(o.x - 1, o.y) ? 4 : 0) | (la(o.x, o.y - 1) ? 8 : 0)}`; };
+// Les motifs des cases libres, à trier avec les objets.
+const motifs = (cases, sol) => cases.filter((c) => !c.dessus).map((c) => ({ p: c.x - c.y, nom: `${c.biome}-${motif(c.x, c.y, c.biome, sol)}`, x: c.x + .5, y: c.y + .5 }));
 
 // Une petite scène fixe pour la boutique et les listes : l'objet sur son morceau de terrain.
-export function portrait(liste, l, ht, { marge = 8 } = {}) {
+export function portrait(liste, l, ht, { marge = 8, nu = false } = {}) {
   const canvas = document.createElement('canvas'); const ratio = Math.min(2, window.devicePixelRatio || 1); canvas.width = l * ratio; canvas.height = ht * ratio;
   canvas.className = 'jd-portrait'; canvas.style.aspectRatio = `${l} / ${ht}`; canvas.setAttribute('aria-hidden', 'true');
   const sol = carteDuSol(liste.map((o) => ({ biome: 'prairie', n: cotes(o.type), sol: o.type === 'terrain', ...o, plan: false })));
   const debout = liste.filter((o) => o.type !== 'terrain').map((o) => ({ n: cotes(o.type), ...o })).sort((a, b) => (a.x - a.y) - (b.x - b.y));
-  const nomDe = (o) => (OBJETS[o.type]?.raccord ? raccord(o, debout) : nomImage(o));
+  const nomDe = (o) => (OBJETS[o.type]?.raccord ? raccord(o, debout, sol) : nomImage(o));
   const brut = (x, y) => [(x + y) * S / R2, (x - y) * S / R2 / 2];
   // Le cadre qui contient tout, ombres comprises sauf leur pointe.
   const b = [Infinity, Infinity, -Infinity, -Infinity]; const inclure = (x0, y0, x1, y1) => { b[0] = Math.min(b[0], x0); b[1] = Math.min(b[1], y0); b[2] = Math.max(b[2], x1); b[3] = Math.max(b[3], y1); };
@@ -93,8 +144,9 @@ export function portrait(liste, l, ht, { marge = 8 } = {}) {
   let prevu = 0; const bientot = () => { if (!prevu) prevu = requestAnimationFrame(() => { prevu = 0; peindre(); }); };
   function peindre() {
     const ctx = canvas.getContext('2d'); ctx.setTransform(ratio, 0, 0, ratio, 0, 0); ctx.clearRect(0, 0, l, ht); ctx.imageSmoothingQuality = 'high';
-    tracerSol(ctx, vers, z, sol, bientot);
-    for (const o of debout) coller(ctx, vers, z, nomDe(o), o.x + o.n / 2, o.y + o.n / 2, bientot, OBJETS[o.type]?.raccord ? { echelle: 1.008 } : {});
+    const cases = tracerSol(ctx, vers, z, sol, { fixe: false });
+    const poses = debout.map((o) => ({ p: OBJETS[o.type]?.plat ? -99 : o.x - o.y, nom: nomDe(o), x: o.x + o.n / 2, y: o.y + o.n / 2 }));
+    for (const q of [...poses, ...(nu ? [] : motifs(cases, sol))].sort((a, b) => a.p - b.p)) coller(ctx, vers, z, q.nom, q.x, q.y, bientot);
   }
   peindre();
   return canvas;
@@ -135,19 +187,23 @@ export function creerScene(canvas, options) {
     for (let y = y0; y <= y1 + 1; y++) { ctx.moveTo(...versEcran(x0, y)); ctx.lineTo(...versEcran(x1 + 1, y)); }
     ctx.stroke();
     const objets = options.objets().filter((o) => !fantome || (!o.plan && (fantome.pinceau || o.id !== fantome.id)));
-    tracerSol(ctx, versEcran, cam.z, carteDuSol(objets), redessiner, { garder: (x, y) => x >= x0 - 1 && x <= x1 && y >= y0 - 1 && y <= y1 + 1, cadre: [L, H],
-      leve: (c) => { if (!c.id || chute?.id !== c.id) return 0; const t = Math.min(1, (performance.now() - chute.t0) / 260); if (t < 1) redessiner(); else chute = null; return (1 - t) ** 2 * 16 * cam.z; } });
+    const sol = carteDuSol(objets); let tombe = null;
+    // Une case qu'on vient de poser descend : elle est tracée à part, le temps d'arriver.
+    if (chute) for (const [k, v] of sol) if (v.id === chute.id) { const t = Math.min(1, (performance.now() - chute.t0) / 260); if (t < 1) { const [x, y] = k.split(',').map(Number); tombe = { x, y, biome: v.biome, h: (1 - t) ** 2 * 18 * cam.z }; sol.delete(k); redessiner(); } else chute = null; break; }
+    const cases = tracerSol(ctx, versEcran, cam.z, sol, { garder: (x, y) => x >= x0 - 1 && x <= x1 && y >= y0 - 1 && y <= y1 + 1 });
+    if (fantome) { ctx.strokeStyle = 'rgba(40, 52, 40, .16)'; ctx.lineWidth = 1; ctx.beginPath(); for (const c of cases) { ctx.moveTo(...versEcran(c.x, c.y)); ctx.lineTo(...versEcran(c.x + 1, c.y)); ctx.lineTo(...versEcran(c.x + 1, c.y + 1)); } ctx.stroke(); }
+    if (tombe) { const v = (x, y) => { const q = versEcran(x, y); return [q[0], q[1] - tombe.h]; }; tracerSol(ctx, v, cam.z, new Map([[`${tombe.x},${tombe.y}`, { biome: tombe.biome }]]), { fixe: false }); }
     for (const o of objets) if (o.id === choisi) losange(o.x, o.y, o.n, 'rgba(242, 197, 92, .45)', '#F2C55C');
-    for (const o of objets) if (OBJETS[o.type]?.raccord) sprite(raccord(o, objets), o.x + .5, o.y + .5, { echelle: 1.008 });
-    const aDessiner = objets.filter((o) => !o.sol && !OBJETS[o.type]?.raccord).map((o) => ({ p: o.x - o.y, o }));
-    if (options.lexou && !fantome) { const l = options.lexou; aDessiner.push({ p: l.x - l.y, lexou: l }); }
-    aDessiner.sort((a, b) => a.p - b.p).forEach((a) => (a.lexou ? dessinerLexou(a.lexou) : poserObjet(a.o)));
+    for (const o of objets) if (OBJETS[o.type]?.plat) sprite(raccord(o, objets, sol), o.x + .5, o.y + .5);
+    const aDessiner = [...motifs(cases, sol), ...objets.filter((o) => !o.sol && !OBJETS[o.type]?.plat).map((o) => ({ p: o.x - o.y, o }))];
+    if (options.lexou && !fantome) { const l = options.lexou; aDessiner.push({ p: l.x - l.y + .1, lexou: l }); }
+    aDessiner.sort((a, b) => a.p - b.p).forEach((a) => { if (a.nom) sprite(a.nom, a.x, a.y); else if (a.lexou) dessinerLexou(a.lexou); else if (OBJETS[a.o.type]?.raccord) sprite(raccord(a.o, objets, sol), a.o.x + .5, a.o.y + .5); else poserObjet(a.o); });
     if (fantome) dessinerFantome();
   }
   function dessinerFantome() {
     const f = fantome; const ok = valide(); const leve = f.pinceau ? 0 : 7 * cam.z;
     // Tenu au-dessus du vide, l'objet montre le sol qu'il apporterait.
-    if (!f.pinceau && ok && !f.surTerrain) tracerSol(ctx, versEcran, cam.z, carteDuSol([{ ...f, sol: false }]), redessiner);
+    if (!f.pinceau && ok && !f.surTerrain) tracerSol(ctx, versEcran, cam.z, carteDuSol([{ ...f, sol: false }]), { fixe: false });
     losange(f.x, f.y, f.n, f.pinceau ? 'rgba(242, 197, 92, .22)' : ok ? 'rgba(94, 200, 140, .3)' : 'rgba(232, 88, 64, .5)', f.pinceau ? '#F2C55C' : ok ? '#5EC88C' : '#E85840');
     if (!f.pinceau) sprite(nomImage(f), f.x + f.n / 2, f.y + f.n / 2, { alpha: .94, leve });
   }

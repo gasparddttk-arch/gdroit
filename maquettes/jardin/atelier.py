@@ -716,13 +716,14 @@ def nettoyer(f):
     Image.fromarray(a.round().astype('uint8')).save(f)
 def vide():
     bpy.ops.wm.read_factory_settings(use_empty=True); mats.clear()
+SANS_TRAIT = ()  # modèles rendus sans contour (reflets sur l'eau)
 def rendre(nom, ech=64, s=S, plan=False):
     vide(); f, emprise = OBJETS[nom]; f(); sc = bpy.context.scene
     if plan:
         pm = bpy.data.materials.new('plan'); pm.use_nodes = True; nt = pm.node_tree; nt.nodes.clear(); em = nt.nodes.new('ShaderNodeEmission'); em.inputs[0].default_value = hexa('#1B2A66'); ou = nt.nodes.new('ShaderNodeOutputMaterial'); nt.links.new(em.outputs[0], ou.inputs[0])
         for o in sc.objects:
             if o.type == 'MESH': o.data.materials.clear(); o.data.materials.append(pm); [setattr(p, 'material_index', 0) for p in o.data.polygons]
-    case = nom[:2] in ('s_', 'r_', 'a_')
+    case = nom[:2] in ('s_', 'r_', 'a_') or nom in SANS_TRAIT
     if nom != 'terrain' and not plan and nom[:2] != 's_':  # un sol qui reçoit l'ombre sans se voir
         bpy.ops.mesh.primitive_plane_add(size=12, location=(0, 0, 0)); bpy.context.object.is_shadow_catcher = True
     w = bpy.data.worlds.new('w'); sc.world = w; w.use_nodes = True; w.node_tree.nodes['Background'].inputs[0].default_value = hexa('#C9CFF2'); w.node_tree.nodes['Background'].inputs[1].default_value = .75
