@@ -1007,6 +1007,11 @@ async function execGroupe1(b, PORT, erreurs) {
     assert.equal(debut.d.visiteur, true, 'la séance est marquée comme celle d’un visiteur');
     assert.equal(partis.filter((e) => e.t === 'epreuve').length, debut.d.n, 'une étape par épreuve jouée');
     assert.equal(partis.find((e) => e.t === 'seance_fin').d.seance, debut.d.seance, 'la fin porte le même type de séance');
+    // Les trois écrans de l'arrivée sont notés, dans l'ordre, une fois chacun, avant le début de séance.
+    const ecrans = partis.filter((e) => e.t === 'ecran');
+    assert.deepEqual(ecrans.map((e) => e.d.e), ['annee', 'equipe', 'matieres'], `écrans d'arrivée notés : ${ecrans.map((e) => e.d.e).join(', ')}`);
+    assert(ecrans.every((e) => e.d.visiteur === true), 'les écrans d’un visiteur sont marqués comme tels');
+    assert(types.indexOf('ecran') < types.indexOf('seance_debut'), 'les écrans partent avant le début de séance');
     await dc.close();
     log('suivi decouverte ok :', types.join(', '));
   }

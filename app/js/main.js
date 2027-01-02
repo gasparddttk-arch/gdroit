@@ -326,8 +326,18 @@ const estVisiteur = () => {
   return p.has('visiteur') || !decouverteFaite();
 };
 
+// Les écrans de l'arrivée (année, équipe, matières) : on note leur affichage, une fois par ouverture,
+// pour savoir auquel partent ceux qui ne commencent aucun exercice.
+const ecransNotes = new Set();
+function noterEcran(e) {
+  if (ecransNotes.has(e)) return;
+  ecransNotes.add(e);
+  suivre('ecran', { e, ...(estVisiteur() ? { visiteur: true } : {}) });
+}
+
 function ecranAnnee() {
   afficherOnglets(false);
+  noterEcran('annee');
   const carte = (a, txt, pret, action) => h('button', { class: `porte porte-annee${pret ? '' : ' en-travaux'}`, 'data-annee': a, disabled: !pret, 'aria-disabled': pret ? null : 'true', onClick: () => { if (!pret) return; son('carte'); vibrer(8); action(); } },
     h('span', { class: 'porte-icone porte-annee-n' }, a),
     h('span', { class: 'porte-txt' }, h('b', {}, a === 'L1' ? 'Première année' : a === 'L2' ? 'Deuxième année' : 'Troisième année'), h('small', {}, txt)));
@@ -343,6 +353,7 @@ function ecranAnnee() {
 
 function ecranEquipeL1() {
   afficherOnglets(false);
+  noterEcran('equipe_l1');
   const choix = (e) => h('button', { class: `porte porte-equipe${e.pret ? '' : ' en-travaux'}`, 'data-equipe-l1': e.n, disabled: !e.pret, onClick: () => { if (!e.pret) return; son('carte'); vibrer(8); choisirAnnee('L1', e.n); accueilL1(); } },
     h('span', { class: 'porte-icone' }, icone('balance', 34)),
     h('span', { class: 'porte-txt' }, h('b', {}, `Équipe ${e.n}`), h('small', {}, e.pret ? e.detail : 'En travaux')));
@@ -365,6 +376,7 @@ function accueilL1() {
 
 function choisirEquipe() {
   afficherOnglets(false);
+  noterEcran('equipe');
   const choix = (n, detail) => h('button', { class: 'porte porte-equipe', 'data-equipe': n, onClick: () => { son('carte'); vibrer(8); rejoindreEquipe(n); matieres(); } },
     h('span', { class: 'porte-icone' }, icone('balance', 34)),
     h('span', { class: 'porte-txt' }, h('b', {}, `Équipe ${n}`), detail ? h('small', {}, detail) : null));
@@ -376,6 +388,7 @@ function choisirEquipe() {
 
 function matieres() {
   afficherOnglets(false);
+  noterEcran('matieres');
   const g = rangGeneral(); const s = etat.serie;
   const guide = chouette('debout', { taille: 128, vivante: true, classe: 'chouette-guide' });
   const porte = (m) => {
@@ -2599,14 +2612,14 @@ function blocEntonnoir(comptes) {
     h('p', { class: 'aide-claire' }, 'Depuis le début, d’après les comptes :'), barres(depuis),
     h('h3', {}, 'Étape par étape'), h('p', { class: 'aide-claire' }, 'Depuis la mise en place du suivi, personnes ou téléphones distincts, toi exclu.'), periode, detail);
 }
-const NOMS_EVENEMENT = { ouverture: 'Ouvre Gdroit', installer_vu: 'Voit le guide d’installation', installer_clic: 'Installe', connexion_vue: 'Écran de connexion', connexion: 'Se connecte', matiere: 'Choisit une matière', seance_debut: 'Commence une séance', epreuve: 'Finit une épreuve', seance_fin: 'Finit la séance', seance_quitte: 'Quitte la séance', decouverte_suite: 'Après la première séance' };
+const NOMS_EVENEMENT = { ouverture: 'Ouvre Gdroit', installer_vu: 'Voit le guide d’installation', installer_clic: 'Installe', connexion_vue: 'Écran de connexion', connexion: 'Se connecte', matiere: 'Choisit une matière', seance_debut: 'Commence une séance', epreuve: 'Finit une épreuve', seance_fin: 'Finit la séance', seance_quitte: 'Quitte la séance', decouverte_suite: 'Après la première séance', ecran: 'Voit un écran d’arrivée' };
 function ligneParcours(e) {
   const d = e.d || {};
   const precis = e.t === 'ouverture' ? [d.os, d.nav, d.installee ? 'appli installée' : 'navigateur'].filter(Boolean).join(', ')
     : e.t === 'matiere' ? d.m : e.t === 'epreuve' ? `${d.epreuve}, ${Math.round((d.score ?? 0) * 100)} %`
       : e.t === 'seance_debut' ? `${d.seance}${d.mode ? `, ${d.mode}` : ''}, ${d.n} épreuve${d.n > 1 ? 's' : ''}`
         : e.t === 'seance_fin' ? `${d.seance}, ${Math.round((d.score ?? 0) * 100)} %${d.duree ? `, ${Math.round(d.duree / 6) / 10} min` : ''}`
-          : e.t === 'seance_quitte' ? `${d.seance}, à l’épreuve ${d.i} (${d.epreuve})` : e.t === 'decouverte_suite' ? d.choix : '';
+          : e.t === 'seance_quitte' ? `${d.seance}, à l’épreuve ${d.i} (${d.epreuve})` : e.t === 'decouverte_suite' ? d.choix : e.t === 'ecran' ? d.e : '';
   return h('li', {}, h('b', {}, NOMS_EVENEMENT[e.t] || e.t), precis ? ` : ${precis}` : '', h('small', {}, ` ${quand(e.q)}`));
 }
 

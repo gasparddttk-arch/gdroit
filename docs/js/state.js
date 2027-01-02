@@ -428,6 +428,30 @@ export function carnetVisible(m = etat.matiere) {
   return Object.entries(M(m).erreurs || {}).filter(([, e]) => !e.corrige || j - e.corrige < 7).map(([id, e]) => ({ id, ...e }));
 }
 
+// Chambres fragiles : parmi les chambres données, celles où l'étudiant réussit le moins.
+// Une fiche compte dans la première chambre de son arrêt. Il faut au moins 4 réponses dans la chambre,
+// et moins de 70 % de bonnes réponses. Les plus basses d'abord, à égalité celle qui a le plus d'erreurs
+// ouvertes dans le carnet ; 3 au plus. Chaque chambre donne ses fiches ratées, les plus fragiles d'abord.
+export function chambresFragiles(ix, zones, { min = 4, seuil = 0.7, max = 3 } = {}) {
+  const fiches = M().arrets || {}; const carnet = M().erreurs || {};
+  const par = new Map();
+  for (const [id, f] of Object.entries(fiches)) {
+    const z = ix.parId?.get(id)?.zones?.[0];
+    if (z === undefined || !zones.includes(z)) continue;
+    const c = par.get(z) || { zone: z, ok: 0, ko: 0, erreurs: 0, ids: [] };
+    c.ok += f.ok || 0; c.ko += f.ko || 0;
+    if (f.ko) c.ids.push(id);
+    if (carnet[id] && !carnet[id].corrige) c.erreurs++;
+    par.set(z, c);
+  }
+  return [...par.values()].filter((c) => c.ok + c.ko >= min)
+    .map((c) => ({ ...c, taux: c.ok / (c.ok + c.ko),
+      ids: c.ids.sort((a, b) => fiches[a].b - fiches[b].b || fiches[b].ko - fiches[a].ko) }))
+    .filter((c) => c.taux < seuil)
+    .sort((a, b) => a.taux - b.taux || b.erreurs - a.erreurs)
+    .slice(0, max);
+}
+
 // Arrêts à revoir aujourd'hui, les plus fragiles d'abord, puis les arrêts jamais vus.
 export function aRevoir(ix, zones) {
   const j = jour(); const fiches = M().arrets;
