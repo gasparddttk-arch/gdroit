@@ -55,7 +55,7 @@ function masque(nom) {
   const im = images.get(nom); if (!im?.complete || !im.naturalWidth) return null;
   const l = Math.ceil(im.naturalWidth / 8); const ht = Math.ceil(im.naturalHeight / 8);
   const c = document.createElement('canvas'); c.width = l; c.height = ht; const x = c.getContext('2d', { willReadFrequently: true });
-  x.drawImage(im, 0, 0, l, ht); const d = x.getImageData(0, 0, l, ht).data;
+  x.drawImage(im, 0, 0, l, ht); let d; try { d = x.getImageData(0, 0, l, ht).data; } catch { return null; }
   const m = { l, ht, plein: (a, b) => a >= 0 && b >= 0 && a < l && b < ht && d[(b * l + a) * 4 + 3] > 150 };
   masques.set(nom, m); return m;
 }
@@ -114,7 +114,7 @@ export function creerScene(canvas, options) {
     }
     const objets = options.objets(); const aDessiner = []; const prises = new Set();
     for (const o of objets) {
-      if (fantome && o.id === fantome.id) continue;
+      if (fantome && (o.id === fantome.id || o.plan)) continue;
       for (let i = 0; i < o.n; i++) for (let j = 0; j < o.n; j++) prises.add(`${o.x + i},${o.y + j}`);
       aDessiner.push({ p: o.x - o.y, plat: o.plat, o });
     }

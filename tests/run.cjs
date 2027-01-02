@@ -3022,7 +3022,7 @@ async function execGroupe3(b, PORT, erreurs) {
     assert.equal((await etat(w)).serie.dernier, null, 'la série n’est pas validée');
     await w.evaluate(() => window.__app.aller('boutique'));
     const titres = await w.$$eval('.page h2', (l) => l.map((x) => x.textContent));
-    assert.deepEqual(titres.slice(0, 2), ['Skins de Lexou', 'Garde-robe de Lexou']); assert.equal(titres.at(-1), 'Aides');
+    assert.deepEqual(titres.slice(0, 2), ['Pour ton jardin', 'Skins de Lexou']); assert.equal(titres.at(-1), 'Aides');
     assert.equal(await w.locator('.article', { hasText: 'Note du rapporteur' }).count(), 0, 'pas d’indice à vendre en obligations');
     await w.evaluate(() => window.__app.aller('role'));
     await w.locator('.dunk-choix button').first().click(); await w.waitForSelector('.dunk-question');

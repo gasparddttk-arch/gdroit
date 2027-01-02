@@ -2427,7 +2427,7 @@ function reglagesAmis(moi) {
     } }));
   const prefs = (cle) => (v) => { n[cle] = v; return reglerProfil({ notifs: n }); };
   return h('div', { class: 'reglages' },
-    bouton('Montrer ma progression à mes amis', !moi.masquer, (v) => reglerProfil({ masquer: !v })),
+    bouton('Montrer ma progression et mon jardin à mes amis', !moi.masquer, (v) => reglerProfil({ masquer: !v })),
     bouton('Notifier les demandes d’ami', n.demandes, prefs('demandes')),
     bouton('Notifier les défis reçus et leurs résultats', n.defis, prefs('defis')),
     bouton('Notifier quand un ami finit son défi du jour', n.revisions, prefs('revisions')),

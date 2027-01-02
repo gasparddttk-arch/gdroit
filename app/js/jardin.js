@@ -74,7 +74,7 @@ export function typeDe(cle) {
   const propre = CARTE[`${m}.${e}`] || {};
   if (propre[z]) return propre[z];
   // Le rang parmi les chambres sans objet à elles, pour que deux voisines n'aient pas le même.
-  let rang = 0;
+  let rang = ['admin', 'oblig', 'intro', 'constit'].indexOf(m);
   for (let k = 1; k < Number(z); k++) if (!propre[k]) rang++;
   return COMMUNS[rang % COMMUNS.length];
 }
