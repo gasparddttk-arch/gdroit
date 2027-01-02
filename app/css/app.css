@@ -2292,6 +2292,35 @@ body:has(#onglets[hidden]) .clone-sortant {
 .tribune:has(> .guirlande) .serie-bloc { padding-top: 46px; }
 @media (prefers-reduced-motion: reduce) { .tribune .neige { display: none; } .tribune .guirlande { animation: none; } }
 
+/* Les partiels : une convocation de papier, avec le feuillet du calendrier. */
+.convocation { display: flex; align-items: center; gap: 16px; width: 100%; padding: 14px 16px 14px 14px; text-align: left; border-radius: 30px; background: var(--papier-1); color: var(--papier-texte); font-family: var(--ui); }
+button.convocation:active { transform: scale(.98); }
+.convocation:focus-visible { outline: 2px solid var(--or); outline-offset: 3px; }
+.feuillet { flex: none; display: grid; justify-items: center; align-content: center; gap: 1px; width: 66px; height: 74px; border-radius: 18px; background: var(--sceau); color: #FFF4EC; }
+.feuillet b { font: 400 32px/1 var(--corps); font-variant-numeric: lining-nums; }
+.feuillet small { font: 600 12px/1.1 var(--ui); opacity: .92; }
+.convocation-txt { flex: 1; min-width: 0; display: grid; gap: 2px; }
+.convocation-txt small { font-size: 14px; opacity: .75; }
+.convocation-txt b { font: 600 23px/1.15 var(--corps); }
+.convocation-txt > span { font-size: 14.5px; line-height: 1.35; opacity: .82; }
+.convocation-va { flex: none; transform: rotate(-90deg); opacity: .6; }
+.convocation-vide { flex-direction: column; align-items: stretch; gap: 12px; padding: 18px; }
+.convocation-vide .convocation-txt b { font-size: 21px; }
+.convocation-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; }
+.convocation-actions .bouton-or { flex: 1 1 auto; }
+.convocation-actions .bouton-lien { color: inherit; }
+.page-partiels { text-align: left; }
+.page-partiels > .convocation { margin-bottom: 18px; }
+.page-partiels > .bouton-or { width: 100%; margin: 14px 0; }
+.page-partiels > .cmt-arrets { margin-bottom: 18px; }
+.page-partiels > .role-ligne { margin-top: 6px; }
+.chambre-jour-etat { flex: none; display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; background: var(--or); color: var(--or-texte); }
+.chambre-jour.faite .chambre-jour-etat { background: var(--verdict); color: var(--verdict-texte); }
+.chambre-jour.faite b { opacity: .6; }
+.date-partiel { display: grid; gap: 6px; margin-top: 12px; }
+.date-partiel label { font: 600 15px var(--ui); }
+.date-partiel .code { width: 100%; min-height: 50px; text-align: left; letter-spacing: 0; text-transform: none; }
+
 /* Accueil : la chambre à finir, sous le Défi du jour. */
 .carte-chambre { display: flex; align-items: center; gap: 14px; width: 100%; margin-top: 12px; padding: 14px 16px; text-align: left;
   background: linear-gradient(var(--carte-haut), var(--carte-bas)); border: 1px solid var(--carte-bord); border-radius: var(--rayon); color: var(--texte);

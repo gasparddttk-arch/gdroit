@@ -2043,6 +2043,52 @@ async function execGroupe1(b, PORT, erreurs) {
     await c.close();
     log('chambres fragiles ok');
   }
+
+  if (matchSeul('partiels')) {
+    // Les partiels : une date facultative, un programme par jour sur tout le cours, et l'enchaînement des chambres.
+    const c = await b.newContext({ ...devices['iPhone 13'], locale: 'fr-FR', serviceWorkers: 'block' });
+    const p = await c.newPage(); p.on('pageerror', (e) => erreurs.push(e.message));
+    const iso = (n) => p.evaluate((n) => new Date((window.__app.jour() + n) * 864e5).toISOString().slice(0, 10), n);
+    // 1. Sans ?partiels, l'accueil des autres parcours ne change pas.
+    await p.goto(`${URLB}?test&matiere=admin&equipe=1`); await p.waitForSelector('.tribune');
+    assert.equal(await p.locator('.convocation').count(), 0);
+    // 2. La carte propose une date, et se retire pour qui n'a pas de partiel.
+    await p.goto(`${URLB}?test&matiere=admin&equipe=1&partiels`); await p.waitForSelector('[data-partiel-date]');
+    await textePropre(p); await debordement(p, 'partiels, sans date');
+    await p.tap('text=Je n’en ai pas'); await p.waitForSelector('.tribune');
+    assert.equal(await p.locator('.convocation').count(), 0, 'sans partiel : plus de carte');
+    await p.evaluate(() => { window.__app.etat().partiels = { dates: {}, sans: {} }; window.__app.aller('palais'); });
+    // 3. Une date dans 4 jours : quatre chambres par jour en administratif (14 chambres, ouvertes ou non), la fragile en tête.
+    await p.evaluate(() => { const A = window.__app; const j = A.jour(); A.ix.cartes.filter((a) => a.zones[0] === 5).slice(0, 5).forEach((a) => { A.etat().arrets[a.id] = { b: 0, d: j, ok: 1, ko: 3, c: {} }; }); });
+    await p.tap('text=Donner ma date'); await p.waitForSelector('#partiel-admin');
+    await p.fill('#partiel-admin', await iso(-2)); await p.tap('text=Enregistrer'); await p.waitForSelector('.toast');
+    assert.equal(await p.evaluate(() => window.__app.etat().partiels.dates.admin), undefined, 'date passée refusée');
+    await p.fill('#partiel-admin', await iso(4)); await p.tap('text=Enregistrer'); await p.waitForSelector('.page-partiels');
+    const prog = await p.locator('[data-programme]').evaluateAll((l) => l.map((x) => +x.dataset.programme));
+    assert.equal(prog.length, 4, `quatre chambres par jour : ${prog}`); assert.equal(prog[0], 5, 'la chambre fragile d’abord');
+    assert.match(await p.locator('.convocation').innerText(), /Dans 4 jours/);
+    await textePropre(p); await debordement(p, 'partiels');
+    await p.screenshot({ path: `${CAP}partiels.png`, fullPage: true });
+    // 4. Une séance du programme finie : la chambre est cochée, la suivante s'enchaîne, le programme ne bouge pas.
+    await p.tap('[data-programme-suite]'); await p.waitForSelector('.quitter');
+    const s = await p.evaluate(() => { const e = window.__app.etat().enCours; return { prog: e.duProgramme, revue: e.revue, fragile: e.fragile }; });
+    assert.deepEqual(s, { prog: true, revue: 5, fragile: true });
+    await p.waitForSelector('.palais-portes', { state: 'detached' });
+    await jouer(p, { auHasard: true }); await p.waitForSelector('.resultats');
+    await p.waitForSelector('[data-programme-suite]');
+    await p.evaluate(() => window.__app.aller('partiels')); await p.waitForSelector('.chambre-jour.faite');
+    assert.deepEqual(await p.locator('[data-programme]').evaluateAll((l) => l.map((x) => +x.dataset.programme)), prog, 'programme stable dans la journée');
+    // 5. Le jour J : rien de neuf, seulement trois minutes.
+    await p.evaluate((d) => { window.__app.etat().partiels.dates.admin = d; window.__app.aller('partiels'); }, await iso(0)); await p.waitForSelector('text=Le jour J');
+    assert.equal(await p.locator('[data-programme]').count(), 0);
+    // 6. Chaque chambre de chaque cours donne une séance jouable, même pas encore ouverte.
+    for (const [mat, eq] of [['admin', 1], ['admin', 2], ['oblig', 1], ['oblig', 2], ['intro', 3], ['intro', 2], ['constit', 3]]) {
+      await p.goto(`${URLB}?test&matiere=${mat}${['admin', 'oblig'].includes(mat) ? `&equipe=${eq}` : `&l1=${eq}`}&partiels`); await p.waitForSelector('.tribune');
+      const manque = await p.evaluate(() => { const A = window.__app; return A.zonesPartiel().filter((z) => { try { return A.roundsChambre(z).some((r) => !r || !r.type); } catch (e) { return true; } }); });
+      assert.deepEqual(manque, [], `chambres sans séance (${mat}, équipe ${eq}) : ${manque}`);
+    }
+    await c.close(); log('partiels ok');
+  }
 }
 
 // -----------------------------------------------------------------------------

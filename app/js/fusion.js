@@ -10,7 +10,7 @@ const ADDITIFS = [
   /^stats\.[a-zA-Z]+$/, /^inv\.[a-zA-Z]+$/, /^dunk\.(parties|paniers)$/,
 ];
 // Records : le plus haut des deux.
-const MAXIMUMS = [/^serie\.record$/, /^dunk\.record$/];
+const MAXIMUMS = [/^serie\.record$/, /^dunk\.record$/, /^((oblig|intro|constit)\.)?revues\.\d+$/];
 // Collections : la réunion des deux.
 const ENSEMBLES = [
   /^(themes|insignes|decors)$/, /^chouette\.(tenues|skins)$/,
