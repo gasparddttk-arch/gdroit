@@ -43,7 +43,7 @@ export function creerEcranJardin(o) {
     const debout = liste.filter((q) => !q.sol); const sol = carteDuSol(liste);
     const libre = (x, y) => !debout.some((q) => x < q.x + q.n && x + 1 > q.x && y < q.y + q.n && y + 1 > q.y);
     // Sur la terre ferme si possible, et devant les objets plutôt que derrière eux.
-    for (const ferme of [true, false]) for (let r = 0; r < 9; r++) for (let d = 0; d <= r; d++) for (const [x, y] of [[r - d, -d], [r - d, d - 1]]) { const c = sol.get(`${x},${y}`); if (libre(x, y) && (ferme ? c && c.biome !== 'mer' && libre(x + 1, y) && libre(x, y - 1) : !c)) return { image: im, x, y }; }
+    for (const ferme of [true, false]) for (let r = 0; r < 9; r++) for (let d = 0; d <= r; d++) for (const [x, y] of [[r - d, -d], [r - d, d - 1]]) { const c = sol.get(`${x},${y}`); if (libre(x, y) && (ferme ? c && c.biome !== 'mer' && libre(x + 1, y) && libre(x, y - 1) && libre(x + 1, y - 1) && libre(x + 2, y - 2) && libre(x - 1, y + 1) : !c)) return { image: im, x, y }; }
     return null;
   }
 
