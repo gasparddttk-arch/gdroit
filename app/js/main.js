@@ -29,6 +29,8 @@ import { connecte, retourConnexion, completerUtilisateur, synchroniser, envoyerP
 import { images, chargerImages, preparerImage, enregistrerImage, retirerImage } from './images.js';
 import { noter as suivre, contexte } from './suivi.js';
 import { jouerFormule } from './formule.js';
+import { creerEcranJardin } from './ecran-jardin.js';
+import { recolter, cleChambre, jardin as etatJardin } from './jardin.js';
 
 const TOUS_JEUX = { ...JEUX, commentaire: jouerCommentaire, evaltd: jouerEval, galop: GALOP_ADMIN.jouer, hebdo: jouerHebdo, formule: jouerFormule, atelier: jouerAtelier, pouvoirs: jouerPouvoirs, nuancier: jouerNuancier, plume: jouerPlume, cas: jouerCas, remede: jouerRemede, frise: jouerFrise, appel: jouerAppel, flash: jouerFlash, plaide: jouerPlaide, trous: jouerTrous, express: jouerExpress, syllogisme: jouerSyllogisme, casnu: jouerCasNu,
   tri: jouerTri, mot: jouerMot, rangement: jouerRangement, quiadit: jouerQuiADit, scanner: jouerScanner, memory: jouerMemory };
@@ -155,6 +157,7 @@ function fixerSens(s, dir = 1) {
 function montrer(...enfants) {
   const sensCourant = sens;
   sens = 'neutre';
+  ecransJardin.partir();
   const mode = modeAnimation();
 
   if (mode === 'non' || !racine.hasChildNodes()) {
@@ -171,6 +174,9 @@ function montrer(...enfants) {
   for (const c of racine.children) {
     clone.appendChild(c.cloneNode(true));
   }
+  // Un canvas copié est vide : on y recopie le dessin, sinon l'écran qui part clignote.
+  const dessins = racine.querySelectorAll('canvas');
+  clone.querySelectorAll('canvas').forEach((c, i) => { try { c.getContext('2d').drawImage(dessins[i], 0, 0); } catch { /* canvas vide */ } });
   clone.style.position = 'fixed';
   clone.style.left = `${rect.left}px`;
   clone.style.top = `${rect.top}px`;
@@ -406,7 +412,7 @@ let dernierPastilleW = null;
 function afficherOnglets(vis) {
   onglets.hidden = !vis;
   if (!vis) return;
-  const defs = [['palais', 'Palais'], ['carte', 'Chambres'], ['arrets', estL1() ? 'Notions' : 'Arrêts'], ['boutique', 'Boutique'], ['profil', 'Profil']];
+  const defs = [['palais', 'Palais'], ['carte', 'Chambres'], ['arrets', estL1() ? 'Notions' : 'Arrêts'], ['jardin', 'Jardin'], ['profil', 'Profil']];
 
   if (!pastilleOnglet || !onglets.contains(pastilleOnglet)) {
     pastilleOnglet = h('span', { class: 'onglet-pastille', 'aria-hidden': 'true' });
@@ -444,6 +450,9 @@ function afficherOnglets(vis) {
     });
   }
 
+  // Un point sur l'onglet quand la boutique du jardin a changé depuis la dernière visite.
+  onglets.querySelector('[data-onglet="jardin"]')?.classList.toggle('neuf', etatJardin().vu !== jour());
+
   const btnActif = onglets.querySelector('.onglet.actif');
   if (btnActif) {
     const majPastille = () => {
@@ -470,12 +479,13 @@ function afficherOnglets(vis) {
   }
 }
 
-const ONGLETS_ORDRE = ['palais', 'carte', 'arrets', 'boutique', 'profil'];
+const ONGLETS_ORDRE = ['palais', 'carte', 'arrets', 'jardin', 'profil'];
 
 function aller(id, p) {
   const nouvelOnglet = id === 'role' || id === 'examen' || id === 'amis' || id === 'partiels' ? 'palais'
     : id === 'admin' || id === 'progression' ? 'profil'
     : id === 'carnet' || id === 'lexique' ? 'arrets'
+    : id === 'boutique' ? 'jardin'
     : id;
   const idxAncien = ONGLETS_ORDRE.indexOf(ongletCourant);
   const idxNouveau = ONGLETS_ORDRE.indexOf(nouvelOnglet);
@@ -489,8 +499,25 @@ function aller(id, p) {
   }
   ongletCourant = nouvelOnglet;
   afficherOnglets(true);
-  ({ palais: accueil, carte, arrets: collection, boutique, profil, role: ecranRole, examen: ecranExamen, partiels: ecranPartiels, admin: ecranAdmin, amis: ecranAmis, progression: ecranProgression, carnet: ecranCarnet, lexique: ecranLexique }[id])(p);
+  ({ palais: accueil, carte, arrets: collection, boutique, jardin: ecransJardin.ouvrir, profil, role: ecranRole, examen: ecranExamen, partiels: ecranPartiels, admin: ecranAdmin, amis: ecranAmis, progression: ecranProgression, carnet: ecranCarnet, lexique: ecranLexique }[id])(p);
 }
+
+// JARDIN -----------------------------------------------------------------------
+// Le jardin vit dans ecran-jardin.js ; voici ce qu'il demande à l'appli.
+const matiereComplete = (m) => { const c = CONTENUS[m]; const l = c?.zones?.filter((z) => !z.travaux && !z.bonus && c.cartes.some((a) => a.zones.includes(z.id))) || []; return l.length > 0 && l.every((z) => M(m).zones.gagnees.includes(z.id)); };
+let depuisJardin = 'jardin';
+const ecransJardin = creerEcranJardin({
+  montrer, barreHaut, monnaie, adjuge, connecte, mesAmis, fixerSens,
+  aller: (id, p) => { if (p?.ami) depuisJardin = p.depuis || 'jardin'; aller(id, p); },
+  retourAmi: () => { fixerSens('arriere'); aller(depuisJardin); },
+  envoyer: () => { if (connecte()) setTimeout(envoyerProgression, 1000); },
+  completes: matiereComplete,
+  chambreEnCours: () => { const z = chambreEnCours(); return z ? { cle: cleChambre(etat.matiere, z.id), zone: z.id, titre: z.titre, part: progressionZone(z.id).part } : null; },
+  // La chambre ou l'arrêt d'un monument, s'il appartient au cours que l'étudiant suit en ce moment.
+  chambre: (cle) => { const [m, , z] = cle.split('.'); return cleChambre(m, z) === cle ? CONTENUS[m]?.zones?.find((x) => String(x.id) === z) || null : null; },
+  fiche: (cle, id) => { const [m, , z] = cle.split('.'); return cleChambre(m, z) === cle && matieresAnnee().some((x) => x.id === m) && CONTENUS[m]?.parId?.get(id) ? () => { changerMatiereSilencieux(m); fiche(id); } : null; },
+  ouvrirChambre: (z) => { ongletCourant = 'carte'; afficherOnglets(true); chambre(z); },
+});
 
 // PALAIS -----------------------------------------------------------------------
 function semaine() {
@@ -1376,6 +1403,8 @@ function resultats(S, reussi) {
       textBoss = premier ? `Audience gagnée. La chambre suivante s’ouvre, et ${monnaie(BONUS_AUDIENCE)} te reviennent.` : 'Audience gagnée une nouvelle fois.';
     } else textBoss = 'Audience perdue. Révise cette chambre, puis réessaie.';
   }
+  // L'audience gagnée dresse un monument ; la dernière de la matière en donne un second.
+  const monuments = S.type === 'boss' && reussi ? recolter(matiereComplete).filter((cle) => [cleChambre(etat.matiere, S.zone), cleChambre(etat.matiere, 'fin')].includes(cle)) : [];
   const merite = S.type === 'boss' ? reussi : (S.type === 'revision' || moyenne >= SCEAU_REUSSITE || (S.montees || 0) >= SCEAU_FICHES);
   const sceauManque = !merite && S.type !== 'boss' && etat.serie.dernier !== jour();
   const v = merite ? validerJour() : { nouveau: false, n: etat.serie.n };
@@ -1451,6 +1480,7 @@ function resultats(S, reussi) {
       etat.decor === 'buren' ? h('span', { class: 'colonnes-buren', 'aria-hidden': 'true' }, [70, 40, 100, 55, 85].map((v, i) => h('i', { style: `height:${v}%;--i:${i}` }))) : null),
     titreEl,
     textBoss ? h('p', { class: 'res-texte' }, textBoss) : null,
+    monuments.length ? ecransJardin.gagne(monuments) : null,
     ligneChambres,
     ligneAmi,
     h('dl', { class: 'res-chiffres' }, caseReussite, caseXp, caseJetons),
@@ -2066,6 +2096,7 @@ function skinsDuHibou() {
 }
 
 function boutique() {
+  etatJardin().vu = jour();
   const objets = BOUTIQUE.filter((b) => !b.admin || !estOblig()).map((b) => h('li', { class: 'article' },
     h('div', {}, h('b', {}, b.nom), h('p', {}, b.txt), h('small', {}, `En stock : ${etat.inv[b.id] || 0}`)),
     boutonPrix(b.prix, () => acheter(b), `Acheter ${b.nom} pour ${monnaie(b.prix)}`)));
@@ -2087,12 +2118,14 @@ function boutique() {
   const insignes = collectionObjets(INSIGNES, 'insigne', 'insignes', (t) => (t.id === 'aucun' ? h('span', { class: 'pastille vide-p' }) : icone(t.id, 26)));
   const decors = collectionObjets(DECORS, 'decor', 'decors', (t) => h('span', { class: `pastille decor-${t.id}` }));
   // Un sélecteur qui reste en haut : chaque bouton amène à sa section, le rayon visible s'allume.
-  const RAYONS = [['skins', 'Skins'], ['garde-robe', 'Garde-robe'], ['tenues', 'Tenues'], ['decors', 'Décors'], ['insignes', 'Insignes'], ['aides', 'Aides']];
+  const RAYONS = [['jardin', 'Jardin'], ['skins', 'Skins'], ['garde-robe', 'Garde-robe'], ['tenues', 'Tenues'], ['decors', 'Décors'], ['insignes', 'Insignes'], ['aides', 'Aides']];
   const segments = h('nav', { class: 'segments', 'aria-label': 'Rayons de la boutique' }, RAYONS.map(([id, nom], i) => h('button', { class: i === 0 ? 'actif' : '', 'data-rayon': id, onClick: () => { son('tap'); document.getElementById(`rayon-${id}`)?.scrollIntoView({ behavior: effets() ? 'smooth' : 'auto', block: 'start' }); } }, nom)));
   const rayon = (id, titre, ...contenu) => h('section', { class: 'rayon', id: `rayon-${id}` }, h('h2', {}, titre), contenu);
-  montrer(barreHaut(), h('section', { class: 'page page-boutique' }, h('h1', {}, 'La boutique'),
+  const reafficher = () => { const y = window.scrollY; boutique(); window.scrollTo(0, y); };
+  montrer(barreHaut(), h('button', { class: 'bouton-matiere', 'data-vers-jardin': '', onClick: () => { son('retour'); fixerSens('arriere'); aller('jardin'); } }, icone('retour', 18), 'Mon jardin'), h('section', { class: 'page page-boutique' }, h('h1', {}, 'La boutique'),
     h('p', { class: 'page-sous' }, estRose() ? 'Tes canettes de Ratio se gagnent en finissant des épreuves.' : 'Tes jetons de présence se gagnent en finissant des épreuves.'),
     segments,
+    rayon('jardin', 'Pour ton jardin', ecransJardin.rayon(reafficher)),
     rayon('skins', 'Skins de Lexou', skinsDuHibou()),
     rayon('garde-robe', 'Garde-robe de Lexou', gardeRobe()),
     rayon('tenues', 'Tenues de l’appli', h('p', { class: 'aide-claire' }, 'Une tenue change les couleurs de toute l’appli, jamais la place des choses.'), h('ul', { class: 'articles' }, themes)),
@@ -2452,6 +2485,7 @@ function ficheAmi(a) {
       ligne('Fiches maîtrisées', fmt(moi.maitrises), fmt(r.maitrises)),
       ligne('Séances', fmt(moi.seances), fmt(r.seances))))
       : h('p', { class: 'aide-claire' }, a.masque ? 'Cet ami garde sa progression pour lui.' : 'Pas encore de progression à comparer.'),
+    r?.j1 ? h('button', { class: 'bouton-fantome', 'data-visiter-jardin': '', onClick: () => { voile.remove(); son('carte'); aller('jardin', { ami: a, depuis: 'amis' }); } }, icone('jardin', 20), 'Visiter son jardin') : null,
     h('h3', {}, 'Lancer un défi'),
     h('p', { class: 'aide-claire' }, `Tu joues d’abord cinq épreuves. À la fin, ${a.pseudo || 'ton ami'} reçoit les mêmes questions et doit battre ton score. Si tu quittes avant la fin, rien n’est envoyé.`),
     blocDefis,
