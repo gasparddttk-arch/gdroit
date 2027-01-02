@@ -2,7 +2,7 @@
 # chambres | niveau (1 à 3) | question || bonne réponse || fausse || fausse
 # Les réponses restent courtes : le temps est compté.
 
-1 | 1 | Qui est le créancier ? || Celui qui peut exiger la prestation || Celui qui doit la prestation || Le juge du contrat
+1 | 1 | Qui est le créancier ? || Celui qui peut exiger la prestation || Celui qui doit exécuter la prestation || Celui qui garantit la prestation
 1 | 1 | Comment appelle-t-on l'obligation vue du côté du débiteur ? || La dette || La créance || La sûreté
 1 | 1 | Le droit de créance est un droit... || personnel || réel || extrapatrimonial
 1 | 2 | L'obligation de résultat engage le débiteur... || si le résultat promis n'est pas atteint || seulement en cas de faute prouvée || jamais sans mise en demeure

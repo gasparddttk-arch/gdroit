@@ -2266,6 +2266,12 @@ body:has(#onglets[hidden]) .clone-sortant {
 .cmt-arret { width: 100%; display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 13px 14px; border: 0; border-radius: 16px; background: linear-gradient(180deg, var(--carte-haut), var(--carte-bas)); box-shadow: 0 3px 10px var(--ombre), inset 0 1px 0 var(--carte-bord); color: var(--texte); text-align: left; }
 .cmt-arret-txt b { display: block; font: 600 17px/1.2 var(--corps); }
 .cmt-arret-txt small { font: 13px var(--ui); color: var(--texte-2); }
+/* Vers l'examen : chambres fragiles */
+.fragiles { margin: 4px 0 18px; }
+.fragiles h2 { font-size: 20px; margin-bottom: 4px; }
+.fragiles .cmt-arrets { margin-top: 10px; }
+.fragile-taux { flex: none; font: 600 15px var(--ui); color: var(--faux); font-variant-numeric: tabular-nums; }
+.res-bilan li .bouton-lien { grid-column: 1 / -1; justify-self: start; min-height: 40px; padding: 0; }
 .cmt-niveau { display: grid; justify-items: end; gap: 4px; flex: none; }
 .cmt-niveau small { font: 12px var(--ui); color: var(--texte-2); }
 .cmt-points { display: flex; gap: 4px; }

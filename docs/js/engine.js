@@ -522,6 +522,30 @@ export function composerRevision(ix, zones, dus, rng = Math.random) {
   return types.map((t) => tirerRound(ix, t, zones, dus, rng, deja));
 }
 
+// Réviser une chambre fragile : 4 épreuves sans production, toutes tirées dans cette seule chambre,
+// les fiches les plus fragiles d'abord (dus). Renvoie null si la chambre n'a rien à proposer.
+// Chaque épreuve garde dans « origine » les éléments du cours d'où elle vient.
+export function typesFragile(ix, zone) {
+  if (estL1(ix)) return [];
+  const dz = dansZones([zone]);
+  if (ix.matiere === 'oblig') {
+    const listes = { qualif: ix.qualifs, remede: ix.remedes, frise: ix.frises, cas: ix.cas };
+    return ['qualif', 'remede', 'frise', 'cas'].filter((t) => (listes[t] || []).some(dz));
+  }
+  const d = dispo(ix, [zone]);
+  return [d.puzzle.length && 'puzzle', d.juges.length && 'juge', d.frises.length && 'frise'].filter(Boolean);
+}
+export function composerFragile(ix, zone, dus, rng = Math.random) {
+  const pool = typesFragile(ix, zone);
+  if (!pool.length) return null;
+  const deja = new Set();
+  return Array.from({ length: 4 }, (_, i) => {
+    const avant = new Set(deja);
+    const r = tirerRound(ix, pool[i % pool.length], [zone], dus, rng, deja);
+    return { ...r, origine: [...deja].filter((id) => !avant.has(id)) };
+  });
+}
+
 // Ouverture de séance : un « Vrai ou faux ? » sur l'année d'un arrêt du cours.
 // Le faux reprend l'année réelle d'un autre arrêt de la même matière : même phrase, même longueur.
 // Seules les matières à arrêts (L2) en ont une ; sinon null, et la séance démarre comme avant.

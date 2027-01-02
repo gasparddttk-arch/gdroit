@@ -4,7 +4,7 @@
 1 | 1 | L'obligation est un lien de droit entre... || des personnes || une personne et une chose || des choses
 1 | 1 | Celui qui peut exiger la prestation est... || le créancier || le débiteur || le garant
 1 | 1 | Le droit de propriété est un droit... || réel || personnel || de créance
-1 | 1 | Une obligation peut naître d'un acte, d'un fait ou... || de la loi || de la coutume seule || d'une émotion
+1 | 1 | Une obligation peut naître d'un acte, d'un fait ou... || de la loi || de la coutume seule || d'un simple souhait
 1 | 2 | La livraison de la voiture promise est une exécution... || en nature || par équivalent || par compensation
 1 | 2 | Des dommages et intérêts sont une exécution... || par équivalent || en nature || par compensation entre dettes
 1 | 2 | L'étudiant qui limite l'inondation chez son voisin fait... || une gestion d'affaires || un contrat tacite de réparation || une donation
