@@ -96,13 +96,13 @@ rx: Il devait porter plainte d'abord, faute de quoi l'action civile est irreceva
 a: a1140, a1131, a1144
 
 %incapable | 6 | 2
-c: Un majeur sous tutelle vend seul son véhicule. Son tuteur veut agir, mais l'acheteur montre que la vente, à un juste prix, a permis de payer ses frais de soins.
-d: Le maintien de l'acte
-dx: La nullité automatique de la vente, sans discussion || L'article 1150 réserve l'article 1151, qui ouvre une défense à l'autre partie.
-dx: La nullité absolue, ouverte à tout intéressé || L'incapacité est une cause de nullité relative.
-r: L'acte a été utile, sans lésion, et a profité à la personne protégée.
-rx: La bonne foi de l'acheteur, qui ignorait la tutelle, suffit à écarter toute action du tuteur. || Le texte ne retient pas ce critère.
-rx: Un incapable ne peut jamais tirer profit d'un acte passé seul. || C'est justement l'hypothèse du texte.
+c: Un majeur sous tutelle vend seul, à un prix dérisoire, un studio qu'il donnait en location. Son tuteur l'apprend et veut agir.
+d: La nullité relative de la vente, demandée par le tuteur
+dx: Le maintien de l'acte, l'acheteur invoquant son utilité || Un prix dérisoire est une lésion : la défense de l'article 1151 n'est pas ouverte.
+dx: La nullité absolue, ouverte à tout intéressé || L'incapacité protège la personne : la nullité est relative.
+r: Vendre seul lui était interdit, et le prix dérisoire empêche de sauver l'acte.
+rx: La bonne foi de l'acheteur, qui ignorait tout de la tutelle, rend la vente inattaquable. || Le texte ne retient pas ce critère.
+rx: Seul le juge des tutelles peut agir, et il le fait d'office contre l'acheteur. || L'action appartient à la personne protégée, exercée par son tuteur.
 a: a1147, a1151
 
 %prix-abus | 7 | 2
