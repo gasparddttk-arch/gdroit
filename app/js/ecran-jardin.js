@@ -105,7 +105,7 @@ export function creerEcranJardin(o) {
           h('span', { class: 'jd-txt' }, h('b', {}, 'Mes objets'), h('small', {}, n ? `${n} à placer` : 'Tout est placé'))),
         bleu ? h('button', { class: 'jd-carte jd-prochain', 'data-jardin-plan': '', 'aria-label': `Prochain monument : ${ficheMonument(bleu.cle).nom}, ${Math.round(bleu.part * 100)} %`, onClick: () => { son('tap'); ficheChambre(bleu); } },
           h('span', { class: 'jd-vignette bleu' }, imageObjet(nomImage(bleu))),
-          h('span', { class: 'jd-txt' }, h('b', {}, 'À gagner'), h('small', {}, `Chambre à ${Math.round(bleu.part * 100)} %`), h('span', { class: 'jauge', 'aria-hidden': 'true' }, h('i', { style: `transform:scaleX(${bleu.part.toFixed(3)})` })))) : null));
+          h('span', { class: 'jd-txt' }, h('b', {}, 'À gagner'), h('small', {}, `${Math.round(bleu.part * 100)} % acquis`), h('span', { class: 'jauge', 'aria-hidden': 'true' }, h('i', { style: `transform:scaleX(${bleu.part.toFixed(3)})` })))) : null));
     }
     const nuancier = (actuel, choisir) => h('div', { class: 'jd-biomes', role: 'group', 'aria-label': 'Choisir le sol' }, Object.entries(BIOMES).map(([id, nom]) => h('button', { class: id === actuel ? 'actif' : '', 'data-biome': id, 'aria-pressed': String(id === actuel), onClick: () => { son('tap'); choisir(id); } }, h('img', { src: adresse(`s-${id}1`), alt: '', draggable: 'false' }), h('span', {}, nom))));
     const barre = (titre, aide, ...reste) => h('div', { class: 'jd-carte jd-tenir', role: 'group', 'aria-label': titre }, h('p', {}, h('b', {}, titre), h('small', {}, aide)), ...reste);

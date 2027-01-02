@@ -49,23 +49,27 @@ const hauteurBloc = (z) => EPAISSEUR * S * z * .866;
 function tracerSol(ctx, vers, z, sol, pret, { garder = () => true, leve = () => 0, cadre = null } = {}) {
   const ep = hauteurBloc(z); const la = (x, y) => sol.has(`${x},${y}`);
   const cases = [...sol].map(([k, v]) => { const [x, y] = k.split(',').map(Number); return { x, y, ...v, l: leve(v) }; }).filter((c) => garder(c.x, c.y)).sort((a, b) => (a.x - a.y) - (b.x - b.y));
+  ctx.strokeStyle = 'rgba(70, 42, 34, .55)'; ctx.lineWidth = Math.max(.8, 1.3 * z); ctx.lineJoin = 'round';
+  const ligne = (p, q, h = 0) => { ctx.moveTo(p[0], p[1] + h); ctx.lineTo(q[0], q[1] + h); }; const montant = (p) => { ctx.moveTo(...p); ctx.lineTo(p[0], p[1] + ep); };
+  // Les côtés d'abord, avec leur contour : une case plus proche les recouvre ensuite.
   for (const c of cases) {
     const a = vers(c.x, c.y); const b = vers(c.x + 1, c.y); const d = vers(c.x + 1, c.y + 1); const [g, dr] = COTES[c.biome]; const h = .5 + c.l;
-    if (!la(c.x, c.y - 1)) quad(ctx, [[a[0], a[1] - h], [b[0] + .3, b[1] - h], [b[0] + .3, b[1] + ep - c.l], [a[0], a[1] + ep - c.l]], g);
-    if (!la(c.x + 1, c.y)) quad(ctx, [[b[0] - .3, b[1] - h], [d[0], d[1] - h], [d[0], d[1] + ep - c.l], [b[0] - .3, b[1] + ep - c.l]], dr);
-  }
-  for (const c of cases) coller(ctx, vers, z, `s-${c.biome}${c.dessus ? 0 : 1 + Math.floor(hasard(c.x, c.y, 4) * 3)}`, c.x + .5, c.y + .5, pret, { echelle: 1.008, leve: c.l, cadre });
-  ctx.strokeStyle = 'rgba(70, 42, 34, .55)'; ctx.lineWidth = Math.max(.8, 1.3 * z); ctx.lineJoin = 'round'; ctx.beginPath();
-  const ligne = (p, q, h = 0) => { ctx.moveTo(p[0], p[1] + h); ctx.lineTo(q[0], q[1] + h); }; const montant = (p) => { ctx.moveTo(...p); ctx.lineTo(p[0], p[1] + ep); };
-  for (const c of cases) {
-    if (c.l) continue;
-    const a = vers(c.x, c.y); const b = vers(c.x + 1, c.y); const d = vers(c.x + 1, c.y + 1); const e = vers(c.x, c.y + 1);
     const devant = !la(c.x, c.y - 1); const droite = !la(c.x + 1, c.y);
+    if (devant) quad(ctx, [[a[0], a[1] - h], [b[0] + .3, b[1] - h], [b[0] + .3, b[1] + ep - c.l], [a[0], a[1] + ep - c.l]], g);
+    if (droite) quad(ctx, [[b[0] - .3, b[1] - h], [d[0], d[1] - h], [d[0], d[1] + ep - c.l], [b[0] - .3, b[1] + ep - c.l]], dr);
+    if (c.l || !(devant || droite)) continue;
+    ctx.beginPath();
     if (devant) { ligne(a, b, ep); if (!la(c.x - 1, c.y) && !la(c.x - 1, c.y - 1)) montant(a); }
     if (droite) { ligne(b, d, ep); if (!la(c.x, c.y + 1) && !la(c.x + 1, c.y + 1)) montant(d); }
     if (devant && droite) montant(b);
-    if (!la(c.x - 1, c.y)) ligne(a, e);
-    if (!la(c.x, c.y + 1)) ligne(e, d);
+    ctx.stroke();
+  }
+  for (const c of cases) coller(ctx, vers, z, `s-${c.biome}${c.dessus ? 0 : 1 + Math.floor(hasard(c.x, c.y, 4) * 3)}`, c.x + .5, c.y + .5, pret, { echelle: 1.008, leve: c.l, cadre });
+  ctx.beginPath();
+  for (const c of cases) {
+    if (c.l) continue; const e = vers(c.x, c.y + 1);
+    if (!la(c.x - 1, c.y)) ligne(vers(c.x, c.y), e);
+    if (!la(c.x, c.y + 1)) ligne(e, vers(c.x + 1, c.y + 1));
   }
   ctx.stroke();
 }
