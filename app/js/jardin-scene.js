@@ -1,24 +1,16 @@
-// Le dessin du jardin : un terrain vu de trois quarts sur un seul canvas, qu'on fait glisser et qu'on agrandit.
+// Le dessin du jardin : un quadrillage vide vu de trois quarts, sur un seul canvas, qu'on fait glisser et qu'on agrandit.
+// Chaque case est un bloc : ses côtés et son contour sont tracés ici, son dessus et les objets sont des images.
 // Rien ne tourne en boucle : on redessine seulement quand quelque chose bouge.
 import { REPERES } from './jardin-reperes.js';
-import { biomes, biomeDe, hasard, bruit, peutPoser, cotes, BORD } from './jardin.js';
+import { hasard, peutPoser, carteDuSol, cotes, BORD, OBJETS } from './jardin.js';
 
 const S = 80; // pixels par unité de case au zoom 1 ; les images sont faites pour 160
 const R2 = Math.SQRT2;
 const ZOOM = [.42, 1.5];
-const MARGE = 26; // cases peintes au-delà du bord, pour ne jamais voir la fin du sol
-const FIN = 3; // points de couleur du sol par case
+const EPAISSEUR = .2; // hauteur des blocs, en unités de case
 const DOSSIER = 'img/jardin/';
-
-const COULEURS = { prairie: [183, 201, 155], sousbois: [145, 174, 139], neige: [232, 237, 245], garrigue: [214, 202, 158], rivage: [236, 220, 184], mer: [135, 190, 207] };
-const DECORS = {
-  prairie: ['d-touffe', 'd-touffe', 'd-fleurette', 'd-touffe', 'd-caillou'],
-  sousbois: ['d-sapinet', 'd-fougere', 'd-fougere', 'd-champignon', 'd-souche', 'd-sapinet', 'd-touffe'],
-  neige: ['d-sapinneige', 'd-congere', 'd-rocneige', 'd-congere', 'd-sapinneige'],
-  garrigue: ['d-lavandine', 'd-seche', 'd-seche', 'd-lavandine', 'd-caillou'],
-  rivage: ['d-oyat', 'd-galet', 'd-coquillage', 'd-oyat', 'd-galet'],
-};
-const DENSITE = { prairie: .1, sousbois: .2, neige: .14, garrigue: .17, rivage: .11, mer: 0 };
+// Les deux côtés visibles d'un bloc : face à gauche, face à droite.
+const COTES = { prairie: ['#7FA650', '#5F8540'], sousbois: ['#5B8450', '#42683C'], neige: ['#BFCBE0', '#98A7C6'], garrigue: ['#B9A05E', '#927B45'], rivage: ['#D3BA80', '#AE9562'], mer: ['#4AA3BC', '#327F98'] };
 
 const images = new Map();
 export function image(nom, pret) {
@@ -28,25 +20,6 @@ export function image(nom, pret) {
   return im;
 }
 export const adresse = (nom) => `${DOSSIER}${nom}.webp`;
-
-// Le sol : une petite image calculée une fois, étirée et adoucie par le navigateur.
-let sol = null;
-function peindreSol() {
-  if (sol) return sol;
-  const c = BORD + MARGE; const n = c * 2 * FIN; const d = new ImageData(n, n);
-  for (let v = 0; v < n; v++) for (let u = 0; u < n; u++) {
-    const x = -c + (u + .5) / FIN; const y = -c + (v + .5) / FIN; const w = biomes(x, y);
-    const terre = 1 - w.mer; let r = 0; let g = 0; let b = 0;
-    for (const k of ['prairie', 'neige', 'garrigue', 'sousbois', 'rivage']) { const q = w[k] * terre; r += COULEURS[k][0] * q; g += COULEURS[k][1] * q; b += COULEURS[k][2] * q; }
-    const somme = (w.prairie + w.neige + w.garrigue + w.sousbois + w.rivage) * terre || 1;
-    r = r / somme * (1 - w.mer) + COULEURS.mer[0] * w.mer; g = g / somme * (1 - w.mer) + COULEURS.mer[1] * w.mer; b = b / somme * (1 - w.mer) + COULEURS.mer[2] * w.mer;
-    const t = bruit(x / 3.2, y / 3.2, 5) * 5 + bruit(x * 1.1, y * 1.1, 6) * 2.5;
-    const ecume = w.mer > .12 && w.mer < .5 ? 26 * (1 - Math.abs(w.mer - .31) / .19) : 0;
-    const p = (v * n + u) * 4; d.data[p] = r + t + ecume; d.data[p + 1] = g + t + ecume; d.data[p + 2] = b + t + ecume; d.data[p + 3] = 255;
-  }
-  sol = document.createElement('canvas'); sol.width = sol.height = n; sol.getContext('2d').putImageData(d, 0, 0);
-  return sol;
-}
 
 // Les contours opaques de chaque image, réduits huit fois : on touche l'objet, pas son cadre.
 const masques = new Map();
@@ -60,14 +33,75 @@ function masque(nom) {
   masques.set(nom, m); return m;
 }
 
-export const nomImage = (o) => `${o.type}${o.plan ? '-plan' : o.or ? '-or' : ''}`;
+export const nomImage = (o) => (o.sol || o.type === 'terrain' ? `s-${o.biome || 'prairie'}1` : OBJETS[o.type]?.raccord ? `${OBJETS[o.type].raccord}-5` : `${o.type}${o.plan ? '-plan' : o.or ? '-or' : ''}`);
+
+// Une image posée sur la grille. vers : passage de la grille à l'écran, z : le zoom.
+function coller(ctx, vers, z, nom, x, y, pret, { alpha = 1, leve = 0, echelle = 1, cadre = null } = {}) {
+  const r = REPERES[nom]; if (!r) return;
+  const im = image(nom, pret); if (!im.complete || !im.naturalWidth) return;
+  const [X, Y] = vers(x, y); const q = z * S / 160 * echelle;
+  if (cadre && (X + r[0] * q < -40 || X - r[2] * q > cadre[0] + 40 || Y + r[1] * q < -40 || Y - r[3] * q > cadre[1] + 40)) return;
+  ctx.globalAlpha = alpha; ctx.drawImage(im, X - r[2] * q, Y - r[3] * q - leve, r[0] * q, r[1] * q); ctx.globalAlpha = 1;
+}
+function quad(ctx, pts, couleur) { ctx.beginPath(); pts.forEach(([a, b], i) => (i ? ctx.lineTo(a, b) : ctx.moveTo(a, b))); ctx.closePath(); ctx.fillStyle = couleur; ctx.fill(); }
+const hauteurBloc = (z) => EPAISSEUR * S * z * .866;
+// Le sol : les côtés visibles, les dessus du fond vers l'avant, puis le contour de l'ensemble, du même brun que les objets.
+function tracerSol(ctx, vers, z, sol, pret, { garder = () => true, leve = () => 0, cadre = null } = {}) {
+  const ep = hauteurBloc(z); const la = (x, y) => sol.has(`${x},${y}`);
+  const cases = [...sol].map(([k, v]) => { const [x, y] = k.split(',').map(Number); return { x, y, ...v, l: leve(v) }; }).filter((c) => garder(c.x, c.y)).sort((a, b) => (a.x - a.y) - (b.x - b.y));
+  for (const c of cases) {
+    const a = vers(c.x, c.y); const b = vers(c.x + 1, c.y); const d = vers(c.x + 1, c.y + 1); const [g, dr] = COTES[c.biome]; const h = .5 + c.l;
+    if (!la(c.x, c.y - 1)) quad(ctx, [[a[0], a[1] - h], [b[0] + .3, b[1] - h], [b[0] + .3, b[1] + ep - c.l], [a[0], a[1] + ep - c.l]], g);
+    if (!la(c.x + 1, c.y)) quad(ctx, [[b[0] - .3, b[1] - h], [d[0], d[1] - h], [d[0], d[1] + ep - c.l], [b[0] - .3, b[1] + ep - c.l]], dr);
+  }
+  for (const c of cases) coller(ctx, vers, z, `s-${c.biome}${c.dessus ? 0 : 1 + Math.floor(hasard(c.x, c.y, 4) * 3)}`, c.x + .5, c.y + .5, pret, { echelle: 1.008, leve: c.l, cadre });
+  ctx.strokeStyle = 'rgba(70, 42, 34, .55)'; ctx.lineWidth = Math.max(.8, 1.3 * z); ctx.lineJoin = 'round'; ctx.beginPath();
+  const ligne = (p, q, h = 0) => { ctx.moveTo(p[0], p[1] + h); ctx.lineTo(q[0], q[1] + h); }; const montant = (p) => { ctx.moveTo(...p); ctx.lineTo(p[0], p[1] + ep); };
+  for (const c of cases) {
+    if (c.l) continue;
+    const a = vers(c.x, c.y); const b = vers(c.x + 1, c.y); const d = vers(c.x + 1, c.y + 1); const e = vers(c.x, c.y + 1);
+    const devant = !la(c.x, c.y - 1); const droite = !la(c.x + 1, c.y);
+    if (devant) { ligne(a, b, ep); if (!la(c.x - 1, c.y) && !la(c.x - 1, c.y - 1)) montant(a); }
+    if (droite) { ligne(b, d, ep); if (!la(c.x, c.y + 1) && !la(c.x + 1, c.y + 1)) montant(d); }
+    if (devant && droite) montant(b);
+    if (!la(c.x - 1, c.y)) ligne(a, e);
+    if (!la(c.x, c.y + 1)) ligne(e, d);
+  }
+  ctx.stroke();
+}
+// Le numéro du raccord : 1 vers x+, 2 vers y+, 4 vers x-, 8 vers y-.
+const raccord = (o, liste) => { const la = (x, y) => liste.some((q) => q.type === o.type && q.x === x && q.y === y); return `${OBJETS[o.type].raccord}-${(la(o.x + 1, o.y) ? 1 : 0) | (la(o.x, o.y + 1) ? 2 : 0) | (la(o.x - 1, o.y) ? 4 : 0) | (la(o.x, o.y - 1) ? 8 : 0)}`; };
+
+// Une petite scène fixe pour la boutique et les listes : l'objet sur son morceau de terrain.
+export function portrait(liste, l, ht, { marge = 8 } = {}) {
+  const canvas = document.createElement('canvas'); const ratio = Math.min(2, window.devicePixelRatio || 1); canvas.width = l * ratio; canvas.height = ht * ratio;
+  canvas.className = 'jd-portrait'; canvas.style.aspectRatio = `${l} / ${ht}`; canvas.setAttribute('aria-hidden', 'true');
+  const sol = carteDuSol(liste.map((o) => ({ biome: 'prairie', n: cotes(o.type), sol: o.type === 'terrain', ...o, plan: false })));
+  const debout = liste.filter((o) => o.type !== 'terrain').map((o) => ({ n: cotes(o.type), ...o })).sort((a, b) => (a.x - a.y) - (b.x - b.y));
+  const nomDe = (o) => (OBJETS[o.type]?.raccord ? raccord(o, debout) : nomImage(o));
+  const brut = (x, y) => [(x + y) * S / R2, (x - y) * S / R2 / 2];
+  // Le cadre qui contient tout, ombres comprises sauf leur pointe.
+  const b = [Infinity, Infinity, -Infinity, -Infinity]; const inclure = (x0, y0, x1, y1) => { b[0] = Math.min(b[0], x0); b[1] = Math.min(b[1], y0); b[2] = Math.max(b[2], x1); b[3] = Math.max(b[3], y1); };
+  for (const k of sol.keys()) { const [x, y] = k.split(',').map(Number); inclure(brut(x, y)[0], brut(x, y + 1)[1], brut(x + 1, y + 1)[0], brut(x + 1, y)[1] + hauteurBloc(1)); }
+  for (const o of debout) { const r = REPERES[nomDe(o)]; if (!r) continue; const [X, Y] = brut(o.x + o.n / 2, o.y + o.n / 2); inclure(X - r[2] / 2, Y - r[3] / 2, X + Math.min(r[0] - r[2], r[2]) / 2, Y); }
+  const z = Math.min((l - 2 * marge) / (b[2] - b[0]), (ht - 2 * marge) / (b[3] - b[1]));
+  const vers = (x, y) => { const [X, Y] = brut(x, y); return [(X - (b[0] + b[2]) / 2) * z + l / 2, (Y - (b[1] + b[3]) / 2) * z + ht / 2]; };
+  let prevu = 0; const bientot = () => { if (!prevu) prevu = requestAnimationFrame(() => { prevu = 0; peindre(); }); };
+  function peindre() {
+    const ctx = canvas.getContext('2d'); ctx.setTransform(ratio, 0, 0, ratio, 0, 0); ctx.clearRect(0, 0, l, ht); ctx.imageSmoothingQuality = 'high';
+    tracerSol(ctx, vers, z, sol, bientot);
+    for (const o of debout) coller(ctx, vers, z, nomDe(o), o.x + o.n / 2, o.y + o.n / 2, bientot, OBJETS[o.type]?.raccord ? { echelle: 1.008 } : {});
+  }
+  peindre();
+  return canvas;
+}
 
 /* options : objets() rend la liste à dessiner, lexou l'image du personnage ou null, doux : mouvement réduit,
    surObjet(objet), surLexou(), surFantome(valide) appelés quand on touche ou déplace. */
 export function creerScene(canvas, options) {
   const ctx = canvas.getContext('2d');
   const cam = { x: 0, y: 0, z: 1 }; let L = 0; let H = 0; let ratio = 1;
-  let fantome = null; let choisi = null; let demande = 0; let vivant = true; let anim = null; let elan = null; let chute = null;
+  let fantome = null; let choisi = null; let demande = 0; let vivant = true; let anim = null; let elan = null; let chute = null; let teintes = null;
   const centre = { dy: 0 }; // le milieu visible, entre le bandeau et les onglets
   const k = () => S * cam.z / R2;
   const versEcran = (x, y) => [(x + y - cam.x - cam.y) * k() + L / 2, (x - y - cam.x + cam.y) * k() / 2 + H / 2 + centre.dy];
@@ -75,74 +109,45 @@ export function creerScene(canvas, options) {
   const borner = () => { const m = BORD - 2; cam.x = Math.max(-m, Math.min(m, cam.x)); cam.y = Math.max(-m, Math.min(m, cam.y)); cam.z = Math.max(ZOOM[0], Math.min(ZOOM[1], cam.z)); };
   const redessiner = () => { if (!demande && vivant) demande = requestAnimationFrame(() => { demande = 0; dessiner(); }); };
 
-  function sprite(nom, x, y, { alpha = 1, leve = 0, echelle = 1 } = {}) {
-    const r = REPERES[nom]; if (!r) return;
-    const im = image(nom, redessiner); if (!im.complete || !im.naturalWidth) return;
-    const [X, Y] = versEcran(x, y); const q = cam.z * S / 160 * echelle;
-    if (X + r[0] * q < -40 || X - r[2] * q > L + 40 || Y + r[1] * q < -40 || Y - r[3] * q > H + 40) return;
-    ctx.globalAlpha = alpha; ctx.drawImage(im, X - r[2] * q, Y - r[3] * q - leve, r[0] * q, r[1] * q); ctx.globalAlpha = 1;
-  }
+  const sprite = (nom, x, y, o = {}) => coller(ctx, versEcran, cam.z, nom, x, y, redessiner, { ...o, cadre: [L, H] });
   function losange(x, y, n, couleur, trait) {
     const p = [[x, y], [x + n, y], [x + n, y + n], [x, y + n]].map(([a, b]) => versEcran(a, b));
     ctx.beginPath(); p.forEach(([a, b], i) => (i ? ctx.lineTo(a, b) : ctx.moveTo(a, b))); ctx.closePath();
     if (couleur) { ctx.fillStyle = couleur; ctx.fill(); }
     if (trait) { ctx.strokeStyle = trait; ctx.lineWidth = 2; ctx.stroke(); }
   }
+  const couleurs = () => { const c = getComputedStyle(canvas); return { fond: c.getPropertyValue('--jd-fond').trim() || '#121935', trait: c.getPropertyValue('--jd-trait').trim() || 'rgba(255,255,255,.08)', fort: c.getPropertyValue('--jd-trait-fort').trim() || 'rgba(255,255,255,.2)' }; };
   function dessiner() {
     if (!L) return;
     ctx.setTransform(ratio, 0, 0, ratio, 0, 0); ctx.imageSmoothingEnabled = true; ctx.imageSmoothingQuality = 'high';
-    // Le sol
-    const c = BORD + MARGE; const q = k() / FIN; const [ox, oy] = versEcran(-c, -c);
-    ctx.save(); ctx.transform(q, q / 2, q, -q / 2, ox, oy); ctx.drawImage(peindreSol(), 0, 0); ctx.restore();
-    // Les cases visibles
+    teintes ||= couleurs();
+    ctx.fillStyle = teintes.fond; ctx.fillRect(0, 0, L, H);
+    // Le quadrillage continue au-delà du terrain : on n'en voit jamais le bout.
     const coins = [versGrille(0, 0), versGrille(L, 0), versGrille(0, H + 60), versGrille(L, H + 60)];
-    const x0 = Math.max(-c, Math.floor(Math.min(...coins.map((p) => p[0]))) - 1); const x1 = Math.min(c - 1, Math.ceil(Math.max(...coins.map((p) => p[0]))) + 1);
-    const y0 = Math.max(-c, Math.floor(Math.min(...coins.map((p) => p[1]))) - 1); const y1 = Math.min(c - 1, Math.ceil(Math.max(...coins.map((p) => p[1]))) + 1);
-    const visible = (x, y) => { const [X, Y] = versEcran(x + .5, y + .5); return X > -90 && X < L + 90 && Y > -60 && Y < H + 110; };
-    // Le quadrillage : des croisillons discrets, et de vraies cases quand on place un objet
-    if (fantome) {
-      ctx.strokeStyle = 'rgba(40, 52, 30, .2)'; ctx.lineWidth = 1; ctx.beginPath();
-      for (let x = Math.max(-BORD, x0); x <= Math.min(BORD, x1 + 1); x++) { const a = versEcran(x, Math.max(-BORD, y0)); const b = versEcran(x, Math.min(BORD, y1 + 1)); ctx.moveTo(...a); ctx.lineTo(...b); }
-      for (let y = Math.max(-BORD, y0); y <= Math.min(BORD, y1 + 1); y++) { const a = versEcran(Math.max(-BORD, x0), y); const b = versEcran(Math.min(BORD, x1 + 1), y); ctx.moveTo(...a); ctx.lineTo(...b); }
-      ctx.stroke();
-    } else if (cam.z > .6) {
-      ctx.fillStyle = 'rgba(50, 62, 40, .16)'; const d = 1.5 * Math.min(1, cam.z);
-      for (let x = Math.max(-BORD, x0); x <= Math.min(BORD, x1); x++) for (let y = Math.max(-BORD, y0); y <= Math.min(BORD, y1); y++) {
-        if (!visible(x, y)) continue;
-        const [X, Y] = versEcran(x, y); ctx.beginPath(); ctx.ellipse(X, Y, d * 1.5, d * .8, 0, 0, 7); ctx.fill();
-      }
-    }
-    const objets = options.objets(); const aDessiner = []; const prises = new Set();
-    for (const o of objets) {
-      if (fantome && (o.id === fantome.id || o.plan)) continue;
-      for (let i = 0; i < o.n; i++) for (let j = 0; j < o.n; j++) prises.add(`${o.x + i},${o.y + j}`);
-      aDessiner.push({ p: o.x - o.y, plat: o.plat, o });
-    }
-    for (const d of [true, false]) for (const a of aDessiner) if (a.plat === d && d) poserObjet(a.o);
-    // Ce qui pousse tout seul, caché là où quelque chose est posé
-    for (let x = x0; x <= x1; x++) for (let y = y0; y <= y1; y++) {
-      const h1 = hasard(x, y, 3); if (h1 > .2 || prises.has(`${x},${y}`) || !visible(x, y)) continue;
-      if (Math.abs(x) + Math.abs(y) < 2) continue;
-      const b = biomeDe(x + .5, y + .5); if (h1 > DENSITE[b]) continue;
-      const l = DECORS[b]; if (!l) continue;
-      const nom = l[Math.floor(hasard(x, y, 4) * l.length)];
-      aDessiner.push({ p: x - y, plat: false, decor: nom, x: x + .5 + (hasard(x, y, 8) - .5) * .45, y: y + .5 + (hasard(x, y, 9) - .5) * .45, e: .8 + hasard(x, y, 10) * .35 });
-    }
-    if (options.lexou) { const l = options.lexou; aDessiner.push({ p: l.x - l.y, plat: false, lexou: l }); }
-    aDessiner.filter((a) => !a.plat).sort((a, b) => a.p - b.p).forEach((a) => {
-      if (a.decor) sprite(a.decor, a.x, a.y, { echelle: a.e });
-      else if (a.lexou) dessinerLexou(a.lexou);
-      else poserObjet(a.o);
-    });
-    if (fantome) {
-      const ok = peutPoser(fantome.type, fantome.x, fantome.y, fantome.id, objets.filter((o) => !o.plan));
-      losange(fantome.x, fantome.y, fantome.n, ok ? 'rgba(94, 200, 140, .45)' : 'rgba(232, 88, 64, .45)', ok ? '#2E9C67' : '#C8452B');
-      sprite(nomImage(fantome), fantome.x + fantome.n / 2, fantome.y + fantome.n / 2, { alpha: .92, leve: 7 * cam.z });
-    }
-    options.surDessin?.({ cam, versEcran });
+    const x0 = Math.floor(Math.min(...coins.map((p) => p[0]))) - 1; const x1 = Math.ceil(Math.max(...coins.map((p) => p[0]))) + 1;
+    const y0 = Math.floor(Math.min(...coins.map((p) => p[1]))) - 1; const y1 = Math.ceil(Math.max(...coins.map((p) => p[1]))) + 1;
+    ctx.strokeStyle = fantome ? teintes.fort : teintes.trait; ctx.lineWidth = 1; ctx.beginPath();
+    for (let x = x0; x <= x1 + 1; x++) { ctx.moveTo(...versEcran(x, y0)); ctx.lineTo(...versEcran(x, y1 + 1)); }
+    for (let y = y0; y <= y1 + 1; y++) { ctx.moveTo(...versEcran(x0, y)); ctx.lineTo(...versEcran(x1 + 1, y)); }
+    ctx.stroke();
+    const objets = options.objets().filter((o) => !fantome || (!o.plan && (fantome.pinceau || o.id !== fantome.id)));
+    tracerSol(ctx, versEcran, cam.z, carteDuSol(objets), redessiner, { garder: (x, y) => x >= x0 - 1 && x <= x1 && y >= y0 - 1 && y <= y1 + 1, cadre: [L, H],
+      leve: (c) => { if (!c.id || chute?.id !== c.id) return 0; const t = Math.min(1, (performance.now() - chute.t0) / 260); if (t < 1) redessiner(); else chute = null; return (1 - t) ** 2 * 16 * cam.z; } });
+    for (const o of objets) if (o.id === choisi) losange(o.x, o.y, o.n, 'rgba(242, 197, 92, .45)', '#F2C55C');
+    for (const o of objets) if (OBJETS[o.type]?.raccord) sprite(raccord(o, objets), o.x + .5, o.y + .5, { echelle: 1.008 });
+    const aDessiner = objets.filter((o) => !o.sol && !OBJETS[o.type]?.raccord).map((o) => ({ p: o.x - o.y, o }));
+    if (options.lexou && !fantome) { const l = options.lexou; aDessiner.push({ p: l.x - l.y, lexou: l }); }
+    aDessiner.sort((a, b) => a.p - b.p).forEach((a) => (a.lexou ? dessinerLexou(a.lexou) : poserObjet(a.o)));
+    if (fantome) dessinerFantome();
+  }
+  function dessinerFantome() {
+    const f = fantome; const ok = valide(); const leve = f.pinceau ? 0 : 7 * cam.z;
+    // Tenu au-dessus du vide, l'objet montre le sol qu'il apporterait.
+    if (!f.pinceau && ok && !f.surTerrain) tracerSol(ctx, versEcran, cam.z, carteDuSol([{ ...f, sol: false }]), redessiner);
+    losange(f.x, f.y, f.n, f.pinceau ? 'rgba(242, 197, 92, .22)' : ok ? 'rgba(94, 200, 140, .3)' : 'rgba(232, 88, 64, .5)', f.pinceau ? '#F2C55C' : ok ? '#5EC88C' : '#E85840');
+    if (!f.pinceau) sprite(nomImage(f), f.x + f.n / 2, f.y + f.n / 2, { alpha: .94, leve });
   }
   function poserObjet(o) {
-    if (o.id === choisi) losange(o.x, o.y, o.n, 'rgba(242, 197, 92, .5)', '#D9A63A');
     let leve = 0; let echelle = 1;
     if (chute?.id === o.id) { const t = Math.min(1, (performance.now() - chute.t0) / 420); const e = 1 - (1 - t) ** 3; leve = (1 - e) * 46 * cam.z; echelle = t < .8 ? 1 : 1 + Math.sin((t - .8) / .2 * Math.PI) * .03; if (t < 1) redessiner(); else chute = null; }
     sprite(nomImage(o), o.x + o.n / 2, o.y + o.n / 2, { alpha: o.plan ? .8 : 1, leve, echelle });
@@ -157,8 +162,9 @@ export function creerScene(canvas, options) {
 
   // --- Toucher -------------------------------------------------------------------------------------------------------
   function sous(X, Y) {
-    const l = [...options.objets()].sort((a, b) => (b.plat ? 0 : 1) - (a.plat ? 0 : 1) || (b.x - b.y + b.n * .01) - (a.x - a.y + a.n * .01));
+    const l = [...options.objets()].sort((a, b) => (a.sol ? 1 : 0) - (b.sol ? 1 : 0) || (b.x - b.y + b.n * .01) - (a.x - a.y + a.n * .01));
     for (const o of l) {
+      if (o.sol || OBJETS[o.type]?.raccord) continue;
       const nom = nomImage(o); const r = REPERES[nom]; if (!r) continue;
       const [cx, cy] = versEcran(o.x + o.n / 2, o.y + o.n / 2); const q = cam.z * S / 160;
       const a = (X - cx) / q + r[2]; const b = (Y - cy) / q + r[3];
@@ -171,15 +177,17 @@ export function creerScene(canvas, options) {
   const doigts = new Map(); let geste = null;
   const point = (e) => { const r = canvas.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
   const surLeFantome = (X, Y) => {
-    if (!fantome) return false;
+    if (!fantome || fantome.pinceau) return false;
     const [cx, cy] = versEcran(fantome.x + fantome.n / 2, fantome.y + fantome.n / 2); const r = REPERES[nomImage(fantome)] || [160, 160, 80, 120]; const q = cam.z * S / 160;
     return X > cx - Math.max(50, r[2] * q + 12) && X < cx + Math.max(50, r[2] * q + 12) && Y > cy - r[3] * q - 24 && Y < cy + 44 * fantome.n * cam.z + 24;
   };
   function bougerFantome(X, Y) {
     const [gx, gy] = versGrille(X - geste.dx, Y - geste.dy); const x = Math.round(gx - fantome.n / 2); const y = Math.round(gy - fantome.n / 2);
-    if (x !== fantome.x || y !== fantome.y) { fantome.x = x; fantome.y = y; options.surFantome?.(valide()); redessiner(); }
+    if (x !== fantome.x || y !== fantome.y) { situer(x, y); }
   }
-  const valide = () => Boolean(fantome) && peutPoser(fantome.type, fantome.x, fantome.y, fantome.id, options.objets().filter((o) => !o.plan));
+  const valide = () => Boolean(fantome) && peutPoser(fantome.type, fantome.x, fantome.y, fantome.id, options.objets());
+  // Déplace l'objet tenu ; l'écran du jardin choisit alors son biome selon ce qui l'entoure.
+  function situer(x, y) { fantome.x = x; fantome.y = y; Object.assign(fantome, options.surPlace?.({ ...fantome }) || {}); options.surFantome?.(valide()); redessiner(); }
   canvas.addEventListener('pointerdown', (e) => {
     canvas.setPointerCapture?.(e.pointerId); const p = point(e); doigts.set(e.pointerId, p); anim = null; elan = null;
     if (doigts.size === 2) { const [a, b] = [...doigts.values()]; geste = { genre: 'pince', d: Math.hypot(a[0] - b[0], a[1] - b[1]), z: cam.z }; return; }
@@ -211,7 +219,7 @@ export function creerScene(canvas, options) {
     if (doigts.size) { const q = [...doigts.values()][0]; geste = { genre: 'terrain', p0: q, p: q, t: performance.now(), t0: 0, vx: 0, vy: 0, bouge: true }; return; }
     geste = null; if (!g || e.type === 'pointercancel') return;
     if (g.genre === 'terrain' && !g.bouge && performance.now() - g.t0 < 600) {
-      if (fantome) { const [gx, gy] = versGrille(...p); fantome.x = Math.round(gx - fantome.n / 2); fantome.y = Math.round(gy - fantome.n / 2); options.surFantome?.(valide()); redessiner(); return; }
+      if (fantome) { const [gx, gy] = versGrille(...p); situer(Math.round(gx - fantome.n / 2), Math.round(gy - fantome.n / 2)); if (fantome?.pinceau) options.surCase?.(fantome.x, fantome.y); return; }
       const l = options.lexou; if (l) { const [a, b, t] = cadreLexou(l); if (p[0] > a + t * .2 && p[0] < a + t * .8 && p[1] > b && p[1] < b + t) { options.surLexou?.(); return; } }
       const o = sous(...p); options.surObjet?.(o);
     } else if (g.genre === 'terrain' && g.bouge && !options.doux && performance.now() - g.t < 60) {
@@ -228,7 +236,7 @@ export function creerScene(canvas, options) {
   // Au clavier : les flèches déplacent l'objet tenu, sinon le terrain ; + et - changent le zoom.
   canvas.addEventListener('keydown', (e) => {
     const f = { ArrowUp: [-1, 1], ArrowDown: [1, -1], ArrowLeft: [-1, -1], ArrowRight: [1, 1] }[e.key];
-    if (f) { e.preventDefault(); if (fantome) { const d = e.key === 'ArrowUp' ? [0, 1] : e.key === 'ArrowDown' ? [0, -1] : e.key === 'ArrowLeft' ? [-1, 0] : [1, 0]; fantome.x += d[0]; fantome.y += d[1]; options.surFantome?.(valide()); viser(fantome.x + fantome.n / 2, fantome.y + fantome.n / 2, null, 0); } else glisser(...{ ArrowUp: [0, 60], ArrowDown: [0, -60], ArrowLeft: [60, 0], ArrowRight: [-60, 0] }[e.key]); } else if (e.key === '+' || e.key === '=') zoomer(cam.z * 1.2); else if (e.key === '-') zoomer(cam.z / 1.2); else if (e.key === 'Enter' || e.key === 'Escape') options.surTouche?.(e.key);
+    if (f) { e.preventDefault(); if (fantome) { const d = e.key === 'ArrowUp' ? [0, 1] : e.key === 'ArrowDown' ? [0, -1] : e.key === 'ArrowLeft' ? [-1, 0] : [1, 0]; situer(fantome.x + d[0], fantome.y + d[1]); viser(fantome.x + fantome.n / 2, fantome.y + fantome.n / 2, null, 0); } else glisser(...{ ArrowUp: [0, 60], ArrowDown: [0, -60], ArrowLeft: [60, 0], ArrowRight: [-60, 0] }[e.key]); } else if (e.key === '+' || e.key === '=') zoomer(cam.z * 1.2); else if (e.key === '-') zoomer(cam.z / 1.2); else if (e.key === 'Enter' || e.key === 'Escape') options.surTouche?.(e.key);
   });
 
   function viser(x, y, z = null, ms = 420) {
@@ -249,9 +257,16 @@ export function creerScene(canvas, options) {
   return {
     redessiner, mesurer, arreter, viser, zoomer, versEcran,
     camera: () => ({ ...cam }), fixer: (c) => { Object.assign(cam, c); borner(); redessiner(); },
-    decaler: (dy) => { centre.dy = dy; redessiner(); },
+    // Le milieu visible remonte quand une barre couvre le bas de l'écran.
+    decaler: (dy, ms = 0) => {
+      const moi = {}; centre.qui = moi; const a = centre.dy; if (options.doux || !ms) { centre.dy = dy; redessiner(); return; }
+      const t0 = performance.now(); const pas = () => { if (centre.qui !== moi || !vivant) return; const t = Math.min(1, (performance.now() - t0) / ms); centre.dy = a + (dy - a) * (1 - (1 - t) ** 3); redessiner(); if (t < 1) requestAnimationFrame(pas); };
+      requestAnimationFrame(pas);
+    },
     choisir: (id) => { choisi = id; redessiner(); },
     tenir: (f) => { fantome = f ? { ...f, n: cotes(f.type) } : null; options.surFantome?.(valide()); redessiner(); },
+    retoucher: (c) => { if (fantome) { Object.assign(fantome, c); options.surFantome?.(valide()); redessiner(); } },
+    situer, theme: () => { teintes = null; redessiner(); },
     tenu: () => (fantome ? { ...fantome } : null), valide,
     tomber: (id) => { if (!options.doux) chute = { id, t0: performance.now() }; redessiner(); },
     milieu: () => versGrille(L / 2, H / 2 + centre.dy),

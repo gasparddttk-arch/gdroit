@@ -160,7 +160,7 @@ function etatInitial() {
     semaine: { debut: 0, xp: 0 },
     cadeaux: [],
     partiels: { dates: {}, sans: {} },
-    jardin: { inv: {}, pose: {}, gagnes: {}, achats: { jour: 0, types: [] } },
+    jardin: { inv: {}, pose: {}, gagnes: {}, achats: { jour: 0, types: [] }, recus: { jour: 0, n: 0 } },
     chouette: { tenues: [], skins: [], skin: null, porte: { tete: null, visage: null, buste: null, robe: null }, reveil: null, retour: null, seance: null, tapes: 0 },
   };
 }

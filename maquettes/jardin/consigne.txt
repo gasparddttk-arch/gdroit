@@ -1,0 +1,17 @@
+Tu es un artiste 3D qui modélise par script dans Blender. Écris-moi un script Python (bpy, Blender 5.3) qui crée trois petits modèles pour un jardin isométrique de jeu mobile. Je les rendrai moi-même avec ma caméra et ma lumière, puis je comparerai le résultat avec celui d'un autre artiste qui a reçu la même demande. Soigne donc la forme, les détails et les couleurs.
+
+Les trois modèles, une fonction sans argument chacun :
+1. moulin() : le moulin à vent du meunier de Sans-Souci, tour claire, toit de tuiles, quatre ailes, lavande et sacs de grain au pied.
+2. phare() : un phare rayé rouge et blanc sur des rochers, avec sa lanterne allumée.
+3. cabane() : une cabane en rondins dans les bois, toit en pente, cheminée qui fume, tas de bûches, un ou deux sapins.
+
+Règles techniques, à respecter exactement :
+- Chaque modèle tient dans un carré de 2 x 2 unités centré sur l'origine, le sol est à z = 0, hauteur maximale 1,9. Ne dessine pas le sol : il existe déjà.
+- La caméra est orthographique, à 45 degrés, et regarde depuis le côté x positif et y négatif, à 30 degrés au-dessus de l'horizon. Les faces visibles sont donc celles tournées vers +x et vers -y : mets-y la porte, les fenêtres et les détails.
+- Le soleil vient de la gauche, l'ombre part à droite. Ne crée ni caméra, ni lumière, ni réglage de rendu. N'efface pas la scène.
+- Style : dessin animé, formes rondes et pleines, couleurs franches et chaudes, aplats sans texture ni image. Un contour brun fin est ajouté au rendu (Freestyle, silhouettes et arêtes de plus de 52 degrés), donc évite les maillages à facettes inutiles et lisse les surfaces courbes.
+- Matériaux : Principled BSDF, une couleur par matériau. Pour que la couleur soit juste, convertis les codes hexadécimaux sRGB en valeurs linéaires.
+- Évite deux faces superposées au même endroit, elles sortent en noir.
+- Le script définit tout ce dont il a besoin (fonctions d'aide comprises), n'importe que bpy, bmesh, math, random et mathutils, n'ouvre aucun fichier, et n'appelle pas les trois fonctions lui-même.
+
+Réponds avec un seul bloc de code Python complet, sans explication.

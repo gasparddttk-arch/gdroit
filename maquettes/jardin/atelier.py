@@ -1,6 +1,6 @@
 # Atelier des objets du jardin Gdroit : modélisation et rendu isométrique (Blender en module Python, Cycles, contours Freestyle).
 # Usage : python3 atelier.py [nom ...]   Sans nom : tous les objets.
-import bpy, math, sys, random, json, os
+import bpy, bmesh, math, sys, random, json, os
 from mathutils import Vector
 S = 160            # pixels par unité (une case du jardin = 1 unité)
 DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'rendus')
@@ -529,9 +529,185 @@ def sur_socle(f, dore=False, k=1.0):
     return g
 MON4 = dict(wagonnet=(wagonnet, 1.08), kiosque=(kiosque, 1.08), bac=(bac, .98), canal=(canal2, .99), justice=(justice, 1.2), code=(code2, 1.05), chevalet=(chevalet2, 1.05), urne=(urne2, 1.05), lettres=(boite2, 1.05), pioche=(pioche2, 1.05), paravent=(paravent, 1.05), avion=(avion, 1.02), voiture=(voiture, 1.02), barbier=(barbier, 1.08), portail=(portail, 1.02), cheval=(cheval, 1.0), photo=(photo, 1.05), pompe=(pompe, 1.08), liberte=(liberte, 1.0), stele=(stele, 1.08), colonne=(colonne, 1.05), arche=(arche, 1.02), horloge=(horloge, 1.05))
 
+
+# ---------- Les cases de terrain ----------
+SOLS = dict(prairie='#A6CB74', sousbois='#77A566', neige='#CCD7E8', garrigue='#DEC886', rivage='#F1DDAA', mer='#6CC2D8')
+def en(f, x, y, k=1, rz=0, *a):
+    av = set(bpy.context.scene.objects); f(*a); piv = bpy.data.objects.new('e', None); bpy.context.collection.objects.link(piv)
+    for o in set(bpy.context.scene.objects) - av - {piv}:
+        if o.parent is None: o.parent = piv
+    piv.location = (x, y, 0); piv.scale = (k, k, k); piv.rotation_euler = (0, 0, rz)
+def motte(x, y, r, c, h=.16, sx=1, sy=1, rz=0): o = boule(x, y, -r * h * .25, r, c, h, 4, sx, sy); o.rotation_euler = (0, 0, rz); return o
+def base(b): boite(0, 0, -.03, 1.006, 1.006, .03, mat(SOLS[b], 0, .12 if b == 'mer' else .95), 0)
+def herbes(x, y, c=('#8DB75C', '#7CA84F', '#B3D47F'), h=.13, n=6, g=1): en(brins, x, y, 1, 0, n, h, list(c), .05, .013, g, .6)
+def petites(x, y, n, c, g=1, s=.026, z=.02): fleurs(x, y, z, .06, n, c, g, s)
+def s_prairie(v):
+    base('prairie'); R = random.Random(v * 7 + 1)
+    for (x, y, r, a) in (((-.3, .28, .2, 1.3), (.3, -.3, .16, 1.1)), ((-.2, -.25, .26, 1.4), (.28, .25, .2, 1)), ((.22, -.12, .28, 1.2), (-.3, .3, .17, 1.2)), ((-.05, .1, .3, 1.35), (.33, -.33, .13, 1)))[v]: motte(x, y, r, '#B3D582', .1, a, 1, .5)
+    pts = [[(-.38, -.36), (.38, .36), (.4, -.05)], [(-.35, .1), (.1, -.38), (.38, -.1), (-.05, .36)], [(-.36, -.3), (-.12, .36), (.38, .32), (.05, -.4)], [(-.4, -.1), (-.2, -.38), (.38, .1), (.15, .4), (-.38, .38)]][v]
+    for k, (x, y) in enumerate(pts): herbes(x, y, g=k + v)
+    if v == 1: petites(.12, .08, 5, ['blanc', 'jaune'], 2); petites(-.3, -.3, 3, ['blanc'], 5)
+    if v == 2: en(d_caillou, .3, .05, .7); petites(-.1, -.12, 4, ['rose2', 'blanc'], 3); motte(-.34, .02, .07, '#8DB75C', .8)
+    if v == 3: petites(.2, -.2, 6, ['blanc', 'jaune', 'rose2'], 4); petites(-.12, .18, 4, ['jaune'], 6); boule(.38, -.3, .03, .05, '#D9CDB8', .7, 2); boule(-.02, -.3, .025, .035, '#D9CDB8', .7, 2)
+def s_sousbois(v):
+    base('sousbois')
+    for (x, y, r) in (((.3, .3, .18),), ((-.22, .2, .26), (.3, -.28, .18)), ((.2, .2, .24), (-.3, -.28, .2)), ((0, 0, .32),))[v]: motte(x, y, r, '#87B573', .16, 1.2)
+    V2 = ('#5E8F52', '#4F8049', '#7BAA66')
+    for k, (x, y) in enumerate([[(-.38, -.35), (.38, -.38)], [(-.38, -.2), (.4, .3)], [(.38, -.1), (-.38, .32), (0, -.4)], [(-.38, .36), (.4, -.35)]][v]): herbes(x, y, V2, .16, 7, k + v)
+    R = random.Random(v + 3)
+    for k in range((3, 9, 9, 7)[v]): x, y = R.uniform(-.42, .42), R.uniform(-.42, .42); boule(x, y, .012, .028, ['#C98A4B', '#B5703A', '#D9A65C'][k % 3], .25, 2, 1.5)
+    if v == 1: en(d_champignon, .1, -.12, .8); en(d_fougere, -.3, .33, .7)
+    if v == 2: en(d_souche, -.08, .05, .8); en(d_fougere, .32, .32, .6)
+    if v == 3: en(d_fougere, -.14, .06, .95); en(d_fougere, .22, -.16, .75); en(d_champignon, .28, .26, .6); boule(-.34, -.26, .03, .075, '#9DA59A', .7, 2)
+def s_neige(v):
+    base('neige')
+    for (x, y, r, a) in (((-.34, .32, .17, 1.2), (.34, -.34, .15, 1)), ((-.22, .2, .28, 1.2), (.26, -.22, .22, 1), (.34, .32, .13, 1)), ((.16, .2, .3, 1.1), (-.28, -.2, .22, 1.2), (.34, -.34, .12, 1)), ((-.28, -.28, .2, 1), (.3, .3, .19, 1.1), (-.3, .3, .16, 1), (.28, -.28, .15, 1)))[v]: motte(x, y, r, '#FBFCFF', .5, a, 1, .6)
+    sec = ('#C9B878', '#DCCB8E', '#B7A566')
+    for k, (x, y) in enumerate([[(.36, .36)], [(.02, -.38)], [(-.36, .3), (.1, -.36)], [(0, .02), (-.02, -.4)]][v]): herbes(x, y, sec, .15, 5, k + v)
+    if v == 1: boule(-.36, -.34, .03, .085, '#A9AEC2', .65, 2); petites(.06, .06, 3, ['rouge'], 2, .024)
+    if v == 2: boule(-.06, -.02, .03, .07, '#B8BCCB', .65, 2); boule(.04, -.06, .025, .045, '#9EA4BA', .65, 2)
+    if v == 3: petites(.02, .1, 5, ['rouge'], 3, .024); boule(.02, .38, .02, .06, '#A9AEC2', .65, 2)
+def s_garrigue(v):
+    base('garrigue'); oc = ('#C6AE62', '#B59B50', '#D8C47E')
+    for (x, y, r) in (((.3, -.3, .17),), ((-.2, -.2, .26), (.28, .3, .17)), ((.2, .1, .27),), ((-.1, .15, .3), (.32, -.3, .15)))[v]: motte(x, y, r, '#E8D598', .1, 1.3, 1, .4)
+    for k, (x, y) in enumerate([[(-.38, .34), (.38, .3)], [(.36, -.1), (-.36, .36), (0, -.4)], [(-.34, -.3), (.38, .36)], [(-.38, -.1), (.1, -.38)]][v]): herbes(x, y, oc, .17, 7, k + v)
+    if v == 1: en(d_lavandine, .1, .05, .9); boule(-.34, -.3, .03, .07, '#CBB79A', .65, 2)
+    if v == 2: en(d_caillou, .05, -.05, 1.1); boule(-.3, .2, .03, .09, '#D9C7AA', .6, 2); herbes(.3, -.3, ('#8FA383', '#A7B798'), .12, 7, 9)
+    if v == 3: en(d_lavandine, -.16, -.12, .8); en(d_lavandine, .22, .2, .95); boule(.34, -.02, .03, .06, '#CBB79A', .65, 2)
+def s_rivage(v):
+    base('rivage')
+    for (x, y, r, a) in (((.3, .3, .2, 1.6),), ((-.15, .2, .28, 1.5), (.3, -.28, .17, 1.4)), ((.1, -.1, .32, 1.4),), ((-.25, -.2, .24, 1.5), (.25, .28, .2, 1.4)))[v]: motte(x, y, r, '#F8E9C2', .09, a, .8, .5)
+    for k, (x, y) in enumerate([[(-.38, .36)], [(.38, .1), (-.38, -.3)], [(-.34, .34), (.38, -.36)], [(.02, .02), (-.38, .36)]][v]): herbes(x, y, ('#B9C187', '#CFD3A0', '#A2B077'), .2, 6, k + v)
+    if v == 1: en(d_coquillage, .05, -.06, .85); boule(.36, .36, .02, .05, '#C9C0B2', .55, 2)
+    if v == 2: en(d_galet, -.05, .1, .8); boule(.3, .22, .02, .03, 'rose2', .5, 2)
+    if v == 3:
+        for k in range(5): a = k * 2 * math.pi / 5; boite(.24 + .045 * math.cos(a), -.22 + .045 * math.sin(a), .0, .09, .035, .03, 'cire', .012, a)
+        en(d_coquillage, -.3, -.05, .6)
+def vague(x, y, l=.2, rz=0, c='#B5E6EE'): tube([(x - l * .5, y, .004), (x - l * .22, y + .03, .004), (x, y, .004), (x + l * .24, y + .03, .004), (x + l * .5, y, .004)], .008, c, res=6)
+def s_mer(v):
+    base('mer')
+    for (x, y, l) in (((-.24, .22, .2), (.22, -.2, .18)), ((-.1, .3, .24), (.26, .02, .18), (-.26, -.24, .2)), ((.2, .26, .2), (-.25, .0, .22), (.1, -.32, .2)), ((-.28, .3, .18), (.3, -.3, .2)))[v]: vague(x, y, l)
+    for (x, y, r) in (((.1, .1, .0),), ((.1, -.2, .16),), ((-.05, .15, .0),), ((.0, .0, .24),))[v]:
+        if r: motte(x, y, r, mat('#86D0E0', 0, .12), .02, 1.6, 1, .5)
+    if v == 2: boule(.16, -.02, .0, .1, '#9AA3AE', .9, 3); boule(.27, -.07, .0, .06, '#B4BAC1', .8, 2); tore(.19, -.03, .003, .17, .008, '#D9F4F7')
+    if v == 3:
+        for (x, y, r) in ((-.12, -.05, .1), (.08, .1, .08), (.13, -.1, .065)): cyl(x, y, .004, r, .012, 'feuille2', 20)
+        fleurs(-.12, -.05, .04, .04, 5, ['rose2', 'blanc'], 3, .03)
+# ---------- Ruisseau et allée : 16 raccords (1 : x+, 2 : y+, 4 : x-, 8 : y-) ----------
+DIRS = {1: (1, 0), 2: (0, 1), 4: (-1, 0), 8: (0, -1)}
+def trace(mk):
+    """Points du tracé, de bord à bord, avec un peu de sinuosité."""
+    d = [DIRS[b] for b in (1, 2, 4, 8) if mk & b]; L = []
+    if len(d) == 2 and d[0][0] * d[1][0] + d[0][1] * d[1][1] == 0:
+        cx, cy = (d[0][0] + d[1][0]) * .5, (d[0][1] + d[1][1]) * .5; a0 = math.atan2(d[0][1] * .5 - cy, d[0][0] * .5 - cx); a1 = math.atan2(d[1][1] * .5 - cy, d[1][0] * .5 - cx); da = (a1 - a0 + math.pi) % (2 * math.pi) - math.pi
+        L.append([(cx + .5 * math.cos(a0 + da * k / 14), cy + .5 * math.sin(a0 + da * k / 14)) for k in range(15)])
+    elif len(d) == 2:
+        x = d[0][0] != 0; L.append([((k / 14 - .5), .055 * math.sin(k / 14 * 2 * math.pi)) if x else (.055 * math.sin(k / 14 * 2 * math.pi), (k / 14 - .5)) for k in range(15)])
+    else:
+        for q in d: L.append([(q[0] * .5 * k / 8, q[1] * .5 * k / 8) for k in range(9)])
+        if len(d) < 2: L.append([(0, 0)])
+    return L
+def ruban(L, r, z, m, rond=0):
+    """Une seule surface par bande : deux faces superposées au même niveau sortent en noir."""
+    from shapely.geometry import LineString, Point, box as carre
+    from shapely.ops import unary_union
+    f = unary_union([LineString(l).buffer(r, 12) if len(l) > 1 else Point(l[0]).buffer(r + rond, 24) for l in L] + ([Point(0, 0).buffer(r + rond, 24)] if rond else [])).intersection(carre(-.502, -.502, .502, .502))
+    for g in (f.geoms if hasattr(f, 'geoms') else [f]):
+        bm = bmesh.new(); ar = []
+        for an in [g.exterior, *g.interiors]:
+            p = [bm.verts.new((x, y, z)) for (x, y) in list(an.coords)[:-1]]; ar += [bm.edges.new((a, b)) for a, b in zip(p, p[1:] + p[:1])]
+        bmesh.ops.triangle_fill(bm, use_beauty=True, use_dissolve=False, edges=ar); bmesh.ops.recalc_face_normals(bm, faces=bm.faces[:])
+        if sum(x.normal.z for x in bm.faces) < 0: bmesh.ops.reverse_faces(bm, faces=bm.faces[:])
+        me = bpy.data.meshes.new('b'); bm.to_mesh(me); bm.free(); o = bpy.data.objects.new('b', me); bpy.context.collection.objects.link(o); fin(o, m)
+def ruisseau(mk):
+    L = trace(mk); seul = .06 if bin(mk).count('1') < 2 else 0
+    ruban(L, .25, .006, '#DCCBA6', seul); ruban(L, .2, .011, mat('#5DB9D2', 0, .1), seul); ruban(L, .1, .0135, mat('#83D0E0', 0, .1), seul)
+    R = random.Random(mk + 1)
+    for l in L:
+        for k in range(2, len(l) - 2, 3 if len(l) > 10 else 2):
+            x, y = l[k]; a = math.atan2(l[k + 1][1] - l[k - 1][1], l[k + 1][0] - l[k - 1][0]) + math.pi / 2; c = R.choice((-1, 1)); q = R.uniform(.22, .26)
+            px, py = x + c * q * math.cos(a), y + c * q * math.sin(a)
+            if abs(px) < .42 and abs(py) < .42: boule(px, py, .02, R.uniform(.035, .06), ['#BDB6B4', '#D6CFC6', '#A7A5AE'][k % 3], .7, 2)
+    for (x, y) in ((.05, .03), (-.12, -.06)):
+        if seul or len(L[0]) > 10: tube([(x - .05 + L[0][len(L[0]) // 2][0], y + L[0][len(L[0]) // 2][1], .016), (x + .05 + L[0][len(L[0]) // 2][0], y + .015 + L[0][len(L[0]) // 2][1], .016)], .005, '#D9F4F7', res=4)
+def allee2(mk):
+    L = trace(mk); seul = .05 if bin(mk).count('1') < 2 else 0
+    ruban(L, .22, .006, '#E6D3AE', seul); R = random.Random(mk + 5)
+    def dalle(x, y, a, r=.1): o = cyl(x, y, .004, r, .026 + R.uniform(0, .012), ['pierre', '#DCC6AA', 'pierre2'][R.randrange(3)], 7, r * .92, .008, lisse=False); o.scale = (1.15, .95, 1); o.rotation_euler = (0, 0, a + R.uniform(-.4, .4))
+    if len(L) > 2: dalle(0, 0, 0, .12)
+    for l in L:
+        if len(l) == 1: dalle(0, 0, 0, .12); continue
+        pas = [1, 4, 7, 10, 13] if len(l) > 10 else [3, 6] if len(L) > 1 else [1, 4, 7]
+        for k in pas: x, y = l[min(k, len(l) - 1)]; a = math.atan2(y - l[k - 1][1], x - l[k - 1][0]); c = .05 * (1 if k % 2 else -1); dalle(x - c * math.sin(a), y + c * math.cos(a), a, .095)
+# ---------- De quoi bâtir un biome ----------
+def sapins(): conifere(-.16, .16, 1.15, .3, g=2); conifere(.2, .02, .85, .25, g=4); conifere(-.12, -.24, .62, .2, g=6); en(d_champignon, .22, -.28, .7)
+def sapinsneige(): conifere(-.14, .16, 1.2, .31, True, 2); conifere(.21, -.02, .88, .26, True, 4); conifere(-.14, -.25, .6, .2, True, 6); motte(.1, -.32, .13, '#FBFCFF', .5)
+def champignons():
+    for (x, y, h, r) in ((-.08, .08, .5, .3), (.25, -.12, .28, .18), (-.22, -.24, .2, .13)): cyl(x, y, 0, r * .3, h, 'blanc', 16, r * .22); boule(x, y, h, r, 'rouge', .62, 4); cyl(x, y, h - .015, r * .9, .02, '#F0DFC6', 28); [boule(x + r * d * math.cos(a), y + r * d * math.sin(a), h + r * .62 * math.sqrt(max(0, 1 - d * d)), r * .13, 'blanc', .6, 2) for (a, d) in ((-2.3, .55), (-1.1, .6), (.2, .6), (1.6, .5), (-1.7, .05), (-.6, .85), (-2.9, .85))]
+def olivier1(): en(olivier, 0, 0, 1.15, 0, 0, 0, .62, .32, 5); cyl(0, 0, 0, .3, .05, 'pierre2', 9, lisse=False)
+def cypres():
+    for (x, y, h, r, g) in ((-.17, .14, 1.45, .15, 1), (.18, -.1, 1.1, .13, 2)): cyl(x, y, 0, .035, .14, 'bois2', 10); buisson([(x, y, .12 + h * .34, r, r, h * .33, 0), (x, y, .12 + h * .62, r * .7, r * .7, h * .32, 0)], .025, ['#4F7F52', '#6B9A62', '#3C6444'])
+def palmier():
+    tube([(-.06, .04, 0), (.02, .03, .4), (.1, 0, .82), (.12, -.02, 1.12)], .06, 'bois', pointe=(1.25, 1, .85, .7)); c = (.12, -.02, 1.13)
+    for k in range(6): z = .12 + k * .17; tore(-.04 + k * .03, .035 - k * .008, z, .062 - k * .003, .012, 'bois2')
+    for k in range(8):
+        a = k * math.pi / 4 + .2; l = .52; vs, fs = [], []
+        for q in range(9):
+            t = q / 8; x, y = c[0] + l * t * math.cos(a), c[1] + l * t * math.sin(a); z = c[2] + .16 * math.sin(t * 2.3) - .36 * t * t; w = .085 * math.sin(math.pi * min(1, t * .85 + .12)) ** .8; nx, ny = -math.sin(a) * w, math.cos(a) * w
+            vs += [(x + nx, y + ny, z - w * .45), (x, y, z), (x - nx, y - ny, z - w * .45)]
+            if q: b = q * 3; fs += [(b - 3, b - 2, b + 1, b), (b - 2, b - 1, b + 2, b + 1)]
+        me = bpy.data.meshes.new('f'); me.from_pydata(vs, [], fs); me.update(); o = bpy.data.objects.new('f', me); bpy.context.collection.objects.link(o); md = o.modifiers.new('s', 'SOLIDIFY'); md.thickness = .012; fin(o, ['feuille2', 'feuille'][k % 2], 0, True)
+    [boule(c[0] + .07 * math.cos(a), c[1] + .07 * math.sin(a), c[2] - .05, .05, 'bois2', 1, 2) for a in (-2.2, -.9, .6)]
+def rocher():
+    for (x, y, r, sz) in ((-.06, .06, .3, 1.15), (.2, -.12, .18, .8), (-.25, -.16, .12, .7)): o = boule(x, y, 0, r, '#A8ADB8', sz, 2); R = random.Random(int(r * 100)); [setattr(v, 'co', v.co * R.uniform(.88, 1.08)) for v in o.data.vertices]; [setattr(p, 'use_smooth', False) for p in o.data.polygons]
+    tore(0, 0, .004, .38, .012, '#D9F4F7')
+def voilier():
+    o = boule(0, 0, .1, .3, 'rouge', .5, 4, 1.35, .55); [v.co.__setitem__(2, min(v.co.z, .03)) for v in o.data.vertices]; boite(0, 0, .12, .62, .24, .02, 'bois', .01); cyl(.03, 0, .12, .016, .98, 'bois2', 10)
+    poly([(.06, 0, .25), (.06, 0, 1.04), (.38, 0, .25)], 'blanc', .014); poly([(0, 0, .3), (0, 0, .92), (-.32, 0, .3)], '#F2DDBB', .014); poly([(.03, 0, 1.06), (.03, 0, 1.16), (-.12, 0, 1.11)], 'bleu', .012); tore(0, 0, .003, .42, .012, '#D9F4F7')
+def barque():
+    o = boule(0, 0, .16, .26, 'bleu', .62, 4, 1.6, .8); [v.co.__setitem__(2, min(v.co.z, .02)) for v in o.data.vertices]; o.rotation_euler = (0, 0, .5)
+    en(lambda: (boite(0, 0, .165, .66, .3, .015, 'bois2', .01), boite(-.12, 0, .18, .08, .34, .025, 'bois', .005), boite(.14, 0, .18, .08, .34, .025, 'bois', .005)), 0, 0, 1, .5); tube([(-.3, -.3, .02), (.1, -.05, .24), (.34, .12, .3)], .014, 'bois'); tube([(.2, -.3, .05), (.3, -.34, .03), (.38, -.28, .03)], .012, 'pierre2')
+def bouee():
+    tore(0, 0, .004, .3, .012, '#D9F4F7'); cyl(0, 0, .0, .2, .14, 'rouge', 28, .2, .03); cyl(0, 0, .14, .16, .3, 'blanc', 28, .11); cyl(0, 0, .44, .112, .16, 'rouge', 28, .08); cyl(0, 0, .6, .03, .16, 'noir', 12); boule(0, 0, .82, .07, mat('lumiere', 1.3)); [tube([(.14 * math.cos(a), .14 * math.sin(a), .16), (.05 * math.cos(a), .05 * math.sin(a), .74)], .012, 'noir') for a in (.3, 1.87, 3.44, 5.0)]
+def ile():
+    tore(0, 0, .004, .86, .016, '#D9F4F7', v=64); boule(0, 0, -.02, .8, '#F1DDAA', .16, 4); boule(-.1, .1, .03, .5, '#9CC46C', .2, 4); en(palmier, -.16, .16, 1.15); en(palmier, .2, .3, .85, 2.2); en(d_coquillage, .42, -.38, 1); boule(.5, .1, .06, .1, '#A8ADB8', .7, 2); boite(-.05, -.42, .1, .34, .22, .16, 'bois', .02, .3); boite(-.05, -.42, .26, .36, .24, .07, 'bois2', .03, .3); boule(-.0, -.56, .24, .03, 'or_', 1, 2); herbes(-.42, -.1, h=.2, n=7)
+def cabane():
+    boite(0, 0, 0, 1.24, 1.0, .1, 'pierre2', .03)
+    for k in range(7): [boite(0, s_ * .4, .1 + k * .1, 1.1, .1, .095, 'bois' if k % 2 else '#B5784A', .03) for s_ in (-1, 1)]; [boite(s_ * .5, 0, .1 + k * .1, .1, .84, .095, '#B5784A' if k % 2 else 'bois', .03) for s_ in (-1, 1)]
+    for s_ in (-1, 1): poly([(s_ * .5, -.46, .8), (s_ * .5, .46, .8), (s_ * .5, 0, 1.26)], 'bois', .06); boite(0, s_ * .31, .97, 1.34, .72, .06, 'tuile', .015, 0, -s_ * .78)
+    boite(0, 0, 1.235, 1.36, .12, .06, 'bois2', .02); boite(.545, -.02, .1, .03, .26, .48, 'bleu2', .01); boule(.57, .06, .34, .02, 'or_', 1, 2); boite(-.1, -.455, .36, .3, .03, .24, mat('lumiere', .9), .005); boite(-.1, -.47, .36, .03, .02, .24, 'bois2', 0); boite(-.1, -.47, .47, .3, .02, .03, 'bois2', 0)
+    boite(-.3, .2, 1.1, .16, .16, .42, 'pierre', .02); [boule(-.3 + k * .05, .2 + k * .03, 1.6 + k * .14, .07 + k * .02, 'blanc', .8, 3) for k in range(3)]; conifere(-.72, .66, 1.2, .28, g=3); conifere(.72, .7, .9, .24, g=5)
+    for k in range(3): cyl(-.45 + k * .13, -.66, .06, .06, .3, 'bois', 14, rx=math.pi / 2).location.z = .07
+    cyl(-.385, -.66, .17, .06, .3, 'bois', 14, rx=math.pi / 2).location.z = .17; feuillage(.55, -.66, .1, .12, 8, V, 3); en(d_champignon, .2, -.72, .7)
+def igloo():
+    motte(0, 0, .95, '#FBFCFF', .08); o = boule(0, .1, 0, .6, '#F3F7FD', .95, 4)
+    for k in range(4): z = .12 + k * .135; r = .6 * math.sqrt(max(0, 1 - (z / .57) ** 2)); tore(0, .1, z, r, .011, '#B9CBE2')
+    cyl(0, -.5, 0, .27, .34, '#F3F7FD', 32, rx=math.pi / 2).location = (0, -.52, .1); cyl(0, -.7, 0, .2, .03, '#33457E', 32, rx=math.pi / 2).location = (0, -.7, .1); motte(0, -.62, .4, '#FBFCFF', .1)
+    conifere(-.72, .66, 1.0, .27, True, 3); conifere(.74, .6, .75, .22, True, 5); tube([(.55, -.55, 0), (.55, -.55, .62)], .02, 'bois2'); poly([(.55, -.55, .62), (.55, -.55, .42), (.86, -.55, .52)], 'rouge', .014); boite(-.55, -.55, .03, .36, .2, .05, 'bois', .01, .4); [tube([(-.72, -.7 + s_ * .12, .02), (-.38, -.55 + s_ * .12, .02), (-.28, -.5 + s_ * .12, .1)], .014, 'rouge') for s_ in (0, 1)]
+def moulin():
+    cyl(0, .1, 0, .56, .1, 'pierre2', 10, lisse=False); cyl(0, .1, .09, .46, 1.0, '#F3E6CF', 10, .33, .015, lisse=False); cyl(0, .1, 1.08, .4, .05, 'bois2', 24); cyl(0, .1, 1.12, .37, .4, 'tuile', 24, .02); boule(0, .1, 1.53, .04, 'or_')
+    boite(.02, -.335, .1, .24, .05, .42, 'bleu2', .015); boule(.09, -.37, .32, .018, 'or_', 1, 2); boite(.0, -.27, .68, .15, .05, .18, mat('lumiere', .8), .005); boite(.37, .0, .5, .05, .15, .18, mat('lumiere', .8), .005)
+    c = Vector((.0, -.42, 1.12)); cyl(0, -.3, 0, .05, .3, 'bois2', 14, rx=math.pi / 2).location = (0, -.3, 1.12); boule(c.x, c.y - .04, c.z, .07, 'or_', 1, 3)
+    for k in range(4):
+        a = k * math.pi / 2 + .42; d = Vector((math.cos(a), 0, math.sin(a))); n = Vector((-d.z, 0, d.x)); tube([tuple(c), tuple(c + d * .74)], .018, 'bois2')
+        p = [c + d * .16 + n * .02, c + d * .74 + n * .02, c + d * .74 + n * .2, c + d * .16 + n * .15]; poly([tuple(q) for q in p], 'blanc', .012); [tube([tuple(c + d * t + n * .0 + Vector((0, -.012, 0))), tuple(c + d * t + n * .18 + Vector((0, -.012, 0)))], .008, 'bois2') for t in (.28, .43, .58, .73)]
+    en(d_lavandine, -.66, -.5, 1.3); en(d_lavandine, -.42, -.7, 1.2); en(d_lavandine, .62, -.62, 1.3); en(olivier, .68, .62, .9, 0, 0, 0, .5, .24, 7); boite(.5, -.3, 0, .2, .14, .2, '#E2CFA0', .05); boite(.62, -.16, 0, .2, .14, .2, '#D9C290', .05)
+def phare():
+    for (x, y, r) in ((0, 0, .6), (.45, -.3, .3), (-.45, -.35, .26), (-.5, .35, .24), (.45, .45, .22)): o = boule(x, y, 0, r, '#A8ADB8', .36, 2); R = random.Random(int(r * 90)); [setattr(v, 'co', v.co * R.uniform(.9, 1.07)) for v in o.data.vertices]; [setattr(p, 'use_smooth', False) for p in o.data.polygons]
+    for k in range(5): z = .15 + k * .25; cyl(0, 0, z, .3 - k * .025, .252, 'blanc' if k % 2 else 'rouge', 32, .275 - k * .025, 0)
+    cyl(0, 0, 1.4, .27, .05, 'noir', 28); [cyl(.24 * math.cos(a), .24 * math.sin(a), 1.45, .01, .12, 'noir', 8, bis=0) for a in [k * math.pi / 6 for k in range(12)]]; tore(0, 0, 1.57, .24, .012, 'noir'); cyl(0, 0, 1.45, .14, .22, mat('lumiere', 1.6), 20); cyl(0, 0, 1.67, .2, .14, 'rouge', 24, .02); boule(0, 0, 1.83, .035, 'or_'); lampe(0, 0, 1.56, 4)
+    boite(.0, -.3, .16, .15, .06, .3, 'bleu2', .02); boite(.0, -.262, .78, .09, .05, .14, 'bleu2', .01)
+for _b in SOLS:
+    for _v in range(4): globals()[f's_{_b}{_v}'] = (lambda b, v: lambda: globals()['s_' + b](v))(_b, _v)
+
 OBJETS = dict(wagonnet=(wagonnet, 1.5), bac=(bac, 1.7), kiosque=(kiosque, 1.6), chevalet=(chevalet, 1), ecluse=(ecluse, 2), pioche=(pioche, 1), reverbere=(reverbere, .6), vipere=(vipere, 1), niche=(niche, 1), fontaine=(fontaine, 1.9), banc=(banc, 1), tilleul=(tilleul, 1), rosiers=(rosiers, 1), buis=(buis, .6), justice=(justice, 1.4), allee=(allee, 1), codecivil=(codecivil, 1.3), urne=(urne, 1), boiteauxlettres=(boiteauxlettres, .8), terrain=(terrain, 6.4), lavande=(lavande, 1), pin=(pin, 1), parasol=(parasol, 1), bonhomme=(bonhomme, 1), mare=(mare, 2), morris=(morris, 1), dirigeable=(dirigeable, 1), chene=(chene, 2))
 for _n, (_f, _k) in MON4.items(): OBJETS['m_' + _n] = (sur_socle(_f, False, _k), 2); OBJETS['m_' + _n + '-or'] = (sur_socle(_f, True, _k), 2)
 for _n in DECORS: OBJETS['d_' + _n] = (globals()['d_' + _n], 1)
+for _b in SOLS:
+    for _v in range(4): OBJETS[f's_{_b}{_v}'] = (globals()[f's_{_b}{_v}'], 1)
+for _k in range(16): OBJETS[f'r_{_k}'] = ((lambda k: lambda: ruisseau(k))(_k), 1); OBJETS[f'a_{_k}'] = ((lambda k: lambda: allee2(k))(_k), 1)
+for _n in ('sapins', 'sapinsneige', 'champignons', 'olivier1', 'cypres', 'palmier', 'rocher', 'voilier', 'barque', 'bouee'): OBJETS[_n] = (globals()[_n], 1)
+for _n in ('cabane', 'igloo', 'moulin', 'phare', 'ile'): OBJETS[_n] = (globals()[_n], 2)
 def nettoyer(f):
     from PIL import Image; import numpy as np
     a = np.asarray(Image.open(f).convert('RGBA')).astype(float); al = a[..., 3] / 255; lum = a[..., :3].max(-1)
@@ -546,7 +722,8 @@ def rendre(nom, ech=64, s=S, plan=False):
         pm = bpy.data.materials.new('plan'); pm.use_nodes = True; nt = pm.node_tree; nt.nodes.clear(); em = nt.nodes.new('ShaderNodeEmission'); em.inputs[0].default_value = hexa('#1B2A66'); ou = nt.nodes.new('ShaderNodeOutputMaterial'); nt.links.new(em.outputs[0], ou.inputs[0])
         for o in sc.objects:
             if o.type == 'MESH': o.data.materials.clear(); o.data.materials.append(pm); [setattr(p, 'material_index', 0) for p in o.data.polygons]
-    if nom != 'terrain' and not plan:  # un sol qui reçoit l'ombre sans se voir
+    case = nom[:2] in ('s_', 'r_', 'a_')
+    if nom != 'terrain' and not plan and nom[:2] != 's_':  # un sol qui reçoit l'ombre sans se voir
         bpy.ops.mesh.primitive_plane_add(size=12, location=(0, 0, 0)); bpy.context.object.is_shadow_catcher = True
     w = bpy.data.worlds.new('w'); sc.world = w; w.use_nodes = True; w.node_tree.nodes['Background'].inputs[0].default_value = hexa('#C9CFF2'); w.node_tree.nodes['Background'].inputs[1].default_value = .75
     sl = bpy.data.lights.new('s', 'SUN'); sl.energy = 3.1; sl.angle = .35; sl.color = (1, .9, .74); so = bpy.data.objects.new('s', sl); so.rotation_euler = (math.radians(34), math.radians(-6), math.radians(-62)); sc.collection.objects.link(so)
@@ -571,13 +748,13 @@ def rendre(nom, ech=64, s=S, plan=False):
     u0, u1, v0, v1 = min(us) - m, max(us) + (m if plan else 1.1), min(vs) - (m if plan else .35), max(vs) + m; W, H = u1 - u0, v1 - v0
     sc.render.resolution_x, sc.render.resolution_y = round(W * s), round(H * s); cam.ortho_scale = max(W, H); co.location = R * ((u0 + u1) / 2) + U * ((v0 + v1) / 2) + d * 20; cam.clip_end = 60
     sc.render.engine = 'CYCLES'; sc.cycles.samples = ech; sc.cycles.use_denoising = True; sc.cycles.device = 'CPU'; sc.render.film_transparent = True; sc.view_settings.view_transform = 'Standard'; sc.render.image_settings.file_format = 'PNG'; sc.render.image_settings.color_mode = 'RGBA'
-    sc.render.use_freestyle = True; vl = bpy.context.view_layer; vl.use_freestyle = True; fs = vl.freestyle_settings; fs.crease_angle = math.radians(128)
+    sc.render.use_freestyle = not case; vl = bpy.context.view_layer; vl.use_freestyle = not case; fs = vl.freestyle_settings; fs.crease_angle = math.radians(128)
     for l in list(fs.linesets): fs.linesets.remove(l)
     ls = fs.linesets.new('t'); ls.select_silhouette = True; ls.select_border = True; ls.select_crease = nom != 'terrain' or True; ls.select_external_contour = True
     if ls.linestyle is None: ls.linestyle = bpy.data.linestyles.new('st')
     st = ls.linestyle; st.color = hexa('#8FB0FF' if plan else '#5B3226')[:3]; st.thickness = (1.5 if plan else 1.9) * s / 160; st.alpha = .9
     fic = f'{DIR}/{nom}{"-plan" if plan else ""}.png'; sc.render.filepath = fic; bpy.ops.render.render(write_still=True)
-    if not plan: nettoyer(fic)
+    if not plan and not case: nettoyer(fic)
     from PIL import Image
     im = Image.open(fic).convert('RGBA'); bb = im.getchannel('A').point(lambda v: 255 if v > 4 else 0).getbbox(); px, py = -u0 / W * im.width - bb[0], v1 / H * im.height - bb[1]; im = im.crop(bb); im.save(fic)
     return dict(l=im.width, h=im.height, ax=round(px, 1), ay=round(py, 1), emprise=emprise, s=s)

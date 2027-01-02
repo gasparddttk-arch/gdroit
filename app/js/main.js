@@ -30,7 +30,7 @@ import { images, chargerImages, preparerImage, enregistrerImage, retirerImage } 
 import { noter as suivre, contexte } from './suivi.js';
 import { jouerFormule } from './formule.js';
 import { creerEcranJardin } from './ecran-jardin.js';
-import { recolter, cleChambre, jardin as etatJardin } from './jardin.js';
+import { recolter, gagnerCase, cleChambre, jardin as etatJardin } from './jardin.js';
 
 const TOUS_JEUX = { ...JEUX, commentaire: jouerCommentaire, evaltd: jouerEval, galop: GALOP_ADMIN.jouer, hebdo: jouerHebdo, formule: jouerFormule, atelier: jouerAtelier, pouvoirs: jouerPouvoirs, nuancier: jouerNuancier, plume: jouerPlume, cas: jouerCas, remede: jouerRemede, frise: jouerFrise, appel: jouerAppel, flash: jouerFlash, plaide: jouerPlaide, trous: jouerTrous, express: jouerExpress, syllogisme: jouerSyllogisme, casnu: jouerCasNu,
   tri: jouerTri, mot: jouerMot, rangement: jouerRangement, quiadit: jouerQuiADit, scanner: jouerScanner, memory: jouerMemory };
@@ -498,7 +498,7 @@ function aller(id, p) {
   const nouvelOnglet = id === 'role' || id === 'examen' || id === 'amis' || id === 'partiels' ? 'palais'
     : id === 'admin' || id === 'progression' ? 'profil'
     : id === 'carnet' || id === 'lexique' ? 'arrets'
-    : id === 'boutique' ? 'jardin'
+    : id === 'boutique' || id === 'boutique-jardin' ? 'jardin'
     : id;
   const idxAncien = ONGLETS_ORDRE.indexOf(ongletCourant);
   const idxNouveau = ONGLETS_ORDRE.indexOf(nouvelOnglet);
@@ -512,7 +512,7 @@ function aller(id, p) {
   }
   ongletCourant = nouvelOnglet;
   afficherOnglets(true);
-  ({ palais: accueil, carte, arrets: collection, boutique, jardin: ecransJardin.ouvrir, profil, role: ecranRole, examen: ecranExamen, partiels: ecranPartiels, admin: ecranAdmin, amis: ecranAmis, progression: ecranProgression, carnet: ecranCarnet, lexique: ecranLexique }[id])(p);
+  ({ palais: accueil, carte, arrets: collection, boutique, jardin: ecransJardin.ouvrir, 'boutique-jardin': ecransJardin.boutique, profil, role: ecranRole, examen: ecranExamen, partiels: ecranPartiels, admin: ecranAdmin, amis: ecranAmis, progression: ecranProgression, carnet: ecranCarnet, lexique: ecranLexique }[id])(p);
 }
 
 // JARDIN -----------------------------------------------------------------------
@@ -1418,6 +1418,8 @@ function resultats(S, reussi) {
   }
   // L'audience gagnée dresse un monument ; la dernière de la matière en donne un second.
   const monuments = S.type === 'boss' && reussi ? recolter(matiereComplete).filter((cle) => [cleChambre(etat.matiere, S.zone), cleChambre(etat.matiere, 'fin')].includes(cle)) : [];
+  // Chaque séance finie offre une case de terrain, trois par jour au plus.
+  const caseOfferte = !vis && (S.type !== 'boss' || reussi) && gagnerCase();
   const merite = S.type === 'boss' ? reussi : (S.type === 'revision' || moyenne >= SCEAU_REUSSITE || (S.montees || 0) >= SCEAU_FICHES);
   const sceauManque = !merite && S.type !== 'boss' && etat.serie.dernier !== jour();
   const v = merite ? validerJour() : { nouveau: false, n: etat.serie.n };
@@ -1493,7 +1495,7 @@ function resultats(S, reussi) {
       etat.decor === 'buren' ? h('span', { class: 'colonnes-buren', 'aria-hidden': 'true' }, [70, 40, 100, 55, 85].map((v, i) => h('i', { style: `height:${v}%;--i:${i}` }))) : null),
     titreEl,
     textBoss ? h('p', { class: 'res-texte' }, textBoss) : null,
-    monuments.length ? ecransJardin.gagne(monuments) : null,
+    monuments.length ? ecransJardin.gagne(monuments) : caseOfferte ? ecransJardin.offerte() : null,
     ligneChambres,
     ligneAmi,
     h('dl', { class: 'res-chiffres' }, caseReussite, caseXp, caseJetons),
@@ -2109,7 +2111,6 @@ function skinsDuHibou() {
 }
 
 function boutique() {
-  etatJardin().vu = jour();
   const objets = BOUTIQUE.filter((b) => !b.admin || !estOblig()).map((b) => h('li', { class: 'article' },
     h('div', {}, h('b', {}, b.nom), h('p', {}, b.txt), h('small', {}, `En stock : ${etat.inv[b.id] || 0}`)),
     boutonPrix(b.prix, () => acheter(b), `Acheter ${b.nom} pour ${monnaie(b.prix)}`)));
@@ -2131,14 +2132,12 @@ function boutique() {
   const insignes = collectionObjets(INSIGNES, 'insigne', 'insignes', (t) => (t.id === 'aucun' ? h('span', { class: 'pastille vide-p' }) : icone(t.id, 26)));
   const decors = collectionObjets(DECORS, 'decor', 'decors', (t) => h('span', { class: `pastille decor-${t.id}` }));
   // Un sélecteur qui reste en haut : chaque bouton amène à sa section, le rayon visible s'allume.
-  const RAYONS = [['jardin', 'Jardin'], ['skins', 'Skins'], ['garde-robe', 'Garde-robe'], ['tenues', 'Tenues'], ['decors', 'Décors'], ['insignes', 'Insignes'], ['aides', 'Aides']];
+  const RAYONS = [['skins', 'Skins'], ['garde-robe', 'Garde-robe'], ['tenues', 'Tenues'], ['decors', 'Décors'], ['insignes', 'Insignes'], ['aides', 'Aides']];
   const segments = h('nav', { class: 'segments', 'aria-label': 'Rayons de la boutique' }, RAYONS.map(([id, nom], i) => h('button', { class: i === 0 ? 'actif' : '', 'data-rayon': id, onClick: () => { son('tap'); document.getElementById(`rayon-${id}`)?.scrollIntoView({ behavior: effets() ? 'smooth' : 'auto', block: 'start' }); } }, nom)));
   const rayon = (id, titre, ...contenu) => h('section', { class: 'rayon', id: `rayon-${id}` }, h('h2', {}, titre), contenu);
-  const reafficher = () => { const y = window.scrollY; boutique(); window.scrollTo(0, y); };
-  montrer(barreHaut(), h('button', { class: 'bouton-matiere', 'data-vers-jardin': '', onClick: () => { son('retour'); fixerSens('arriere'); aller('jardin'); } }, icone('retour', 18), 'Mon jardin'), h('section', { class: 'page page-boutique' }, h('h1', {}, 'La boutique'),
+  montrer(barreHaut(), ecransJardin.sousOnglets('boutique'), h('section', { class: 'page page-boutique' }, h('h1', {}, 'La boutique'),
     h('p', { class: 'page-sous' }, estRose() ? 'Tes canettes de Ratio se gagnent en finissant des épreuves.' : 'Tes jetons de présence se gagnent en finissant des épreuves.'),
     segments,
-    rayon('jardin', 'Pour ton jardin', ecransJardin.rayon(reafficher)),
     rayon('skins', 'Skins de Lexou', skinsDuHibou()),
     rayon('garde-robe', 'Garde-robe de Lexou', gardeRobe()),
     rayon('tenues', 'Tenues de l’appli', h('p', { class: 'aide-claire' }, 'Une tenue change les couleurs de toute l’appli, jamais la place des choses.'), h('ul', { class: 'articles' }, themes)),

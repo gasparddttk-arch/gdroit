@@ -2096,7 +2096,7 @@ async function execGroupe1(b, PORT, erreurs) {
   }
 
   if (matchSeul('jardin')) {
-    // Le jardin : monuments gagnés à l'audience, boutique du jour, pose sur le terrain, visite chez un ami.
+    // Le jardin : monuments gagnés à l'audience, terrain posé case par case, deux boutiques, visite chez un ami.
     const c = await b.newContext({ ...devices['iPhone 13'], locale: 'fr-FR', serviceWorkers: 'block' });
     const p = await c.newPage(); p.on('pageerror', (e) => erreurs.push(e.message));
     await p.goto(`${URLB}?test&matiere=admin&equipe=1`); await p.waitForSelector('.tribune');
@@ -2104,44 +2104,56 @@ async function execGroupe1(b, PORT, erreurs) {
     const calcul = await p.evaluate(async () => {
       const J = await import('./js/jardin.js'); const F = await import('./js/fusion.js'); const A = window.__app; const e = A.etat();
       const jours = [0, 1, 2, 3, 4, 5, 6, 7].map((k) => J.rayonDuJour(40000 + k));
-      const vus = new Set(jours.slice(0, 4).flat().map((x) => x.type));
-      const o = { parJour: jours.map((l) => l.length), promos: jours.map((l) => l.filter((x) => x.remise).length), vus: vus.size, tous: Object.keys(J.OBJETS).length,
-        memeJour: JSON.stringify(J.rayonDuJour(40003)) === JSON.stringify(jours[3]), dimanche: jours.map((l) => l[0].remise).filter((r) => r === 50).length };
+      const duJour = (r) => [r.vedette, ...r.autres]; const objets = Object.keys(J.OBJETS).filter((k) => !J.OBJETS[k].suite);
+      const vus = new Set(jours.slice(0, 7).flatMap(duJour).map((x) => x.type));
+      const o = { biomes: jours.map((r) => new Set(duJour(r).map((x) => x.biome)).size), promos: jours.map((r) => duJour(r).filter((x) => x.remise).length), permanents: jours[0].permanents.map((x) => x.type), manquants: objets.filter((k) => !vus.has(k) && J.OBJETS[k].biome !== 'prairie').length,
+        memeJour: JSON.stringify(J.rayonDuJour(40003)) === JSON.stringify(jours[3]), dimanche: jours.filter((r) => r.vedette.remise === 50).length, familles: Object.keys(J.BIOMES).map((b) => objets.filter((k) => J.OBJETS[k].biome === b).length) };
       // Un jardin très plein tient dans le résumé accepté par le serveur.
-      const garde = JSON.stringify(e.jardin); e.jardin = { inv: {}, pose: {}, gagnes: { 'admin.1.2': 2 }, achats: { jour: 0, types: [] } };
-      e.jardin.pose['admin.1.2'] = ['paravent', -3, 1]; e.jardin.pose.o1 = ['mare', 20, -31]; e.jardin.pose.o2 = ['allee', -32, 31];
-      const code = J.coderJardin(); const relu = J.lireJardin(code).map((x) => [x.type, x.x, x.y, x.or]);
-      for (let k = 0; k < 400; k++) e.jardin.pose[`p${k}`] = ['allee', -30 + (k % 50), -20 + Math.floor(k / 50)];
-      const plein = J.coderJardin(); e.jardin = JSON.parse(garde);
+      const garde = JSON.stringify(e.jardin); const vide = (pose, gagnes = {}) => ({ inv: {}, pose, gagnes, achats: { jour: 0, types: [] } });
+      e.jardin = vide({ 'admin.1.2': ['paravent', -3, 1, 'neige'], o1: ['mare', 20, -31, 'prairie'], o2: ['allee', -32, 31, 'rivage'], a: ['terrain', 0, 0, 'mer'], b: ['terrain', 1, 0, 'mer'], c: ['terrain', 2, 0, 'garrigue'] }, { 'admin.1.2': 2 });
+      const code = J.coderJardin(); const relu = J.lireJardin(code).map((x) => [x.type, x.x, x.y, x.biome, x.or]);
+      const pose = {}; for (let k = 0; k < 900; k++) pose[`t${k}`] = ['terrain', -20 + (k % 40), -20 + Math.floor(k / 40), Object.keys(J.BIOMES)[(k * 7 + Math.floor(k / 3)) % 6]]; for (let k = 0; k < 200; k++) pose[`p${k}`] = ['allee', -20 + (k % 40), -20 + Math.floor(k / 40), 'prairie'];
+      e.jardin = vide(pose); const plein = J.coderJardin();
+      // Les règles de pose : ce qui flotte veut de l'eau, un ruisseau ne traverse pas la mer, deux objets ne se chevauchent pas.
+      e.jardin = vide({ a: ['terrain', 0, 0, 'mer'], b: ['terrain', 1, 0, 'prairie'], c: ['mare', 4, 4, 'prairie'] });
+      const regles = { bateauEau: J.peutPoser('voilier', 0, 0), bateauHerbe: J.peutPoser('voilier', 1, 0), bateauVide: J.peutPoser('voilier', 9, 9), ruisseauMer: J.peutPoser('ruisseau', 0, 0), ruisseauHerbe: J.peutPoser('ruisseau', 1, 0), dessus: J.peutPoser('buis', 5, 5), terrainDouble: J.peutPoser('terrain', 1, 0), terrainSousObjet: J.peutPoser('terrain', 5, 5), voisin: J.biomeConseille('buis', -1, 0), seul: J.biomeConseille('lavande', -9, 9) };
+      e.jardin = JSON.parse(garde);
       const base = { jetons: 100, jardin: { inv: { banc: 1 }, pose: { a: ['buis', 0, 0], b: ['banc', 1, 1] }, gagnes: { 'admin.1.1': 1 } }, modifie: 1 };
       const t1 = { ...base, jetons: 82, jardin: { inv: { banc: 2 }, pose: { a: ['buis', 5, 5] }, gagnes: { 'admin.1.1': 2 } }, modifie: 2 };
       const t2 = { ...base, jetons: 88, jardin: { inv: { banc: 1, rosiers: 1 }, pose: { a: ['buis', 0, 0], b: ['banc', 1, 1], c: ['pin', 3, 3] }, gagnes: { 'admin.1.1': 1, 'admin.1.2': 1 } }, modifie: 3 };
       const types = new Set(); for (const [m, n] of [['admin.1', 15], ['oblig.1', 19]]) for (let z = 1; z <= n; z++) types.add(J.typeDe(`${m}.${z}`));
-      return { ...o, code, relu, longueurs: Object.values(plein).map((x) => x.length), taille: JSON.stringify(plein).length, fusion: F.fusionner3(base, t1, t2), types: types.size };
+      return { ...o, code, relu, regles, longueurs: Object.values(plein).map((x) => x.length), taille: JSON.stringify(plein).length, fusion: F.fusionner3(base, t1, t2), types: types.size };
     });
-    assert.deepEqual(calcul.parJour, Array(8).fill(5), 'quatre objets et les dalles'); assert.deepEqual(calcul.promos, Array(8).fill(1), 'une promotion par jour');
-    assert.equal(calcul.vus, calcul.tous, 'tous les objets passent en quatre jours'); assert(calcul.memeJour, 'la même boutique toute la journée'); assert(calcul.dimanche >= 1, 'moitié prix le dimanche');
-    assert.deepEqual(calcul.relu.sort(), [['allee', -32, 31, false], ['mare', 20, -31, false], ['paravent', -3, 1, true]], 'le jardin d’un ami se relit à l’identique');
-    assert(calcul.longueurs.every((n) => n <= 60) && calcul.taille < 1000, `résumé trop long : ${calcul.longueurs}`);
+    assert.deepEqual(calcul.biomes, Array(8).fill(6), 'un objet par biome chaque jour'); assert.deepEqual(calcul.promos, Array(8).fill(1), 'une promotion par jour'); assert.deepEqual(calcul.permanents, ['terrain', 'ruisseau', 'allee']);
+    assert.equal(calcul.manquants, 0, 'chaque biome montre tous ses objets en une semaine'); assert(calcul.familles.every((n) => n >= 4)); assert(calcul.memeJour, 'la même boutique toute la journée'); assert(calcul.dimanche >= 1, 'moitié prix le dimanche');
+    assert.deepEqual(calcul.relu.sort(), [['allee', -32, 31, 'rivage', false], ['mare', 20, -31, 'prairie', false], ['paravent', -3, 1, 'neige', true], ['terrain', 0, 0, 'mer', false], ['terrain', 1, 0, 'mer', false], ['terrain', 2, 0, 'garrigue', false]], 'le jardin d’un ami se relit à l’identique');
+    assert.deepEqual(calcul.regles, { bateauEau: true, bateauHerbe: false, bateauVide: true, ruisseauMer: false, ruisseauHerbe: true, dessus: false, terrainDouble: false, terrainSousObjet: true, voisin: 'mer', seul: 'garrigue' });
+    assert(calcul.longueurs.every((n) => n <= 60) && calcul.taille < 1500, `résumé trop long : ${calcul.longueurs}`);
     assert.equal(calcul.fusion.jetons, 70, 'les achats des deux téléphones sont payés'); assert.deepEqual(calcul.fusion.jardin.inv, { banc: 2, rosiers: 1 });
     assert.deepEqual(calcul.fusion.jardin.pose, { a: ['buis', 5, 5], c: ['pin', 3, 3] }, 'déplacé d’un côté, ajouté de l’autre'); assert.deepEqual(calcul.fusion.jardin.gagnes, { 'admin.1.1': 2, 'admin.1.2': 1 });
     assert(calcul.types >= 18, `monuments différents : ${calcul.types}`);
-    // 2. Première visite : les chambres déjà gagnées ont leur monument, Lexou offre un arbre à planter.
+    // 2. Première visite : les chambres déjà gagnées ont leur monument sur de la prairie, et six cases sont offertes.
     await p.evaluate(() => { const A = window.__app; const e = A.etat(); e.jetons = 200; e.zones.gagnees = [1, 2, 5]; e.zones.parfaites = [2]; e.zones.ouvertes = [1, 2, 3, 4, 5, 6]; A.aller('palais'); });
     assert(await p.locator('[data-onglet="jardin"].neuf').count(), 'un point signale la boutique du jour');
     await p.tap('[data-onglet="jardin"]'); await p.waitForSelector('[data-jardin-commencer]');
-    assert.deepEqual(Object.keys((await etat(p)).jardin.pose).sort(), ['admin.1.1', 'admin.1.2', 'admin.1.5']);
+    let e = await etat(p); assert.deepEqual(Object.keys(e.jardin.pose).filter((k) => e.jardin.gagnes[k]).sort(), ['admin.1.1', 'admin.1.2', 'admin.1.5']); assert(Object.values(e.jardin.pose).some((q) => q[0] === 'terrain' && q[3] === 'prairie')); assert.equal(e.jardin.inv.terrain, 6);
     await textePropre(p); await debordement(p, 'jardin, accueil');
-    await p.tap('[data-jardin-commencer]'); await p.waitForSelector('[data-jardin-poser]');
-    // 3. Sur un monument, la pose est refusée ; à côté, elle est acceptée.
-    await p.evaluate(() => { const s = window.__jardin.scene(); s.tenir({ ...s.tenu(), x: 0, y: 0 }); });
-    assert(await p.locator('[data-jardin-poser]').isDisabled(), 'case occupée');
-    await p.evaluate(() => { const s = window.__jardin.scene(); s.tenir({ ...s.tenu(), x: 30, y: 25 }); });
-    assert(await p.locator('[data-jardin-poser]').isDisabled(), 'on ne plante pas dans la mer');
-    await p.evaluate(() => { const s = window.__jardin.scene(); s.tenir({ ...s.tenu(), x: 2, y: -1 }); });
-    await p.tap('[data-jardin-poser]'); await p.waitForSelector('[data-jardin-boutique]');
-    let e = await etat(p); assert(Object.values(e.jardin.pose).some((q) => q[0] === 'tilleul' && q[1] === 2 && q[2] === -1)); assert.equal(e.jardin.inv.tilleul, 0);
-    await p.waitForTimeout(600); await debordement(p, 'jardin'); await p.screenshot({ path: `${CAP}jardin.png` });
+    // 3. Le terrain, case par case : posée, repeinte, reprise.
+    await p.tap('[data-jardin-commencer]'); await p.waitForSelector('[data-biome="sousbois"].actif'); await debordement(p, 'jardin, terrain'); await textePropre(p);
+    const sol = (x, y) => p.evaluate(([x, y]) => { const q = window.__jardin.liste().find((o) => o.sol && o.x === x && o.y === y); return q ? q.biome : null; }, [x, y]);
+    const [cx, cy] = await p.evaluate(() => { const l = window.__jardin.liste(); for (let r = 0; r < 12; r++) for (let x = -r; x <= r; x++) for (let y = -r; y <= r; y++) if (!l.some((o) => x >= o.x && x < o.x + o.n && y >= o.y && y < o.y + o.n)) return [x, y]; return null; });
+    await p.evaluate(([x, y]) => window.__jardin.scene().viser(x + .5, y + .5, 1, 0), [cx, cy]); await p.waitForTimeout(400);
+    const toucher = async (x, y) => { const q = await p.evaluate(([x, y]) => window.__jardin.scene().versEcran(x + .5, y + .5), [x, y]); await p.touchscreen.tap(...q); await p.waitForTimeout(120); };
+    await toucher(cx, cy); assert.equal(await sol(cx, cy), 'sousbois'); assert.equal((await etat(p)).jardin.inv.terrain, 5);
+    await p.tap('[data-biome="neige"]'); await toucher(cx, cy); assert.equal(await sol(cx, cy), 'neige', 'une case change de biome'); assert.equal((await etat(p)).jardin.inv.terrain, 5, 'repeindre ne coûte rien');
+    await toucher(cx, cy); assert.equal(await sol(cx, cy), null, 'la même case se reprend'); assert.equal((await etat(p)).jardin.inv.terrain, 6); await toucher(cx, cy);
+    await p.tap('[data-jardin-fini]'); await p.waitForSelector('[data-jardin-objets]');
+    // Un objet : refusé sur un monument, accepté à côté ; dans le vide, il apporte le sol qu'on choisit.
+    await p.tap('[data-jardin-objets]'); await p.tap('[data-jardin-prendre="tilleul"]'); await p.waitForSelector('[data-jardin-poser]');
+    await p.evaluate(() => { const o = window.__jardin.liste().find((q) => q.id === 'admin.1.1'); window.__jardin.scene().situer(o.x, o.y); }); assert(await p.locator('[data-jardin-poser]').isDisabled(), 'case occupée');
+    await p.evaluate(() => window.__jardin.scene().situer(14, 14)); await p.waitForSelector('.jd-sol [data-biome="prairie"].actif'); await p.tap('.jd-sol [data-biome="garrigue"]'); await debordement(p, 'jardin, pose'); await p.tap('[data-jardin-poser]'); await p.waitForSelector('[data-jardin-objets]');
+    e = await etat(p); assert(Object.values(e.jardin.pose).some((q) => q.join() === 'tilleul,14,14,garrigue')); assert.equal(e.jardin.inv.tilleul, 0);
+    await p.tap('[data-jardin-centre]'); await p.waitForTimeout(700); await debordement(p, 'jardin'); await p.screenshot({ path: `${CAP}jardin.png` });
     // 4. Le terrain glisse sous le doigt, et un objet touché ouvre sa fiche.
     const camera = () => p.evaluate(() => window.__jardin.scene().camera());
     const avant = await camera(); await p.mouse.move(200, 330); await p.mouse.down(); await p.mouse.move(120, 250, { steps: 6 }); await p.mouse.up(); await p.waitForTimeout(700);
@@ -2151,25 +2163,31 @@ async function execGroupe1(b, PORT, erreurs) {
     await p.touchscreen.tap(X, Y - 14); await p.waitForSelector('.jd-fiche'); assert.match(await p.locator('.jd-fiche').innerText(), /kiosque à café/);
     await p.waitForTimeout(500); assert.equal(await p.locator('.jd-fiche').count(), 1, 'la fiche reste ouverte');
     await p.tap('[data-jardin-fiche]'); await p.waitForSelector('.fiche'); assert.match(await p.locator('.fiche h1').innerText(), /Vabre/);
-    // 5. La boutique : la promotion vaut une fois, l'objet acheté se place.
-    await p.evaluate(() => window.__app.aller('boutique')); await p.waitForSelector('.jd-vedette'); await textePropre(p); await debordement(p, 'boutique du jardin');
+    // 5. Deux boutiques : celle de Lexou reste telle quelle, celle du jardin vend le terrain et les objets du jour.
+    await p.evaluate(() => window.__app.aller('jardin')); await p.tap('[data-sous-onglet="boutique"]'); await p.waitForSelector('#rayon-skins'); assert.equal(await p.locator('.jd-vedette').count(), 0); await p.tap('[data-sous-onglet="boutique-jardin"]'); await p.waitForSelector('.jd-vedette'); await textePropre(p); await debordement(p, 'boutique du jardin');
     const [type, prix] = await p.locator('.jd-vedette [data-jardin-achat]').evaluate((b) => [b.dataset.jardinAchat, +b.getAttribute('aria-label').match(/pour (\d+)/)[1]]);
     const jetons = (await etat(p)).jetons; await p.tap('.jd-vedette [data-jardin-achat]'); await p.waitForSelector('.jd-vedette [data-jardin-placer]');
-    e = await etat(p); assert.equal(e.jetons, jetons - prix); assert(e.jardin.inv[type] >= 1); assert.equal(await p.locator('.jd-remise').count(), 0, 'une seule fois au prix réduit');
+    e = await etat(p); assert.equal(e.jetons, jetons - prix); assert(e.jardin.inv[type] >= 1);
+    await p.waitForTimeout(300); await p.evaluate(() => document.querySelector('.recu, .adjuge')?.remove()); await p.tap('[data-jardin-lot]'); await p.waitForTimeout(200); { const q = await etat(p); assert.equal(q.jetons, e.jetons - 12); assert.equal(q.jardin.inv.terrain, e.jardin.inv.terrain + 5, 'cinq cases pour douze jetons'); }
+    assert.equal(await p.locator('.jd-remise').count(), 0, 'une seule fois au prix réduit');
     await p.waitForTimeout(400); await p.screenshot({ path: `${CAP}jardin-boutique.png`, fullPage: true });
     await p.evaluate(() => document.querySelector('.recu, .adjuge')?.remove()); await p.tap('.jd-vedette [data-jardin-placer]'); await p.waitForSelector('[data-jardin-poser]:not(:disabled)'); await p.tap('[data-jardin-annuler]');
     // 6. Une audience gagnée donne son monument, à placer tout de suite.
     await p.evaluate(() => window.__app.aller('palais')); await p.waitForSelector('.tribune');
     await p.evaluate(() => window.__app.resultats({ type: 'boss', zone: 4, vies: 3, titre: 'Audience', rounds: [1, 2, 3, 4, 5, 6], touches: new Map(), scores: [1, 1, 1, 1, 1, 1], parfaites: 6, xp: 80, jetons: 12, comboMax: 5, montees: 2, debut: Date.now() - 2e5, partsAvant: {} }, true));
     await p.waitForSelector('.res-monument[data-monument="admin.1.4"]'); await debordement(p, 'résultats avec monument');
-    await p.tap('[data-monument-placer]'); await p.waitForSelector('[data-jardin-poser]:not(:disabled)'); await p.tap('[data-jardin-poser]'); await p.waitForSelector('[data-jardin-boutique]');
+    await p.tap('[data-monument-placer]'); await p.waitForSelector('[data-jardin-poser]:not(:disabled)'); await p.tap('[data-jardin-poser]'); await p.waitForSelector('[data-jardin-objets]');
     e = await etat(p); assert.equal(e.jardin.pose['admin.1.4'][0], 'avion'); assert.equal(e.jardin.gagnes['admin.1.4'], 2, 'sans perdre une vie : bordé d’or');
     // 7. Ranger puis reprendre : un monument ne se perd pas.
     await p.tap('[data-jardin-objets]'); await p.locator('.jd-liste button', { hasText: 'avion' }).tap(); await p.tap('[data-jardin-ranger]'); await p.tap('[data-jardin-objets]');
     assert.equal(await p.locator('[data-jardin-prendre="admin.1.4"]').count(), 1); await p.tap('.jd-fermer');
+    // Une séance ordinaire offre une case de terrain, trois par jour au plus.
+    const seance = () => p.evaluate(() => { const A = window.__app; A.aller('palais'); A.resultats({ type: 'zone', zone: 4, titre: 'Séance', rounds: [1, 2, 3], touches: new Map(), scores: [1, 1, 1], parfaites: 3, xp: 30, jetons: 3, comboMax: 2, montees: 1, debut: Date.now() - 9e4, partsAvant: {} }, true); return A.etat().jardin.inv.terrain; });
+    const cases = await p.evaluate(() => { window.__app.etat().jardin.recus = { jour: 0, n: 0 }; return window.__app.etat().jardin.inv.terrain; });
+    assert.equal(await seance(), cases + 1); await p.waitForSelector('[data-case-offerte]'); assert.equal(await seance(), cases + 2); assert.equal(await seance(), cases + 3); assert.equal(await seance(), cases + 3); await p.waitForTimeout(900); assert.equal(await p.locator('[data-case-offerte]').count(), 0, 'pas plus de trois par jour');
     // 8. Chez un ami : on regarde, on ne touche à rien.
-    await p.evaluate(() => window.__app.aller('jardin', { ami: { id: 'u-9', pseudo: 'Camille', resume: { j1: 'oSdhnGgg' } } })); await p.waitForSelector('.page-jardin.visite');
-    assert.match(await p.locator('.page-jardin').innerText(), /Le jardin de Camille[\s\S]*1 monument/); assert.equal(await p.locator('[data-jardin-objets]').count(), 0);
+    await p.evaluate((resume) => window.__app.aller('jardin', { ami: { id: 'u-9', pseudo: 'Camille', resume } }), calcul.code); await p.waitForSelector('.page-jardin.visite');
+    assert.match(await p.locator('.page-jardin').innerText(), /Le jardin de Camille[\s\S]*1 monument[\s\S]*2 objets, 5 biomes/); assert.equal(await p.locator('[data-jardin-objets]').count(), 0);
     await p.evaluate(() => window.__app.aller('palais')); await p.waitForSelector('.tribune'); assert.equal(await p.locator('.jd-voile').count(), 0);
     await c.close(); log('jardin ok');
   }
@@ -3027,7 +3045,7 @@ async function execGroupe3(b, PORT, erreurs) {
     assert.equal((await etat(w)).serie.dernier, null, 'la série n’est pas validée');
     await w.evaluate(() => window.__app.aller('boutique'));
     const titres = await w.$$eval('.page h2', (l) => l.map((x) => x.textContent));
-    assert.deepEqual(titres.slice(0, 2), ['Pour ton jardin', 'Skins de Lexou']); assert.equal(titres.at(-1), 'Aides');
+    assert.equal(titres[0], 'Skins de Lexou'); assert.equal(titres.at(-1), 'Aides');
     assert.equal(await w.locator('.article', { hasText: 'Note du rapporteur' }).count(), 0, 'pas d’indice à vendre en obligations');
     await w.evaluate(() => window.__app.aller('role'));
     await w.locator('.dunk-choix button').first().click(); await w.waitForSelector('.dunk-question');

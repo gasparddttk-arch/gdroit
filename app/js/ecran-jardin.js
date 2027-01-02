@@ -7,9 +7,9 @@ import { etat, sauver, jour } from './state.js';
 import { images } from './images.js';
 import { skinPorte } from './chouette.js';
 import { noter as suivre } from './suivi.js';
-import { creerScene, adresse, nomImage } from './jardin-scene.js';
+import { creerScene, adresse, nomImage, portrait } from './jardin-scene.js';
 import { REPERES } from './jardin-reperes.js';
-import { OBJETS, jardin, recolter, aPlacer, poses, poser, ranger, peutPoser, placeLibre, rayonDuJour, acheterObjet, avantMinuit, lireJardin, ficheMonument, typeDe, estMonument, cotes, MONUMENTS } from './jardin.js';
+import { OBJETS, BIOMES, LOT, jardin, recolter, aPlacer, poses, poser, peindre, planter, ranger, peutPoser, placeLibre, surTerrain, biomeConseille, biomeNatif, carteDuSol, rayonDuJour, acheterObjet, avantMinuit, lireJardin, ficheMonument, typeDe, estMonument, cotes, MONUMENTS } from './jardin.js';
 
 const SKINS_FIXES = ['alcoolique', 'bosslady', 'goumin', 'loco', 'nana', 'noel', 'performative', 'survet', 'tung'];
 const pluriel = (n, un, plusieurs = `${un}s`) => `${n} ${n > 1 ? plusieurs : un}`;
@@ -20,17 +20,28 @@ export function creerEcranJardin(o) {
   // L'ombre tombe à droite : on recentre chaque image sur l'objet, pas sur son cadre.
   const imageObjet = (nom, classe = '') => h('img', { class: `jd-img ${classe}`, style: `--decale:${REPERES[nom] ? Math.round((.5 - REPERES[nom][2] / REPERES[nom][0]) * 100) : 0}%`, src: adresse(nom), alt: '', draggable: 'false', decoding: 'async', loading: 'lazy' });
 
+  // Un objet sur son morceau de terrain ; le sol, le ruisseau et l'allée montrent ce qu'ils donnent une fois assemblés.
+  function apercu(type, l, ht, { biome = null, or = false } = {}) {
+    if (type === 'terrain') return portrait(Object.keys(BIOMES).map((b, i) => ({ type, x: i % 3, y: 1 - Math.floor(i / 3), biome: b })), l, ht);
+    if (OBJETS[type]?.raccord) return portrait([[0, 0], [1, 0], [1, 1], [2, 1]].map(([x, y]) => ({ type, x, y, biome: 'prairie' })).concat([[0, 1], [2, 0]].map(([x, y]) => ({ type: 'terrain', x, y, biome: 'prairie' }))), l, ht);
+    return portrait([{ type, x: 0, y: 0, biome: biome || biomeNatif(type), or }], l, ht);
+  }
+  const nomObjet = (q) => (estMonument(q.type) ? ficheMonument(q.cle || q.id).nom : OBJETS[q.type].nom);
+  // Les trois écrans du jardin : le terrain, sa boutique, et celle de Lexou.
+  const sousOnglets = (actif) => h('nav', { class: 'segments jd-onglets', 'aria-label': 'Le jardin et ses boutiques' }, [['jardin', 'Mon jardin'], ['boutique-jardin', 'Boutique jardin'], ['boutique', 'Boutique Lexou']].map(([id, nom]) => h('button', { class: id === actif ? 'actif' : '', 'data-sous-onglet': id, 'aria-current': id === actif ? 'page' : null, onClick: () => { if (id === actif) return; son('tap'); o.fixerSens(id === 'jardin' || actif === 'boutique' ? 'arriere' : 'avant'); o.aller(id); } }, nom)));
+
   // Le prochain monument : celui de la chambre en cours, dessiné en bleu sur le terrain.
   function plan() {
     const c = o.chambreEnCours(); if (!c || jardin().gagnes[c.cle]) return null;
     const type = typeDe(c.cle); const p = placeLibre(type);
-    return p ? { ...c, id: 'plan', type, plan: true, n: 2, plat: false, ...p } : null;
+    return p ? { ...c, id: 'plan', type, plan: true, n: 2, ...p } : null;
   }
   function personnage(liste) {
     const skin = skinPorte(); const im = new Image(); im.src = images.mascotte || (SKINS_FIXES.includes(skin) ? `img/skins/${skin}.webp` : 'img/chouette/debout.webp');
-    const libre = (x, y) => !liste.some((p) => x < p.x + p.n && x + 1 > p.x && y < p.y + p.n && y + 1 > p.y);
-    // Devant les objets plutôt que derrière eux.
-    for (let r = 1; r < 9; r++) for (let d = 0; d <= r; d++) for (const [x, y] of [[r - d, -d], [r - d, d - 1]]) if (libre(x, y) && libre(x + 1, y) && libre(x, y - 1)) return { image: im, x, y };
+    const debout = liste.filter((q) => !q.sol); const sol = carteDuSol(liste);
+    const libre = (x, y) => !debout.some((q) => x < q.x + q.n && x + 1 > q.x && y < q.y + q.n && y + 1 > q.y);
+    // Sur la terre ferme si possible, et devant les objets plutôt que derrière eux.
+    for (const ferme of [true, false]) for (let r = 0; r < 9; r++) for (let d = 0; d <= r; d++) for (const [x, y] of [[r - d, -d], [r - d, d - 1]]) { const c = sol.get(`${x},${y}`); if (libre(x, y) && (ferme ? c && c.biome !== 'mer' && libre(x + 1, y) && libre(x, y - 1) : !c)) return { image: im, x, y }; }
     return null;
   }
 
@@ -56,10 +67,9 @@ export function creerEcranJardin(o) {
     if (!ami) {
       recolter(o.completes);
       if (!j.ouvert) {
-        // Première ouverture : les chambres déjà gagnées se dressent d'un coup, et Lexou offre de quoi commencer.
-        premiere = true; j.ouvert = jour(); j.inv.tilleul = (j.inv.tilleul || 0) + 1; j.inv.rosiers = (j.inv.rosiers || 0) + 1;
-        bienvenue = aPlacer().filter((a) => a.cle && a.cle !== p.placer);
-        for (const a of bienvenue) { const l = placeLibre(a.type); if (l) poser({ cle: a.cle, type: a.type, ...l }); }
+        // Première ouverture : les chambres déjà gagnées se dressent d'un coup sur un peu de prairie, et Lexou offre de quoi commencer.
+        premiere = true; j.ouvert = jour(); for (const [t, n] of [['terrain', 6], ['tilleul', 1], ['rosiers', 1]]) j.inv[t] = (j.inv[t] || 0) + n;
+        bienvenue = aPlacer().filter((a) => a.cle && a.cle !== p.placer); planter(bienvenue.map((a) => a.cle));
       }
       j.vu = jour(); sauver(); suivre('jardin', { poses: Object.keys(j.pose).length });
     } else suivre('jardin_visite', { poses: visite.length });
@@ -72,67 +82,104 @@ export function creerEcranJardin(o) {
     const cote = ami ? null : h('div', { class: 'jd-cote' },
       h('button', { class: 'jd-rond', 'data-jardin-amis': '', 'aria-label': 'Visiter le jardin d’un ami', onClick: () => { son('tap'); visites(); } }, icone('equipe', 24)),
       h('button', { class: 'jd-rond', 'data-jardin-centre': '', 'aria-label': 'Revenir au milieu', onClick: () => { son('tap'); cadrer(420); } }, icone('centre', 22)));
-    const page = h('section', { class: `page-jardin ${ami ? 'visite' : ''}` }, canvas, h('div', { class: 'jd-haut' }, haut, cote), bas);
+    const page = h('section', { class: `page-jardin ${ami ? 'visite' : ''}` }, canvas, h('div', { class: 'jd-haut' }, haut, ami ? null : sousOnglets('jardin'), cote), bas);
 
     scene?.arreter();
     let liste = []; let bleu = null;
     const relire = () => { liste = visite || poses(); bleu = ami ? null : plan(); if (bleu) liste = [...liste, bleu]; options.lexou = personnage(liste); scene?.redessiner(); };
-    const options = { objets: () => liste, lexou: null, doux: !effets(), surObjet: (q) => (q ? (q.plan ? ficheChambre(q) : ficheObjet(q)) : null), surLexou: parler, surGlisse: (oui) => page.classList.toggle('glisse', oui), surFantome: (ok) => { const b = bas.querySelector('[data-jardin-poser]'); if (b) b.disabled = !ok; }, surTouche: (t) => { if (!scene.tenu()) return; if (t === 'Enter') valider(); else annuler(); } };
+    const options = { objets: () => liste, lexou: null, doux: !effets(), surObjet: (q) => { if (!q) return; if (q.plan) ficheChambre(q); else if (!q.sol && !OBJETS[q.type]?.raccord) ficheObjet(q); else if (!ami) etaler(q.type, q.biome); }, surPlace, surCase, surLexou: parler, surGlisse: (oui) => page.classList.toggle('glisse', oui), surFantome: (ok) => { const b = bas.querySelector('[data-jardin-poser]'); if (b) b.disabled = !ok; }, surTouche: (t) => { const f = scene.tenu(); if (!f) return; if (f.pinceau) { if (t === 'Enter') surCase(f.x, f.y); else lacher(); } else if (t === 'Enter') valider(); else annuler(); } };
     relire();
 
     // --- En bas de l'écran ---------------------------------------------------------------------------------------
     function repos() {
       bas.className = 'jd-bas'; 
       if (ami) {
-        const m = liste.filter((q) => estMonument(q.type)).length;
-        bas.replaceChildren(h('div', { class: 'jd-carte jd-bilan' }, h('b', {}, m ? pluriel(m, 'monument') : 'Pas encore de monument'), h('small', {}, liste.length - m ? `et ${pluriel(liste.length - m, 'objet')}` : 'Touche un objet pour lire son histoire.')));
+        const objets = liste.filter((q) => !q.sol); const m = objets.filter((q) => estMonument(q.type)).length; const b = new Set([...carteDuSol(liste).values()].map((c) => c.biome)).size;
+        bas.replaceChildren(h('div', { class: 'jd-carte jd-bilan' }, h('b', {}, m ? pluriel(m, 'monument') : 'Pas encore de monument'), h('small', {}, [objets.length - m ? pluriel(objets.length - m, 'objet') : null, b ? pluriel(b, 'biome') : null].filter(Boolean).join(', '))));
         return;
       }
-      const reste = aPlacer(); const n = reste.reduce((t, a) => t + a.n, 0); const promo = rayonDuJour()[0];
-      bas.replaceChildren(
-        bleu ? h('button', { class: 'jd-carte jd-prochain', 'data-jardin-plan': '', onClick: () => { son('tap'); ficheChambre(bleu); } },
+      const reste = aPlacer(); const n = reste.reduce((t, a) => t + a.n, 0);
+      bas.replaceChildren(h('div', { class: 'jd-rangee' },
+        h('button', { class: 'jd-carte jd-objets', 'data-jardin-objets': '', onClick: () => { son('tap'); mesObjets(); } },
+          h('span', { class: 'jd-vignette' }, n ? imageObjet(nomImage(reste[0])) : icone('jardin', 26)),
+          h('span', { class: 'jd-txt' }, h('b', {}, 'Mes objets'), h('small', {}, n ? `${n} à placer` : 'Tout est placé'))),
+        bleu ? h('button', { class: 'jd-carte jd-prochain', 'data-jardin-plan': '', 'aria-label': `Prochain monument : ${ficheMonument(bleu.cle).nom}, ${Math.round(bleu.part * 100)} %`, onClick: () => { son('tap'); ficheChambre(bleu); } },
           h('span', { class: 'jd-vignette bleu' }, imageObjet(nomImage(bleu))),
-          h('span', { class: 'jd-txt' }, h('small', {}, 'Prochain monument'), h('b', {}, ficheMonument(bleu.cle).nom), h('span', { class: 'jauge', 'aria-hidden': 'true' }, h('i', { style: `transform:scaleX(${bleu.part.toFixed(3)})` }))),
-          h('strong', {}, `${Math.round(bleu.part * 100)} %`)) : null,
-        h('div', { class: 'jd-rangee' },
-          h('button', { class: 'jd-carte jd-objets', 'data-jardin-objets': '', onClick: () => { son('tap'); mesObjets(); } },
-            h('span', { class: 'jd-vignette' }, n ? imageObjet(nomImage(reste[0])) : icone('jardin', 26)),
-            h('span', { class: 'jd-txt' }, h('b', {}, 'Mes objets'), h('small', {}, n ? `${n} à placer` : 'Tout est placé'))),
-          h('button', { class: 'jd-carte jd-boutique', 'data-jardin-boutique': '', onClick: () => { son('tap'); o.aller('boutique'); } },
-            h('span', { class: 'jd-vignette' }, imageObjet(promo.type)),
-            h('span', { class: 'jd-txt' }, h('b', {}, 'Boutique'), h('small', {}, promo.remise ? `Promo −${promo.remise} %` : `Change dans ${avantMinuit()}`)))));
+          h('span', { class: 'jd-txt' }, h('b', {}, 'À gagner'), h('small', {}, `Chambre à ${Math.round(bleu.part * 100)} %`), h('span', { class: 'jauge', 'aria-hidden': 'true' }, h('i', { style: `transform:scaleX(${bleu.part.toFixed(3)})` })))) : null));
     }
+    const nuancier = (actuel, choisir) => h('div', { class: 'jd-biomes', role: 'group', 'aria-label': 'Choisir le sol' }, Object.entries(BIOMES).map(([id, nom]) => h('button', { class: id === actuel ? 'actif' : '', 'data-biome': id, 'aria-pressed': String(id === actuel), onClick: () => { son('tap'); choisir(id); } }, h('img', { src: adresse(`s-${id}1`), alt: '', draggable: 'false' }), h('span', {}, nom))));
+    const barre = (titre, aide, ...reste) => h('div', { class: 'jd-carte jd-tenir', role: 'group', 'aria-label': titre }, h('p', {}, h('b', {}, titre), h('small', {}, aide)), ...reste);
+    const REPOS = ami ? 10 : 4;
+    function entrer() { document.body.classList.add('jd-pose'); bas.className = 'jd-bas pose'; scene.decaler(-70, 260); }
+    function lacher() { enMain = null; pinceau = null; document.body.classList.remove('jd-pose'); scene.tenir(null); scene.decaler(REPOS, 260); relire(); repos(); }
 
-    // --- Poser ---------------------------------------------------------------------------------------------------
+    // --- Étaler : le terrain, l'allée et le ruisseau, une case après l'autre ------------------------------------------
+    let pinceau = null;
+    function etaler(type, biome = null) {
+      const m = scene.milieu(); pinceau = { type, biome: biome || pinceau?.biome || 'prairie' }; enMain = null; entrer(); relire();
+      scene.tenir({ type, pinceau: true, x: Math.floor(m[0]), y: Math.floor(m[1]), biome: pinceau.biome }); barrePinceau();
+    }
+    function barrePinceau() {
+      const { type, biome } = pinceau; const reste = jardin().inv[type] || 0; const sol = type === 'terrain';
+      bas.replaceChildren(barre(sol ? 'Ton terrain' : OBJETS[type].nom, reste ? `${pluriel(reste, 'case')} à poser` : sol ? 'Touche une case pour changer son biome' : 'Il n’en reste plus.',
+        h('button', { class: 'bouton-or jd-fini', 'data-jardin-fini': '', onClick: () => { son('valide'); lacher(); o.envoyer(); } }, 'Terminé'),
+        sol ? nuancier(biome, (b) => { pinceau.biome = b; scene.retoucher({ biome: b }); barrePinceau(); }) : null));
+    }
+    // Une case touchée : vide, on la pose ; d'un autre biome, on la repeint ; du même, on la reprend.
+    function surCase(x, y) {
+      if (!pinceau) return;
+      const { type, biome } = pinceau; const ici = poses().filter((q) => x >= q.x && y >= q.y && x < q.x + q.n && y < q.y + q.n); const meme = ici.find((q) => q.type === type);
+      let id = null;
+      if (type === 'terrain') {
+        const sujet = meme || ici.find((q) => !q.sol);
+        if (biome !== 'mer' && ici.some((q) => OBJETS[q.type]?.marin)) return refuser('Ce qui flotte a besoin d’eau.');
+        if (biome === 'mer' && ici.some((q) => OBJETS[q.type]?.raccord)) return refuser('Reprends d’abord le ruisseau ou l’allée.');
+        if (sujet && sujet.biome !== biome) { peindre(sujet.id, biome); id = sujet.id; } else if (meme) ranger(meme.id); else if (sujet) return refuser('Ce sol est déjà en place.');
+      } else if (meme) ranger(meme.id); else if (ici.some((q) => !q.sol)) return refuser('Il y a déjà quelque chose ici.');
+      if (!meme && !id) {
+        if (!(jardin().inv[type] > 0)) return refuser(type === 'terrain' ? 'Plus de case : la boutique en vend, et chaque séance finie en offre une.' : 'Il n’en reste plus. La boutique en vend toujours.');
+        id = poser({ type, x, y, biome: type === 'terrain' ? biome : biomeConseille(type, x, y) });
+        if (!id) return refuser('Impossible de poser ici.');
+      }
+      sauver(); vibrer(8); son(id ? 'carte' : 'retour'); relire(); if (id) scene.tomber(id); barrePinceau();
+    }
+    function refuser(txt) { son('ko'); toast(txt); }
+
+    // --- Poser un objet ------------------------------------------------------------------------------------------------
     let enMain = null;
+    // Le sol suit les cases voisines, tant qu'on ne l'a pas choisi soi-même.
+    function surPlace(f) {
+      if (!enMain || f.pinceau) return {};
+      const l = poses().filter((q) => q.id !== f.id); const c = { surTerrain: surTerrain(f.type, f.x, f.y, l), biome: enMain.biomeChoisi || biomeConseille(f.type, f.x, f.y, l) };
+      montrerSol({ ...f, ...c }); return c;
+    }
+    function montrerSol(f) {
+      const zone = bas.querySelector('.jd-sol'); if (!zone) return;
+      const libre = !f.surTerrain && !OBJETS[f.type]?.marin; zone.hidden = !libre;
+      if (libre) zone.replaceChildren(nuancier(f.biome, (b) => { enMain.biomeChoisi = b; scene.retoucher({ biome: b }); montrerSol({ ...f, biome: b }); }));
+    }
     function prendre(a) {
       // a : { cle } pour un monument gagné, { type } pour l'inventaire, { id } pour ce qui est déjà posé
-      const type = a.type; const m = scene.milieu(); let ou = a.id ? { x: a.x, y: a.y } : null;
+      const type = a.type; if (OBJETS[type]?.suite) { etaler(type); return; }
+      const m = scene.milieu(); let ou = a.id ? { x: a.x, y: a.y } : null;
       if (!ou && a.cle && bleu?.cle === a.cle) ou = { x: bleu.x, y: bleu.y };
-      ou ||= a.pres && peutPoser(type, a.pres.x, a.pres.y) ? a.pres : placeLibre(type, Math.round(m[0] - cotes(type) / 2), Math.round(m[1] - cotes(type) / 2)) || placeLibre(type) || { x: 0, y: 0 };
-      enMain = a; document.body.classList.add('jd-pose');
-      bas.className = 'jd-bas pose';
-      bas.replaceChildren(h('div', { class: 'jd-carte jd-tenir', role: 'group', 'aria-label': 'Placer l’objet' },
-        h('p', {}, h('b', {}, a.cle || estMonument(type) ? ficheMonument(a.cle || a.id).nom : OBJETS[type].nom), h('small', {}, 'Fais-le glisser, ou touche une case.')),
+      ou ||= placeLibre(type, Math.round(m[0] - cotes(type) / 2), Math.round(m[1] - cotes(type) / 2)) || placeLibre(type) || { x: 0, y: 0 };
+      enMain = { ...a, biomeChoisi: null }; entrer();
+      bas.replaceChildren(barre(nomObjet(a), 'Fais-le glisser, ou touche une case.', h('div', { class: 'jd-sol' }),
         h('div', { class: 'jd-tenir-actions' },
           h('button', { class: 'bouton-fantome', 'data-jardin-annuler': '', onClick: annuler }, 'Annuler'),
           h('button', { class: 'bouton-or', 'data-jardin-poser': '', onClick: valider }, 'Poser ici'))));
-      scene.tenir({ id: a.id || null, type, or: Boolean(a.or), ...ou });
+      scene.tenir({ id: a.id || null, type, or: Boolean(a.or), ...ou }); scene.situer(ou.x, ou.y);
+      if (a.id) { scene.retoucher({ biome: a.biome }); montrerSol({ ...scene.tenu(), biome: a.biome }); }
       scene.viser(ou.x + cotes(type) / 2, ou.y + cotes(type) / 2, Math.max(.8, scene.camera().z));
     }
-    function lacher() { enMain = null; document.body.classList.remove('jd-pose'); scene.tenir(null); relire(); repos(); }
     function annuler() { son('retour'); lacher(); }
     function valider() {
       const f = scene.tenu(); if (!f || !enMain) return; const a = enMain;
-      const id = poser({ id: a.id || null, cle: a.cle || null, type: a.type, x: f.x, y: f.y });
-      if (!id) { son('ko'); toast('Il y a déjà quelque chose ici.'); return; }
+      const id = poser({ id: a.id || null, cle: a.cle || null, type: a.type, x: f.x, y: f.y, biome: f.biome });
+      if (!id) { refuser(OBJETS[a.type]?.marin ? 'Il lui faut de l’eau, ou une case vide.' : 'Il y a déjà quelque chose ici.'); return; }
       if (!a.id) suivre('jardin_pose', { objet: a.type });
       sauver(); vibrer(14); son(estMonument(a.type) ? 'sceau' : 'carte'); lacher(); scene.tomber(id); o.envoyer();
-      // Les dalles se posent à la suite, sans rouvrir la liste.
-      if (!a.id && OBJETS[a.type]?.plat && jardin().inv[a.type] > 0) {
-        const d = a.dernier ? { x: f.x - a.dernier.x, y: f.y - a.dernier.y } : { x: 1, y: 0 }; const pas = Math.abs(d.x) + Math.abs(d.y) === 1 ? d : { x: 1, y: 0 };
-        prendre({ type: a.type, dernier: { x: f.x, y: f.y }, pres: { x: f.x + pas.x, y: f.y + pas.y } });
-      }
     }
 
     // --- Les fiches ------------------------------------------------------------------------------------------------
@@ -162,12 +209,12 @@ export function creerEcranJardin(o) {
       ], { classe: 'jd-fiche' });
     }
     function mesObjets() {
-      const reste = aPlacer(); const posees = poses();
+      const reste = aPlacer(); const posees = poses().filter((q) => !q.sol && !OBJETS[q.type]?.raccord);
       feuille('Mes objets', (fermer) => [
         reste.length ? h('ul', { class: 'jd-grille' }, reste.map((a) => h('li', {}, h('button', { 'data-jardin-prendre': a.cle || a.type, onClick: () => { fermer(); son('tap'); prendre(a); } },
-          h('span', { class: 'jd-tuile' }, imageObjet(nomImage(a)), a.n > 1 ? h('span', { class: 'jd-nombre' }, `×${a.n}`) : null), h('span', { class: 'jd-nom' }, a.cle ? ficheMonument(a.cle).nom : OBJETS[a.type].nom)))))
-          : h('p', { class: 'aide-claire' }, 'Tout est placé. La boutique change chaque jour à minuit.'),
-        posees.length ? [h('h3', {}, 'Dans ton jardin'), h('ul', { class: 'jd-liste' }, posees.filter((q) => !q.plat).sort((a, b) => b.n - a.n).map((q) => h('li', {}, h('button', { onClick: () => { fermer(); ficheObjet(q); } }, h('span', { class: 'jd-vignette' }, imageObjet(nomImage(q))), h('span', {}, estMonument(q.type) ? ficheMonument(q.id).nom : OBJETS[q.type].nom)))))] : null,
+          h('span', { class: 'jd-tuile' }, apercu(a.type, 108, 108, { or: a.or }), a.n > 1 ? h('span', { class: 'jd-nombre' }, `×${a.n}`) : null), h('span', { class: 'jd-nom' }, nomObjet(a))))))
+          : h('p', { class: 'aide-claire' }, 'Tout est placé. La boutique du jardin change chaque jour à minuit.'),
+        posees.length ? [h('h3', {}, 'Dans ton jardin'), h('ul', { class: 'jd-liste' }, posees.sort((a, b) => b.n - a.n).map((q) => h('li', {}, h('button', { onClick: () => { fermer(); ficheObjet(q); } }, h('span', { class: 'jd-vignette' }, imageObjet(nomImage(q))), h('span', {}, nomObjet(q))))))] : null,
       ]);
     }
     async function visites() {
@@ -175,7 +222,7 @@ export function creerEcranJardin(o) {
       const f = feuille('Visiter un jardin', () => corps);
       if (!o.connecte()) { corps.replaceChildren(h('p', {}, 'Connecte-toi et ajoute tes amis pour voir leur jardin.'), h('div', { class: 'jd-actions' }, h('button', { class: 'bouton-or', onClick: () => { f.fermer(); o.aller('profil'); } }, 'Ouvrir mon profil'))); return; }
       let amis; try { amis = (await o.mesAmis()).filter((a) => a.lien === 'ami'); } catch { corps.replaceChildren(h('p', {}, 'Il faut du réseau pour voir le jardin de tes amis.')); return; }
-      const avec = amis.map((a) => ({ a, l: lireJardin(a.resume) })).sort((x, y) => y.l.length - x.l.length);
+      const avec = amis.map((a) => ({ a, l: lireJardin(a.resume).filter((q) => !q.sol) })).sort((x, y) => y.l.length - x.l.length);
       corps.replaceChildren(avec.length ? h('ul', { class: 'jd-liste' }, avec.map(({ a, l }) => { const m = l.filter((q) => estMonument(q.type)); return h('li', {}, h('button', { disabled: !l.length, 'data-jardin-ami': a.id, onClick: () => { f.fermer(); son('carte'); o.aller('jardin', { ami: a, depuis: 'jardin' }); } },
         h('span', { class: 'jd-vignette' }, l.length ? imageObjet(nomImage(m[0] || l[0])) : icone('jardin', 24)), h('span', {}, h('b', {}, a.pseudo || 'Sans pseudo'), h('small', {}, l.length ? `${m.length ? pluriel(m.length, 'monument') : 'Aucun monument'}, ${pluriel(l.length - m.length, 'objet')}` : 'Son jardin est encore vide')))); }))
         : h('p', {}, 'Tu n’as pas encore d’ami ici. Le bouton Amis, en haut de l’écran, te donne ton code à partager.'));
@@ -188,7 +235,7 @@ export function creerEcranJardin(o) {
 
     // Cadre ce qui est posé, le plus près du milieu : tout y tient sans que les objets deviennent petits.
     function cadrer(ms) {
-      const l = liste.filter((q) => !q.plat).sort((a, b) => Math.hypot(a.x, a.y) - Math.hypot(b.x, b.y)).slice(0, 7);
+      const tri = liste.filter((q) => !q.sol).sort((a, b) => Math.hypot(a.x, a.y) - Math.hypot(b.x, b.y)); const l = tri.filter((q) => Math.hypot(q.x - tri[0].x, q.y - tri[0].y) < 7).slice(0, 7);
       if (!l.length) { scene.viser(.5, .5, .85, ms); return; }
       const mi = (f) => (Math.min(...l.map(f)) + Math.max(...l.map(f))) / 2; const dr = mi((q) => q.x + q.y + q.n); const ba = mi((q) => q.x - q.y);
       scene.viser((dr + ba) / 2, (dr - ba) / 2, .74, ms);
@@ -196,46 +243,63 @@ export function creerEcranJardin(o) {
 
     repos();
     o.montrer(page);
-    scene = creerScene(canvas, options); scene.decaler(ami ? 10 : -34); scene.mesurer();
+    scene = creerScene(canvas, options); scene.decaler(REPOS); scene.mesurer();
     if (camera && !ami) scene.fixer(camera); else cadrer(0);
     const garder = scene.camera; const actuelle = scene;
     quitter = () => { if (!ami) camera = garder(); document.body.classList.remove('jd-pose'); actuelle.arreter(); document.querySelectorAll('.jd-voile').forEach((v) => v.remove()); };
-    if (premiere) accueillir(bienvenue, prendre);
+    if (premiere) accueillir(bienvenue, etaler);
+    if (p.etaler) etaler(p.etaler);
     if (p.placer) { const a = aPlacer().find((q) => q.cle === p.placer || (!q.cle && q.type === p.placer)); if (a) prendre(a); }
-    window.__jardin = { scene: () => scene, prendre, valider, liste: () => liste };
+    window.__jardin = { scene: () => scene, prendre, valider, etaler, surCase, liste: () => liste };
   }
   let quitter = null;
 
-  async function accueillir(gagnes, prendre) {
+  async function accueillir(gagnes, etaler) {
     await attendre(duree(500)); if (!document.querySelector('.page-jardin')) return;
     feuille('Ton jardin', (fermer) => [
       h('p', {}, gagnes.length ? `${gagnes.length > 1 ? `Tes ${gagnes.length} audiences gagnées ont` : 'Ta première audience gagnée a'} déjà dressé ${gagnes.length > 1 ? 'leurs monuments' : 'son monument'}. Chaque nouvelle chambre en ajoutera un.` : 'Chaque audience gagnée y dresse un monument tiré d’un arrêt du cours.'),
-      h('p', {}, 'Le reste s’achète avec tes jetons : la boutique change tous les jours, et tes amis peuvent venir voir.'),
-      h('div', { class: 'jd-actions' }, h('button', { class: 'bouton-or', 'data-jardin-commencer': '', onClick: () => { fermer(); son('tap'); prendre({ type: 'tilleul', n: 1 }); } }, 'Planter le tilleul offert par Lexou')),
+      h('p', {}, 'Le terrain s’agrandit case par case, et tu choisis le biome de chacune : prairie, neige, garrigue, mer. Chaque séance finie en offre une.'),
+      h('div', { class: 'jd-actions' }, h('button', { class: 'bouton-or', 'data-jardin-commencer': '', onClick: () => { fermer(); son('tap'); etaler('terrain', 'sousbois'); } }, 'Poser mes six premières cases')),
     ], { classe: 'jd-fiche' });
   }
 
-  // --- Dans la boutique -------------------------------------------------------------------------------------------
-  function rayon(reafficher) {
-    const [vedette, ...autres] = rayonDuJour(); const inv = jardin().inv;
-    const acheter = (a) => () => { if (!acheterObjet(a.type)) return; suivre('jardin_achat', { objet: a.type, prix: a.prix, promo: Boolean(a.remise) }); sauver(); son('jeton'); vibrer(10); o.adjuge(); reafficher(); o.envoyer(); };
+  // --- La boutique du jardin ------------------------------------------------------------------------------------------
+  function boutique() {
+    const r = rayonDuJour(); const inv = jardin().inv; jardin().vu = jour(); sauver();
+    const reafficher = () => { const y = window.scrollY; boutique(); window.scrollTo(0, y); };
+    const acheter = (a, lot = 1) => () => { if (!acheterObjet(a.type, lot)) return; suivre('jardin_achat', { objet: a.type, prix: lot > 1 ? LOT.prix : a.prix, promo: Boolean(a.remise) }); sauver(); son('jeton'); vibrer(10); o.adjuge(); reafficher(); o.envoyer(); };
     const bouton = (a) => h('button', { class: 'prix', 'data-jardin-achat': a.type, disabled: etat.jetons < a.prix, onClick: acheter(a), 'aria-label': `Acheter ${a.nom} pour ${o.monnaie(a.prix)}${a.remise ? ` au lieu de ${a.plein}` : ''}` }, h('i', { class: 'jeton' }), a.prix, a.remise ? h('s', {}, a.plein) : null);
-    const placer = (a) => (inv[a.type] > 0 ? h('button', { class: 'jd-placer', 'data-jardin-placer': a.type, onClick: () => { son('tap'); o.aller('jardin', { placer: a.type }); } }, inv[a.type] > 1 ? `Placer (${inv[a.type]})` : 'Placer') : null);
-    return [
-      h('p', { class: 'aide-claire' }, `Quatre objets par jour, et les dalles. Ils changent dans ${avantMinuit()} et reviennent tous dans la semaine.`),
+    const placer = (a) => (inv[a.type] > 0 ? h('button', { class: 'jd-placer', 'data-jardin-placer': a.type, onClick: () => { son('tap'); o.fixerSens('arriere'); o.aller('jardin', a.suite ? { etaler: a.type } : { placer: a.type }); } }, inv[a.type] > 1 ? `Placer (${inv[a.type]})` : 'Placer') : null);
+    const v = r.vedette; const [terrain, ...chemins] = r.permanents; const ou = (a) => `${BIOMES[a.biome]}${a.n === 2 ? ', quatre cases' : ''}`;
+    const article = (a) => h('li', {}, h('span', { class: 'jd-scene' }, apercu(a.type, 168, 128)), h('b', {}, a.nom), h('small', {}, a.suite ? a.txt : ou(a)), h('span', { class: 'jd-achats' }, bouton(a), placer(a)));
+    o.montrer(o.barreHaut(), sousOnglets('boutique-jardin'), h('section', { class: 'page page-boutique page-boutique-jardin' },
+      h('h1', {}, 'La boutique du jardin'),
+      h('p', { class: 'page-sous' }, `Un objet par biome, renouvelé chaque jour. Prochain changement dans ${avantMinuit()}.`),
       h('article', { class: 'jd-vedette' },
-        h('span', { class: 'jd-scene' }, imageObjet(vedette.type), vedette.remise ? h('span', { class: 'jd-remise' }, `−${vedette.remise} %`) : null),
-        h('h3', {}, vedette.nom), vedette.ref ? h('p', { class: 'jd-ref' }, vedette.ref) : null, h('p', {}, vedette.txt), h('div', { class: 'jd-vedette-actions' }, bouton(vedette), placer(vedette))),
-      h('ul', { class: 'jd-etal' }, autres.map((a) => h('li', {}, h('span', { class: 'jd-scene' }, imageObjet(a.type)), h('b', {}, a.nom), a.n === 2 ? h('small', {}, 'Quatre cases') : null, bouton(a), placer(a)))),
-    ];
+        h('span', { class: 'jd-scene' }, apercu(v.type, 340, 210, {}), v.remise ? h('span', { class: 'jd-remise' }, `−${v.remise} %`) : null),
+        h('h2', {}, v.nom), v.ref ? h('p', { class: 'jd-ref' }, v.ref) : null, h('p', {}, v.txt), h('p', { class: 'jd-ou' }, ou(v)), h('div', { class: 'jd-vedette-actions' }, bouton(v), placer(v))),
+      h('h2', { class: 'jd-rayon' }, 'Agrandir le terrain'),
+      h('article', { class: 'jd-terrain' },
+        h('span', { class: 'jd-scene' }, apercu('terrain', 340, 190)),
+        h('p', {}, 'Une case, le biome de ton choix. Tu peux en changer quand tu veux.'),
+        h('div', { class: 'jd-vedette-actions' },
+          h('button', { class: 'prix', 'data-jardin-achat': 'terrain', disabled: etat.jetons < terrain.prix, onClick: acheter(terrain), 'aria-label': `Acheter une case pour ${o.monnaie(terrain.prix)}` }, '1 case', h('i', { class: 'jeton' }), terrain.prix),
+          h('button', { class: 'prix', 'data-jardin-lot': '', disabled: etat.jetons < LOT.prix, onClick: acheter(terrain, LOT.n), 'aria-label': `Acheter ${LOT.n} cases pour ${o.monnaie(LOT.prix)}` }, `${LOT.n} cases`, h('i', { class: 'jeton' }), LOT.prix),
+          placer(terrain))),
+      h('ul', { class: 'jd-etal' }, chemins.map(article)),
+      h('h2', { class: 'jd-rayon' }, 'Aujourd’hui seulement'),
+      h('ul', { class: 'jd-etal' }, r.autres.map(article))));
   }
+
+  // À la fin d'une séance : la case de terrain gagnée.
+  const offerte = () => h('button', { class: 'res-terrain', 'data-case-offerte': '', onClick: () => { son('tap'); o.fixerSens('avant'); o.aller('jardin', { etaler: 'terrain' }); } }, portrait([{ type: 'terrain', x: 0, y: 0, biome: 'prairie' }], 64, 48, { marge: 3 }), h('span', {}, h('b', {}, 'Une case de terrain'), h('small', {}, 'À poser dans ton jardin')), icone('chevron', 20));
 
   // Après une audience gagnée : le monument, et de quoi le poser tout de suite.
   function gagne(cles) {
     return cles.map((cle) => { const d = ficheMonument(cle); const or = jardin().gagnes[cle] === 2; return h('section', { class: 'res-monument', 'data-monument': cle },
-      h('span', { class: 'jd-scene' }, imageObjet(nomImage({ type: typeDe(cle), or }))),
+      h('span', { class: 'jd-scene' }, apercu(typeDe(cle), 150, 160, { or })),
       h('div', {}, h('small', {}, or ? 'Nouveau monument, bordé d’or' : 'Nouveau monument'), h('h2', {}, d.nom), d.ref ? h('p', {}, d.ref) : null,
         h('button', { class: 'bouton-or', 'data-monument-placer': '', onClick: () => { o.fixerSens('avant'); o.aller('jardin', { placer: cle }); } }, 'Placer dans mon jardin'))); });
   }
-  return { ouvrir, rayon, gagne, partir: () => { quitter?.(); quitter = null; } };
+  return { ouvrir, boutique, sousOnglets, gagne, offerte, partir: () => { quitter?.(); quitter = null; } };
 }
