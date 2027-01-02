@@ -2000,6 +2000,49 @@ async function execGroupe1(b, PORT, erreurs) {
 
     log('podium ok');
   }
+
+  if (matchSeul('chambres fragiles')) {
+    // Vers l'examen : les chambres où l'on se trompe le plus, et une séance tirée dans la seule chambre choisie.
+    const c = await b.newContext({ ...devices['iPhone 13'], locale: 'fr-FR', serviceWorkers: 'block' });
+    const p = await c.newPage(); p.on('pageerror', (e) => erreurs.push(e.message));
+    // Toutes les épreuves viennent de la chambre z : l'élément tiré (id ou origine) appartient à z.
+    const dansChambre = (z) => p.evaluate((z) => {
+      const ix = window.__app.ix; const r = window.__app.etat()[window.__app.etat().matiere === 'admin' ? 'admin' : 'oblig'];
+      const sources = [ix.cartes, ix.qualifs, ix.remedes, ix.cas, ix.frises, ix.juges, ix.sujets].flat().filter(Boolean);
+      const zonesDe = (id) => { const x = sources.find((s) => s.id === id); return x?.zones || ix.parId.get(id)?.zones || []; };
+      return r.enCours.rounds.map((rd) => { const ids = [...(rd.origine || []), ...(rd.id ? [rd.id] : [])]; return ids.length > 0 && ids.every((id) => zonesDe(id).includes(z)); });
+    }, z);
+    // 1. Sans données : pas de bloc, l'écran reste celui d'avant (obligations, administratif, L1).
+    for (const mat of ['oblig', 'admin', 'intro', 'constit']) {
+      await p.goto(`${URLB}?test&matiere=${mat}&equipe=1`); await p.waitForSelector('.tribune');
+      await p.evaluate(() => window.__app.aller('examen')); await p.waitForSelector('.role-ligne[data-mode="niveau-1"]');
+      assert.equal(await p.locator('.fragiles').count(), 0, `pas de chambre fragile sans données (${mat})`);
+      await textePropre(p);
+    }
+    // 2. Obligations, équipe 1 : six fiches ratées dans la chambre 2, une chambre 1 réussie.
+    await p.goto(`${URLB}?test&matiere=oblig&equipe=1`); await p.waitForSelector('.tribune');
+    await p.evaluate(() => window.__app.ouvrirMatiere('oblig')); await p.waitForSelector('.tribune');
+    await p.evaluate(() => {
+      const A = window.__app; const e = A.etat().oblig; const j = A.jour(); const de = (z) => A.ix.cartes.filter((a) => a.zones[0] === z);
+      de(2).slice(0, 6).forEach((a) => { e.arrets[a.id] = { b: 0, d: j, ok: 1, ko: 3, c: {} }; });
+      de(1).slice(0, 6).forEach((a) => { e.arrets[a.id] = { b: 3, d: j + 5, ok: 4, ko: 0, c: {} }; });
+      A.sauver(); A.aller('examen');
+    });
+    await p.waitForSelector('.fragiles [data-fragile]');
+    assert.deepEqual(await p.locator('.fragiles [data-fragile]').evaluateAll((l) => l.map((x) => x.dataset.fragile)), ['2'], 'seule la chambre ratée est fragile');
+    assert.match(await p.locator('.fragiles').innerText(), /25 %/);
+    await textePropre(p); await debordement(p, 'chambres fragiles');
+    await p.screenshot({ path: `${CAP}chambres-fragiles.png` });
+    await p.tap('[data-fragile="2"]'); await p.waitForSelector('.quitter');
+    const n = await p.evaluate(() => window.__app.etat().oblig.enCours.rounds.length);
+    assert.equal(n, 4, 'séance de quatre épreuves');
+    assert.equal(await p.evaluate(() => window.__app.etat().oblig.enCours.fragile), true, 'la séance est marquée fragile pour le suivi');
+    assert.deepEqual(await dansChambre(2), [true, true, true, true], 'toutes les épreuves dans la chambre fragile');
+    await p.waitForSelector('.palais-portes', { state: 'detached' });
+    await jouer(p, { auHasard: true }); await p.waitForSelector('.resultats');
+    await c.close();
+    log('chambres fragiles ok');
+  }
 }
 
 // -----------------------------------------------------------------------------

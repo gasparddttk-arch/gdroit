@@ -9,11 +9,11 @@ import { jouerHebdo, roundsHebdo, articleCourant, suiviHebdo, presentation as pr
 import { jouerEval, roundsEval, suiviEval, progressionEval, evalOuverte, QUESTIONS, THEMES as THEMES_EVAL, NIVEAUX_EVAL, GALOP_ADMIN, GALOP_DEBUT, GALOP_FIN } from './eval-oblig.js';
 import { son, reveillerAudio, surveillerAudio, appliquerSession, vibrer, rendreSon, NOMS_SONS } from './sons.js';
 import { remplacerEtat, choisirAnnee, ajouterSemaine, gagnerAppel, erreursOuvertes, carnetVisible, changerEquipe,
-  SCEAU_REUSSITE, SCEAU_FICHES, PRIME_MAITRISE, etat, M, charger, sauver, jour, lundi, rang, rangGeneral, verifierSerie, validerJour, relever, prixForclusion, noter, niveau, aRevoir, aRattraper,
+  SCEAU_REUSSITE, SCEAU_FICHES, PRIME_MAITRISE, etat, M, charger, sauver, jour, lundi, rang, rangGeneral, verifierSerie, validerJour, relever, prixForclusion, noter, niveau, aRevoir, aRattraper, chambresFragiles,
   zonesOuvertes, zonesDuJour, ouvrirSuivante, ouvrirApres, evaluerTrophees, BOUTIQUE, THEMES, INSIGNES, DECORS, TROPHEES, TITRES_CARTE, fixerDecalage, rembourse,
   MATIERES, matiereDe, RANGS_GENERAL, PLAFOND_JOUR, PIECES_EPREUVE, PRIX_DUNK, gainsDuJour, crediter, sauverMaintenant
 } from './state.js';
-import { indexer, questionsDunk, composerDefi, composerBoss, composerRevision, tirerRound, jumeaux, melange, typesIntro, roundPlan, tirerAtelier, roundsArrets, vraiFauxOuverture } from './engine.js';
+import { indexer, questionsDunk, composerDefi, composerBoss, composerRevision, tirerRound, jumeaux, melange, typesIntro, roundPlan, tirerAtelier, roundsArrets, vraiFauxOuverture, composerFragile, typesFragile } from './engine.js';
 import { JEUX, NOMS_MODES, NOMS_MODES_OBLIG, NOMS_MODES_INTRO, NOMS_MODES_CONSTIT, continuer, qcm } from './games.js';
 import { jouerPouvoirs, jouerNuancier, jouerPlume } from './jeux-constit.js';
 import { jouerAtelier } from './atelier.js';
@@ -894,9 +894,29 @@ function lancerExamen(i) {
   const tirer = (t) => (['flash', 'plaide', 'trous', 'express', 'syllogisme', 'casnu'].includes(t) ? roundExamen(ix, t, zones, dus, deja) || tirerRound(ix, estL1() ? 'memory' : estOblig() ? 'cas' : 'puzzle', zones, dus, Math.random, deja) : tirerBase(t));
   lancer({ type: n.partiel ? 'partiel' : 'examen', long: i >= 2, titre: `Vers l’examen : ${n.nom.toLowerCase()}`, rounds: types.map(tirer) });
 }
+// Chambres fragiles : les chambres où l'étudiant se trompe le plus, d'après ses fiches (L2 seulement).
+const nomChambre = (z) => ix.zones.find((x) => x.id === z)?.titre || `Chambre ${z}`;
+const mesFragiles = () => (estL1() ? [] : chambresFragiles(ix, zonesCours()).filter((c) => typesFragile(ix, c.zone).length));
+function lancerFragile(z) {
+  const ratees = chambresFragiles(ix, [z], { min: 0, seuil: 2 })[0]?.ids || [];
+  const dus = [...ratees, ...aRevoir(ix, [z]).filter((id) => !ratees.includes(id))];
+  const rounds = composerFragile(ix, z, dus);
+  if (!rounds) { toast('Rien à revoir dans cette chambre pour l’instant.'); return; }
+  lancer({ type: 'examen', fragile: true, titre: `Chambre fragile : ${nomChambre(z)}`, rounds });
+}
+function blocFragiles() {
+  const liste = mesFragiles();
+  if (!liste.length) return null;
+  return h('section', { class: 'fragiles' }, h('h2', {}, 'Mes chambres fragiles'),
+    h('p', { class: 'page-sous' }, 'Là où tu te trompes le plus. Quatre épreuves dans la chambre, tes fiches ratées d’abord.'),
+    h('ul', { class: 'cmt-arrets' }, liste.map((c) => h('li', {}, h('button', { class: 'cmt-arret', 'data-fragile': c.zone, onClick: () => lancerFragile(c.zone) },
+      h('span', { class: 'cmt-arret-txt' }, h('b', {}, nomChambre(c.zone)), h('small', {}, `${c.ok} sur ${c.ok + c.ko} réussies`)),
+      h('span', { class: 'fragile-taux' }, `${Math.round(c.taux * 100)} %`))))));
+}
 function ecranExamen() {
   montrer(barreHaut(), retourPalais(), h('section', { class: 'role' }, h('h1', {}, 'Vers l’examen'),
     h('p', { class: 'page-sous' }, 'Quand tu as envie de te tester. Plus le niveau monte, plus ça se corse.'),
+    blocFragiles(),
     NIVEAUX_EXAMEN.map((n, i) => ligneEntree(`niveau-${i + 1}`, 'balance', n.nom, (estL1() && n.txtIntro) || n.txt, () => lancerExamen(i), i * 2.2))));
 }
 
@@ -1004,16 +1024,16 @@ function lancerMode(m, genre = null) {
 
 // SÉANCE ------------------------------------------------------------------------
 const DUREE_PARTIEL = 20 * 60000;
-function lancer({ rounds, titre, type, zone, reprise, mode, genre = null, long = false, defiAmi = null }) {
+function lancer({ rounds, titre, type, zone, reprise, mode, genre = null, long = false, defiAmi = null, fragile = false }) {
   if (document.querySelector('.palais-portes')) return;
   rappelMasque = false;
   const vis = estVisiteur();
   const S = reprise
     ? { ...reprise, rounds: JSON.parse(JSON.stringify(reprise.rounds)), touches: new Map(reprise.touches), nettoyer: [], visiteur: reprise.visiteur ?? vis }
-    : { rounds, titre, type, zone, mode, genre, long, defiAmi, i: 0, xp: 0, jetons: 0, combo: 0, comboMax: 0, vies: type === 'boss' ? 3 : null, scores: [], touches: new Map(), nettoyer: [], parfaites: 0, visiteur: vis };
+    : { rounds, titre, type, zone, mode, genre, long, defiAmi, ...(fragile ? { fragile: true } : {}), i: 0, xp: 0, jetons: 0, combo: 0, comboMax: 0, vies: type === 'boss' ? 3 : null, scores: [], touches: new Map(), nettoyer: [], parfaites: 0, visiteur: vis };
   ({ type, titre, zone } = S);
   if (!reprise) S.partsAvant = partsZones();
-  if (!reprise) { S.debut = Date.now(); suivre('seance_debut', { seance: type, mode: mode || null, n: S.rounds.length, matiere: etat.matiere, premiere: !etat.stats.seances, ...(vis ? { visiteur: true } : {}) }); }
+  if (!reprise) { S.debut = Date.now(); suivre('seance_debut', { seance: type, mode: mode || null, n: S.rounds.length, matiere: etat.matiere, premiere: !etat.stats.seances, ...(S.fragile ? { fragile: true } : {}), ...(vis ? { visiteur: true } : {}) }); }
   // Copie intacte des épreuves : c'est elle qui sert à reprendre après une coupure.
   const copie = JSON.stringify(S.rounds);
   function memoriser() {
@@ -1050,7 +1070,7 @@ function lancer({ rounds, titre, type, zone, reprise, mode, genre = null, long =
       h('p', {}, 'Quitter maintenant ? Cette séance ne comptera pas pour ta série.'),
       h('div', { class: 'boite-actions' },
         h('button', { class: 'bouton-lien sombre', onClick: () => voile.remove() }, 'Continuer la séance'),
-        h('button', { class: 'bouton-or', onClick: () => { voile.remove(); suivre('seance_quitte', { seance: S.type, i: S.i + 1, epreuve: S.rounds[S.i]?.type, matiere: etat.matiere, duree: S.debut ? Math.round((Date.now() - S.debut) / 1000) : null }); S.nettoyer.forEach((f) => f()); M().enCours = null; sauver(); animerPalais = true; fixerSens('arriere'); if (estVisiteur()) matieres(); else aller('palais'); } }, 'Quitter'))));
+        h('button', { class: 'bouton-or', onClick: () => { voile.remove(); suivre('seance_quitte', { seance: S.type, ...(S.fragile ? { fragile: true } : {}), i: S.i + 1, epreuve: S.rounds[S.i]?.type, matiere: etat.matiere, duree: S.debut ? Math.round((Date.now() - S.debut) / 1000) : null }); S.nettoyer.forEach((f) => f()); M().enCours = null; sauver(); animerPalais = true; fixerSens('arriere'); if (estVisiteur()) matieres(); else aller('palais'); } }, 'Quitter'))));
     document.body.append(voile);
   }
 
@@ -1197,7 +1217,9 @@ function bilanPartiel(S) {
     lignes.length ? h('ul', {}, lignes.map(([z, c]) => {
       const p = Math.round((c.ok / (c.ok + c.ko || 1)) * 100);
       const nom = ix.zones.find((x) => x.id === z)?.titre || `Chambre ${z}`;
-      return h('li', { class: p >= 70 ? 'solide' : p >= 40 ? 'moyen' : 'fragile' }, h('span', {}, nom), h('b', {}, `${p} %`), h('i', { style: `--p:${p}%` }));
+      const revoir = p < 70 && !estL1() && typesFragile(ix, z).length
+        ? h('button', { class: 'bouton-lien', 'data-revoir-chambre': z, onClick: () => lancerFragile(z) }, 'Revoir cette chambre') : null;
+      return h('li', { class: p >= 70 ? 'solide' : p >= 40 ? 'moyen' : 'fragile' }, h('span', {}, nom), h('b', {}, `${p} %`), h('i', { style: `--p:${p}%` }), revoir);
     })) : h('p', { class: 'res-texte' }, 'Pas assez de réponses pour un bilan.'),
     h('p', { class: 'res-texte discret' }, 'Un repère pour savoir où travailler, pas une note.'));
 }
@@ -1249,7 +1271,7 @@ function resultats(S, reussi) {
   if (S.type === 'decouverte') M().decouverte = (M().decouverte || 0) + 1;
   const vis = Boolean(S.visiteur);
   if (vis) { etat.decouverteFaite = true; }
-  suivre('seance_fin', { seance: S.type, matiere: etat.matiere, score: Math.round(moyenne * 100) / 100, n: S.rounds.length, duree: S.debut ? Math.round((Date.now() - S.debut) / 1000) : null, premiere: !etat.stats.seances });
+  suivre('seance_fin', { seance: S.type, ...(S.fragile ? { fragile: true } : {}), matiere: etat.matiere, score: Math.round(moyenne * 100) / 100, n: S.rounds.length, duree: S.debut ? Math.round((Date.now() - S.debut) / 1000) : null, premiere: !etat.stats.seances });
   etat.stats.seances++;
   etat.chouette.seance = jour();
   etat.stats.comboMax = Math.max(etat.stats.comboMax, S.comboMax);
@@ -2991,7 +3013,7 @@ async function demarrer() {
   else matieres();
   if (rembourse) toast(`Anciennes tenues retirées : ${fmt(rembourse)} jetons remboursés.`);
   if (evenement?.type === 'sursis') toast(`${pluriel(evenement.n, 'sursis', 'sursis')} utilisé${evenement.n > 1 ? 's' : ''} : ta série est sauve.`);
-  if (modeTest()) window.__app = { etat: () => etat, chouette, TENUES, reagir, resultats, get ix() { return ix; }, aller, ouvrirMatiere, matieres, lancerDefi, releverDefi, sauver, rendreSon, NOMS_SONS, appliquerTheme, guideInstallation, lancer, tirerRound, aRattraper, lancerRevisionJour, composerRevision, monClassement, cartePodium, lundi, jour, accueil, ficheCompte, coucou };
+  if (modeTest()) window.__app = { etat: () => etat, chouette, TENUES, reagir, resultats, get ix() { return ix; }, aller, ouvrirMatiere, matieres, lancerDefi, releverDefi, sauver, rendreSon, NOMS_SONS, appliquerTheme, guideInstallation, lancer, tirerRound, aRattraper, lancerRevisionJour, composerRevision, lancerFragile, monClassement, cartePodium, lundi, jour, accueil, ficheCompte, coucou };
   setTimeout(surveillerFluidite, 1200);
   precharger();
 
