@@ -8,14 +8,14 @@
 1 | 2 | La livraison de la voiture promise est une exécution... || en nature || par équivalent || par compensation
 1 | 2 | Des dommages et intérêts sont une exécution... || par équivalent || en nature || par compensation entre dettes
 1 | 2 | L'étudiant qui limite l'inondation chez son voisin fait... || une gestion d'affaires || un contrat tacite de réparation || une donation
-1 | 2 | Avant le Code, Domat défend... || un principe général de responsabilité || le formalisme romain || la liste des délits
+1 | 2 | Avant le Code, Domat défend... || un principe général de responsabilité || le formalisme romain || le maintien de la liste romaine des délits
 1 | 2 | En droit romain, le contrat existe par... || le respect des formes || le seul échange des consentements || la bonne foi
 1 | 2 | Le droit canonique met en avant... || le respect de la parole donnée || le formalisme || la force du seul écrit
 1 | 3 | Dans le Code de 1804, le contrat figure au livre... || III || I || II
 1 | 3 | L'ancien article 1382 est aujourd'hui l'article... || 1240 || 1103 || 1231-1
 1 | 3 | La loi sur le contrat d'assurance date de... || 1930 || 1898 || 1958
 1 | 3 | L'assurance automobile devient obligatoire en... || 1958 || 1930 || 1985
-1 | 3 | Qui propose de donner des droits à la nature en 1972 ? || Christopher Stone || Fouillée || Roubier
+1 | 3 | Qui propose de donner des droits à la nature en 1972 ? || Christopher Stone || Alfred Fouillée || Jean-Étienne Portalis
 1 | 3 | Le préjudice écologique entre au Code civil par la loi du... || 8 août 2016 || 10 février 2016 || 27 mars 2017
 
 2 | 1 | L'ordonnance réformant le droit des contrats date de... || 2016 || 2008 || 2023
@@ -77,7 +77,7 @@
 6 | 3 | La donation est solennelle en vertu de l'article... || 931 || 1582 || 1109
 6 | 3 | Art. 1171 : le contrôle ne porte pas sur... || l'adéquation du prix || les clauses de responsabilité || les clauses non négociables
 
-7 | 1 | L'offre comprend les éléments essentiels et... || la volonté d'être lié || une signature || un délai
+7 | 1 | L'offre comprend les éléments essentiels et... || la volonté d'être lié || une signature manuscrite de l'offrant || un délai
 7 | 1 | Dans la vente, les éléments essentiels sont... || la chose et le prix || le prix et le lieu || la chose, le prix et la date de livraison
 7 | 1 | La promesse unilatérale est déjà... || un contrat || une simple offre || une vente
 7 | 2 | Sans délai fixé, l'offre doit être maintenue... || un délai raisonnable || un mois || huit jours ouvrables à compter de sa réception
@@ -92,10 +92,10 @@
 
 8 | 1 | Le silence, en principe... || ne vaut pas acceptation || vaut acceptation || vaut refus définitif de l'offre
 8 | 1 | Une réponse qui change le prix est... || une offre nouvelle || une acceptation || une rétractation
-8 | 2 | Le contrat est conclu quand l'acceptation... || parvient à l'offrant || est envoyée || est rédigée
+8 | 2 | Le contrat est conclu quand l'acceptation... || parvient à l'offrant || est expédiée par le destinataire de l'offre || est rédigée
 8 | 2 | L'article 1121 consacre la théorie de... || la réception || l'émission || la déclaration
 8 | 2 | L'acceptation peut résulter... || d'un comportement non équivoque || du seul silence gardé par le destinataire || d'un simple doute
-8 | 2 | Les conditions générales doivent avoir été... || connues et acceptées || imprimées || enregistrées
+8 | 2 | Les conditions générales doivent avoir été... || connues et acceptées || imprimées au verso du bon de commande || enregistrées
 8 | 3 | Conditions particulières et générales discordantes : priment... || les particulières || les générales || les dernières reçues
 8 | 3 | Un Parisien offre, un Marseillais accepte par courrier : le contrat est conclu à... || Paris || Marseille || mi-chemin
 8 | 3 | Sweethome : la vente est parfaite malgré... || un mandat différent || un prix non fixé || une réserve de l'acceptant
@@ -119,12 +119,12 @@
 10 | 2 | Le délai avant lequel on ne peut pas accepter : délai... || de réflexion || de rétractation || de carence
 10 | 2 | Le manquement au devoir d'information, seul, engage la responsabilité... || extracontractuelle || contractuelle de plein droit || pénale
 10 | 3 | Baldus date de... || 2000 || 1996 || 2016
-10 | 3 | Le lien direct ne suffit pas : il faut aussi... || une importance déterminante || un écrit || une clause
+10 | 3 | Le lien direct ne suffit pas : il faut aussi... || une importance déterminante || un écrit signé par les deux parties || une clause
 10 | 3 | Le code de la consommation prévoit cette information à l'article... || L. 111-1 || L. 212-1 || L. 145-46-1
 10 | 3 | Les panneaux photovoltaïques : la nullité repose sur... || l'erreur || la violence || la lésion
 10 | 3 | L'acquéreur qui cache la libération des lieux manque à... || la loyauté || la force obligatoire || l'effet relatif
 
-11 | 1 | L'erreur est... || une fausse représentation de la réalité || une tromperie || une contrainte
+11 | 1 | L'erreur est... || une fausse représentation de la réalité || une tromperie provoquée par l'autre partie || une contrainte
 11 | 1 | L'authenticité d'une œuvre d'art est... || une qualité essentielle || un simple motif || une question de valeur marchande
 11 | 1 | Les vices du consentement entraînent une nullité... || relative || absolue || partielle
 11 | 2 | L'erreur sur le motif est en principe... || indifférente || une cause de nullité || un dol
@@ -144,7 +144,7 @@
 12 | 2 | Le dol suppose l'intention de... || tromper || vendre || nuire à un tiers
 12 | 2 | L'erreur provoquée par un dol est... || toujours excusable || jamais excusable || parfois excusable
 12 | 2 | La poissonnière qui vante son poisson : c'est... || le bon dol || la réticence || le dol principal
-12 | 2 | Le dol doit émaner... || du cocontractant ou de son représentant || de n'importe quel tiers || du seul notaire
+12 | 2 | Le dol doit émaner... || du cocontractant ou de son représentant || de n'importe quel tiers, même sans lien avec le contrat || du seul notaire
 12 | 2 | Taire son estimation de la valeur est... || permis || un dol || une faute pénale
 12 | 2 | Le dol engage aussi une responsabilité... || délictuelle || contractuelle || administrative
 12 | 3 | Art. 1137 al. 3 vient de... || la loi de 2018 || l'ordonnance de 2016 || la loi de 1975
@@ -181,8 +181,8 @@
 15 | 1 | Dans la prestation de service, sans accord, le prix est fixé par... || le créancier || le juge || un expert
 15 | 2 | L'abus dans la fixation du prix est sanctionné par... || des dommages et intérêts ou la résolution || la nullité du contrat || la révision du prix par le juge
 15 | 2 | Le contrat-cadre organise... || des contrats d'application futurs || une seule vente immédiate || un prêt d'argent
-15 | 2 | La prestation est déterminable quand on peut la déduire... || du contrat, des usages ou des relations antérieures || d'un nouvel accord des parties || de l'avis d'une seule partie
-15 | 2 | Si la qualité n'est pas fixée, le débiteur doit une qualité... || conforme aux attentes légitimes des parties || la plus basse possible || la meilleure du marché
+15 | 2 | La prestation est déterminable quand on peut la déduire... || du contrat, des usages ou des relations antérieures || d'un nouvel accord que les parties devront conclure plus tard || de l'avis d'une seule partie
+15 | 2 | Si la qualité n'est pas fixée, le débiteur doit une qualité... || conforme aux attentes légitimes des parties || la plus basse possible || la plus haute disponible au jour de la livraison
 15 | 3 | En 1978, la Cour exige un prix déterminé sur le fondement de l'article... || 1129 ancien || 1591 || 1382 ancien
 15 | 3 | Les arrêts qui abandonnent l'exigence du prix déterminé datent du... || 1er décembre 1995 || 11 octobre 1978 || 29 novembre 1994
 15 | 3 | Selon l'article 1164, la fixation unilatérale du prix suppose... || que les parties en soient convenues || un texte spécial || l'autorisation du juge
@@ -194,12 +194,12 @@
 16 | 2 | La bague Cartier vendue à prix bas : la vente est... || valable, le prix n'est pas dérisoire || nulle pour défaut de prix sérieux || nulle pour lésion
 16 | 2 | Le généalogiste ne révèle rien à une héritière qui se savait héritière : le contrat est... || nul, faute de contrepartie || valable, il a été signé || réduit de moitié
 16 | 3 | La vente d'immeuble est rescindable pour lésion de plus des... || sept douzièmes || trois quarts || deux tiers
-16 | 3 | Faurecia II : la clause limitative tombe-t-elle toujours ? || Non, seulement si elle vide l'obligation essentielle || Oui, entre professionnels || Oui, si le préjudice est grave
+16 | 3 | Faurecia II : la clause limitative tombe-t-elle toujours ? || Non, seulement si elle vide l'obligation essentielle || Oui, entre professionnels || Oui, dès que le préjudice subi par le créancier est grave
 16 | 3 | Le partage est rescindable pour une lésion de plus... || du quart || de la moitié || des sept douzièmes
 17 | 1 | La clause abusive du code de la consommation est... || réputée non écrite || nulle avec tout le contrat || valable si elle a été signée
 17 | 1 | L'article 1171 ne s'applique qu'aux contrats... || d'adhésion || de gré à gré || de consommation
-17 | 1 | Le consommateur est une personne physique qui agit... || hors de son activité professionnelle || pour son entreprise || toujours seule
-17 | 2 | Le non-professionnel est... || une personne morale qui n'agit pas à des fins professionnelles || un salarié || une personne physique sans emploi
+17 | 1 | Le consommateur est une personne physique qui agit... || hors de son activité professionnelle || à des fins entrant dans son activité professionnelle || toujours seule
+17 | 2 | Le non-professionnel est... || une personne morale qui n'agit pas à des fins professionnelles || une personne physique qui contracte pour les besoins de son employeur || une personne physique sans emploi
 17 | 2 | Selon l'article 1171, le déséquilibre ne porte pas sur... || l'objet principal ni l'adéquation du prix || les clauses de responsabilité || les clauses de résiliation
 17 | 2 | Entre professionnels, le déséquilibre significatif est sanctionné par... || le code de commerce || le seul code civil || le code de la consommation
 17 | 2 | Galec (2017) : le juge commercial peut-il contrôler le prix ? || Oui || Non, jamais || Seulement en consommation
@@ -222,7 +222,7 @@
 19 | 2 | En 1876, Canal de Craponne refuse au juge le pouvoir de... || réviser le contrat pour imprévision || interpréter le contrat || annuler le contrat
 19 | 2 | En 1911, la Cour découvre dans le contrat de transport... || une obligation de sécurité || une clause pénale || un droit de rétractation
 19 | 2 | L'article 1195 peut être écarté par les parties ? || Oui, il est supplétif || Non, il est d'ordre public || Seulement par un notaire
-19 | 2 | Le juge peut réduire une clause pénale... || manifestement excessive || toujours || jamais
+19 | 2 | Le juge peut réduire une clause pénale... || manifestement excessive || toujours, dès qu'elle lui paraît élevée || jamais
 19 | 3 | Huard (1992) fonde le devoir d'adapter le contrat sur... || la bonne foi || l'imprévision || la force majeure
 19 | 3 | Selon Les Maréchaux, la bonne foi ne permet pas de toucher à... || la substance des droits et obligations || l'usage d'une prérogative || l'exécution du contrat
-19 | 3 | Dans l'affaire de la Française des jeux (2024), le juge contrôle... || l'exercice d'une prérogative au regard de la bonne foi || la substance du contrat || le prix des jeux
+19 | 3 | Dans l'affaire de la Française des jeux (2024), le juge contrôle... || l'exercice d'une prérogative au regard de la bonne foi || la substance des droits et obligations convenus entre les parties || le prix des jeux

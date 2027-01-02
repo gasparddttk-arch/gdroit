@@ -8,7 +8,7 @@
 c: Pendant les vacances de son voisin, un étudiant voit de l'eau couler sous sa porte. Il fait intervenir un plombier et paie 400 euros. Au retour, le voisin refuse de rembourser : il n'a jamais rien demandé.
 s: Méthode || Quelle est la première question ? || Quelle est la source de l'obligation invoquée ? || Tout part de l'article 1100 : acte juridique, fait juridique ou autorité de la loi. Il faut savoir d'où viendrait la dette du voisin.
 x: Le plombier a-t-il bien travaillé ? || La qualité de l'intervention ne dit pas pourquoi le voisin devrait payer.
-x: L'étudiant a-t-il une assurance ? || L'assurance ne fonde pas l'obligation du voisin.
+x: L'étudiant a-t-il une assurance qui couvre ces frais ? || L'assurance ne fonde pas l'obligation du voisin.
 s: Qualifier || Peut-on parler de contrat entre eux ? || Non : aucune volonté ne s'est rencontrée || Le voisin, absent, n'a rien accepté. L'obligation ne repose pas sur un accord.
 x: Oui : un contrat tacite lie toujours deux voisins || Le voisinage ne crée pas de contrat.
 x: Oui : le voisin aurait accepté s'il avait été là || On ne présume pas un accord à partir de ce qu'il aurait fait.
@@ -92,7 +92,7 @@ s: Règle || Quel principe invoques-tu ? || L'effet relatif du contrat || Art. 1
 x: La force obligatoire, qui vaut pour tous || Elle ne lie que ceux qui se sont engagés.
 x: La liberté de choisir son débiteur || Le créancier ne choisit pas son débiteur après coup.
 s: Appliquer || Le voisin doit-il quelque chose ? || Non : il a recommandé, il ne s'est pas engagé || Seuls ceux qui ont voulu s'engager sont liés.
-x: Oui : il a provoqué le contrat || Une recommandation ne fait pas de lui une partie.
+x: Oui : il a provoqué le contrat par sa recommandation || Une recommandation ne fait pas de lui une partie.
 x: Oui : il connaissait le contrat || Connaître un contrat n'oblige pas à l'exécuter.
 s: Fondement || À quoi se rattache ce principe ? || Au primat de la volonté || Le contrat ne peut engager que ceux qui ont voulu s'y engager.
 x: À la protection de l'ordre public || L'effet relatif découle de la volonté.
@@ -120,7 +120,7 @@ a: a1231-1, servouse, pioche, a1240
 %verger | Le verger de l'employeur | 4 | 1 | TD 2
 c: Un gérant de société demande à son salarié de l'aider, un samedi, à cueillir ses pommes. Le salarié hésite, puis accepte. Il tombe et se blesse. La cour d'appel écarte toute convention d'assistance : il n'a pas offert son aide spontanément.
 s: Méthode || Quelle est la question de droit ? || La convention suppose-t-elle une offre spontanée de l'assistant ? || C'est le seul motif retenu pour l'écarter.
-x: L'assistant a-t-il été imprudent ? || Sa faute n'est pas en cause ici.
+x: L'assistant a-t-il commis une faute d'imprudence pendant l'opération ? || Sa faute n'est pas en cause ici.
 x: Le salaire couvre-t-il le samedi ? || Le litige porte sur l'existence de la convention.
 s: Règle || Que juge la Cour de cassation en 2023 ? || L'assistance peut être apportée ou sollicitée || Civ. 1re, 18 janv. 2023 : l'initiative est indifférente.
 x: Seul l'assistant peut proposer son aide || C'est ce que la Cour a censuré.
@@ -140,7 +140,7 @@ s: Qualifier || Sur quel terrain se place le litige ? || La responsabilité cont
 x: La responsabilité délictuelle, puisque l'aide est gratuite || Le contrat existe, même gratuit.
 x: La gestion d'affaires, puisque Karl a agi pour Jules || Jules a fait appel à lui.
 s: Texte || Que dit l'arrêt du 5 janvier 2022 ? || Toute faute de l'assistant est susceptible d'engager sa responsabilité || Même une faute d'imprudence.
-x: Seule la faute lourde engage l'assistant || La Cour refuse cette limite.
+x: Seule une faute lourde ou intentionnelle de l'assistant peut engager sa responsabilité || La Cour refuse cette limite.
 x: L'assistant est toujours responsable, sans faute || Il faut une faute.
 s: Lire || Pourquoi le mot « susceptible » compte-t-il ? || Il laisse au juge l'appréciation de la faute || La Cour interdit d'exclure l'imprudence par principe, elle n'impose pas la condamnation.
 x: Il indique que la solution est provisoire || Il dit quelque chose sur la faute, pas sur la durée de la règle.
@@ -160,7 +160,7 @@ s: Le contrat || S'il avait vu l'affiche, que se passe-t-il ? || Il l'accepte pa
 x: Il doit d'abord lui écrire pour accepter || Un comportement non équivoque suffit.
 x: L'affiche ne vise personne, donc rien ne se forme || L'offre peut viser une personne indéterminée.
 s: La limite || Et s'il n'avait pas vu l'affiche ? || Le contrat échoue : seul l'engagement unilatéral peut le payer || On n'accepte pas une offre qu'on ignore.
-x: Le contrat se forme quand même || Il manque l'acceptation.
+x: Le contrat se forme quand même, puisque le chat a bien été ramené || Il manque l'acceptation.
 x: Il ne peut rien obtenir || Pas si on retient l'engagement unilatéral.
 s: Mesurer || Le droit français admet-il largement cet engagement ? || Non : il s'en méfie et l'admet au cas par cas || Une volonté isolée risque d'être prise à la légère.
 x: Oui : l'article 1100-1 en fait une source générale d'obligations || Le texte renvoie au contrat « en tant que de raison », et la jurisprudence reste prudente.
@@ -266,7 +266,7 @@ a: gerstaecker, a1116, a1113
 %marseille | Paris et Marseille | 8 | 1 | Cours
 c: Un Parisien envoie une offre à un Marseillais. Celui-ci signe son acceptation à Marseille le 3 mars et la poste. La lettre arrive à Paris le 6 mars. L'offrant avait envoyé une rétractation le 4 mars, que l'acceptant a reçue le 5.
 s: Enjeu || Pourquoi le moment de formation compte-t-il ? || Il dit jusqu'à quand on peut se rétracter || Il commande aussi les effets d'un décès de l'offrant.
-x: Il fixe le prix du contrat || Il ne touche pas à la prestation.
+x: Il fixe le prix que l'acceptant devra payer || Il ne touche pas à la prestation.
 x: Il fixe les taxes applicables || Cela n'est pas son enjeu de droit civil.
 s: Règle || Quelle théorie consacre le Code ? || La réception || Art. 1121 : le contrat est conclu dès que l'acceptation parvient à l'offrant.
 x: L'émission || Elle retiendrait le 3 mars.
@@ -275,7 +275,7 @@ s: Lieu || Où le contrat est-il conclu ? || À Paris, là où l'acceptation est
 x: À Marseille, où l'acceptant a signé || Le lieu d'émission ne compte pas.
 x: Là où le contrat s'exécutera || Le texte vise le lieu de réception.
 s: Trancher || La rétractation du 4 mars a-t-elle joué à temps ? || Oui : elle est arrivée avant que l'acceptation parvienne à l'offrant || Le contrat ne pouvait pas se former au 6 mars. L'offrant peut en répondre s'il devait la maintenir.
-x: Non : l'acceptation a été signée dès le 3 mars || Ce serait la théorie de l'émission.
+x: Non : l'acceptation a été signée et envoyée dès le 3 mars, avant la rétractation || Ce serait la théorie de l'émission.
 x: Non : une offre ne peut jamais être retirée || Elle peut l'être, fautivement ou non.
 v: Le contrat se forme à réception de l'acceptation, au lieu de cette réception (art. 1121). La rétractation arrivée avant a empêché sa conclusion (art. 1116 al. 2), sous réserve de la responsabilité de l'offrant.
 a: a1121, a1116, a1118
@@ -358,7 +358,7 @@ x: Non : elle ne porte que sur le prix || Elle porte sur l'exécution du voyage.
 x: Non : les clients connaissaient leur passeport || Ils ignoraient légitimement la conséquence de cette mention.
 s: Clause || Les conditions de vente protègent-elles l'agence ? || Non : on ne peut ni limiter ni exclure ce devoir || Art. 1112-1 al. 5.
 x: Oui : le contrat tient lieu de loi || Le devoir d'information est d'ordre public.
-x: Oui, si le client les a signées || La signature n'y change rien.
+x: Oui, si le client les a lues et signées avant la commande || La signature n'y change rien.
 s: Trancher || Quel est ton jugement ? || L'agence a commis une faute et doit réparer || Civ. 1re, 25 sept. 2024.
 x: Le contrat est annulé de plein droit || L'action tendait à des dommages et intérêts.
 x: L'agence est libérée, ayant respecté le Code du tourisme || Respecter le droit spécial ne suffit pas.
@@ -394,7 +394,7 @@ s: L'autre vendeur || Que vaut le doute dans son cas ? || Il suffit : il croyait
 x: Il doit prouver que c'est un vrai || La Cour a déplacé le problème.
 x: Rien : il devait douter || Il n'avait accepté aucun aléa.
 s: Trancher || Quels sont les deux résultats ? || Clara perd, l'autre vendeur peut obtenir la nullité || Même question, deux situations opposées face à l'aléa.
-x: Les deux obtiennent la nullité || Clara a accepté l'aléa.
+x: Les deux obtiennent la nullité, car ils se sont trompés de la même façon || Clara a accepté l'aléa.
 x: Les deux perdent || Le vendeur n'avait pas accepté d'aléa.
 v: L'aléa connu et accepté exclut l'erreur (art. 1133 al. 3 ; Fragonard) : Clara perd. Celui qui vend en croyant certaine l'absence d'authenticité s'est trompé, même si le doute subsiste (Poussin).
 a: a1133, fragonard, poussin
@@ -414,7 +414,7 @@ s: Caractère || Que faut-il encore vérifier ? || L'erreur doit être détermin
 x: Le vendeur doit avoir été de mauvaise foi || Sa bonne foi n'empêche pas la nullité.
 x: La perte doit dépasser la moitié du prix || Aucun seuil de ce genre.
 s: Trancher || Quelle est la sanction ? || Une nullité relative, que seuls les acheteurs peuvent demander || Art. 1131.
-x: Une nullité absolue, ouverte à tous || Les vices du consentement protègent la victime.
+x: Une nullité absolue, que tout intéressé et le ministère public peuvent demander || Les vices du consentement protègent la victime.
 x: La réduction automatique du prix || L'erreur ouvre à la nullité.
 v: La constructibilité, convenue dans l'acte, est une qualité essentielle (art. 1133). L'erreur existait au jour de la vente. Déterminante et excusable, elle justifie une nullité relative, sans aucune faute du vendeur (art. 1130 à 1132).
 a: a1133, a1132, a1130, a1131
@@ -477,9 +477,9 @@ a: a1162, investiture2013
 c: En 2027, une boutique signe un contrat de franchise de dix ans avec exclusivité d'approvisionnement : les vêtements seront facturés « au tarif en vigueur du franchiseur ». Huit ans plus tard, le franchisé, endetté, refuse de payer ses commandes et soutient que le contrat est nul, faute de prix déterminé.
 s: Qualifier || De quel contrat s'agit-il ? || D'un contrat-cadre, suivi de contrats d'application || Il fixe le cadre des ventes à venir.
 x: D'une vente unique || Les ventes se succèdent pendant dix ans.
-x: D'une prestation de service || Le franchisé achète des marchandises.
+x: D'une prestation de service rendue par le franchiseur || Le franchisé achète des marchandises.
 s: Règle || Le prix doit-il être déterminé dès la conclusion du contrat-cadre ? || Non : les parties peuvent convenir que le prix sera fixé unilatéralement (art. 1164) || La solution reprend les arrêts de 1995.
-x: Oui : l'article 1591 l'exige || Il régit la vente, non le contrat-cadre.
+x: Oui : l'article 1591 exige que le prix soit déterminé dès la conclusion du contrat-cadre || Il régit la vente, non le contrat-cadre.
 x: Oui : l'article 1129 ancien l'exige || La Cour l'a écarté pour le prix dès 1995.
 s: Trancher || Quel est ton jugement ? || Le contrat est valable ; le franchisé doit payer, sauf à prouver un abus dans la fixation du prix || L'abus ouvre droit à des dommages et intérêts ou à la résolution.
 x: Le contrat est nul et les restitutions se font à prix coûtant || C'était l'effet pervers de la jurisprudence de 1978.
@@ -494,10 +494,10 @@ a: a1164, ap1995, biere1978
 c: Lucien, 84 ans, vend sa maison en viager à sa voisine, infirmière, qui lui fait ses soins chaque jour et sait qu'il est en phase terminale d'un cancer. Il meurt trois mois plus tard. Ses héritiers veulent récupérer la maison.
 s: Qualifier || Quel est le contrat ? || Une vente aléatoire, contre une rente viagère || Le prix dépend de la durée de vie du vendeur.
 x: Une donation déguisée || Il y a un prix, versé sous forme de rente.
-x: Une vente ordinaire à prix fixe || Le montant total dépend d'un événement incertain.
+x: Une vente ordinaire, à un prix fixé une fois pour toutes || Le montant total dépend d'un événement incertain.
 s: Règle || Sur quel fondement agir ? || L'absence de contrepartie : sans aléa, le contrat est nul (art. 1169) || Viager du médecin, 1996.
 x: L'article 1975 seulement || Il ne vise que le décès dans les vingt jours : ici, trois mois se sont écoulés.
-x: La lésion de plus des sept douzièmes || La lésion ne joue pas dans les contrats aléatoires.
+x: La lésion de plus des sept douzièmes, prévue pour toute vente d'immeuble || La lésion ne joue pas dans les contrats aléatoires.
 s: Trancher || Quel est ton jugement ? || La vente est nulle : l'acheteuse connaissait l'état du vendeur || L'article 1975 n'empêche pas d'annuler sur le droit commun.
 x: La vente tient : le décès est survenu après vingt jours || Le délai de l'article 1975 n'épuise pas le contrôle.
 x: La vente tient : nul ne sait quand il mourra || Ici, l'acheteuse le savait à peu près.
@@ -570,20 +570,20 @@ x: L'article 1195 || Il n'y a aucun changement imprévisible de circonstances.
 x: Aucun : le contrat est clair || La clarté n'exclut pas le contrôle de la bonne foi.
 s: Trancher || Quel est ton jugement ? || La société a manqué à la bonne foi : elle doit réparer le préjudice || Com., 5 juin 2024.
 x: La société a violé une exclusivité || Il n'y en avait pas.
-x: Le juge impose une exclusivité pour l'avenir || Il contrôle l'exercice, il ne touche pas la substance.
+x: Le juge impose à la société une exclusivité pour toute la durée du contrat || Il contrôle l'exercice, il ne touche pas la substance.
 v: Libre d'implanter ses points de vente, la société devait user de cette prérogative de bonne foi. Agréer sans justification un concurrent à quinze mètres manque à cette exigence : sans toucher à la substance du contrat, le juge condamne la société à réparer le préjudice (Com., 5 juin 2024).
 a: a1104, fdj2024, marechaux
 
 %gaz | Le prix du gaz | 19 | 1 | Création
 c: Une boulangerie a signé en 2025 un contrat de fourniture de gaz à prix fixe pour cinq ans, sans écarter l'article 1195. Une crise imprévisible triple le prix du marché. Le fournisseur veut cesser de livrer.
 s: Qualifier || Qu'est-il arrivé ? || Un changement de circonstances imprévisible rend l'exécution excessivement onéreuse || C'est l'hypothèse de l'imprévision.
-x: Un cas de force majeure || L'exécution reste possible, elle est seulement ruineuse.
+x: Un cas de force majeure : un événement irrésistible empêche le fournisseur de livrer || L'exécution reste possible, elle est seulement ruineuse.
 x: Une inexécution de la boulangerie || Elle paie ce qui est convenu.
 s: Règle || Que permet l'article 1195 ? || De demander une renégociation, puis, à défaut d'accord, l'intervention du juge || Le texte est supplétif : il s'applique ici.
 x: De cesser aussitôt d'exécuter || Le fournisseur doit continuer pendant la renégociation.
-x: Rien : Canal de Craponne interdit toute révision || La réforme de 2016 l'a remis en cause.
+x: Rien : depuis Canal de Craponne, le juge ne peut jamais réviser un contrat pour imprévision || La réforme de 2016 l'a remis en cause.
 s: Trancher || Que conseilles-tu au fournisseur ? || Demander la renégociation en continuant à livrer || Puis saisir le juge si elle échoue.
-x: Résilier seul le contrat || Ce n'est pas ce que prévoit le texte.
+x: Cesser de livrer et résilier seul le contrat sans attendre || Ce n'est pas ce que prévoit le texte.
 x: Augmenter seul le prix || Il n'a aucun pouvoir de fixation unilatérale.
 v: Le changement imprévisible rend l'exécution excessivement onéreuse pour le fournisseur, qui n'en avait pas accepté le risque. L'article 1195, non écarté, lui permet de demander une renégociation en continuant d'exécuter ; à défaut d'accord, le juge peut réviser ou mettre fin au contrat.
 a: a1195, craponne

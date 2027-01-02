@@ -979,6 +979,38 @@ async function execGroupe1(b, PORT, erreurs) {
     log('suivi sans robot ok');
   }
 
+  if (matchSeul('suivi decouverte')) {
+    // Aucun nouveau visiteur n'avait d'épreuve ni de fin enregistrée : on suit un vrai téléphone
+    // (non piloté, sans compte) de l'ouverture à la fin de sa première séance et on lit ce qui part.
+    const dc = await b.newContext({ ...devices['iPhone 13'], serviceWorkers: 'block' });
+    await dc.addInitScript(() => { Object.defineProperty(Navigator.prototype, 'webdriver', { get: () => false }); });
+    const dp = await dc.newPage(); dp.on('pageerror', (x) => erreurs.push(x.message));
+    const partis = [];
+    await dp.route(/supabase\.co/, (r) => {
+      if (!r.request().url().includes('noter_evenements')) return r.abort();
+      try { partis.push(...JSON.parse(r.request().postData() || '{}').lot); } catch { /* corps illisible */ }
+      return r.fulfill({ status: 204, body: '' });
+    });
+    await dp.goto(URLB);
+    await dp.waitForSelector('.porte-annee');
+    await dp.locator('.porte-annee[data-annee="L2"]').click();
+    await dp.locator('.porte-equipe[data-equipe="1"]').click();
+    await dp.locator('.porte-oblig').click();
+    await dp.waitForSelector('.quitter');
+    await jouerParfait(dp);
+    await dp.waitForSelector('.installer-visiteur');
+    await dp.evaluate(async () => { const m = await import('./js/suivi.js'); await m.vider(); });
+    await dp.waitForFunction(() => JSON.parse(localStorage.getItem('gdroit-suivi') || '[]').length === 0, null, { timeout: 8000 });
+    const types = partis.map((e) => e.t);
+    for (const t of ['ouverture', 'seance_debut', 'epreuve', 'seance_fin']) assert(types.includes(t), `le visiteur envoie « ${t} » (reçu : ${types.join(', ')})`);
+    const debut = partis.find((e) => e.t === 'seance_debut');
+    assert.equal(debut.d.visiteur, true, 'la séance est marquée comme celle d’un visiteur');
+    assert.equal(partis.filter((e) => e.t === 'epreuve').length, debut.d.n, 'une étape par épreuve jouée');
+    assert.equal(partis.find((e) => e.t === 'seance_fin').d.seance, debut.d.seance, 'la fin porte le même type de séance');
+    await dc.close();
+    log('suivi decouverte ok :', types.join(', '));
+  }
+
   if (matchSeul('banc cases basses')) {
     // Sur iPhone, « Déposer ici » passait sous le libellé : chaque case vide doublait de hauteur
     // et les pièces du puzzle restaient cachées sous « Vérifier ».
